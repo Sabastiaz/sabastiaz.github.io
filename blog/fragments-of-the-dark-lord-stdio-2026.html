@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<script>
+(function(){var s=localStorage.getItem('siteLang');var a=(navigator.language||'').toLowerCase().startsWith('th')?'th':'en';document.documentElement.classList.add('lang-'+(s||a));})();
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fragments of the Dark Lord: เฉลยโจทย์ชุด STDIO CTF 2026 หมวด Misc | Sabastiaz</title>
+<meta content="Author's write-up of Fragments of the Dark Lord, a 7 + 1 Misc series from STDIO CTF 2026: seven Horcrux puzzles and an AES final." name="description"/>
+<meta content="Ratthapong Sommanus (Sabastiaz)" name="author"/>
+<meta content="index, follow" name="robots"/>
+<meta content="#1a1008" name="theme-color"/>
+<meta content="Fragments of the Dark Lord: STDIO CTF 2026 Write-up (Misc series) | Sabastiaz" property="og:title"/>
+<meta content="Author's write-up of Fragments of the Dark Lord, a 7 + 1 Misc series from STDIO CTF 2026: seven Horcrux puzzles and an AES final." property="og:description"/>
+<meta content="https://sabastiaz.lol/pic/thumb/fragments-of-the-dark-lord.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../favicon.ico?v=6" rel="icon" type="image/x-icon"/>
+<link href="../favicon-32.png?v=6" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../favicon-16.png?v=6" rel="icon" sizes="16x16" type="image/png"/>
+<link href="https://sabastiaz.lol/blog/fragments-of-the-dark-lord-stdio-2026.html" rel="canonical"/>
+
+<style>
+    .post-back{display:inline-flex;align-items:center;gap:.4rem;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.12em;color:var(--text-muted);text-decoration:none;margin-bottom:2rem;transition:color .2s}
+    .post-back:hover{color:var(--gold)}
+    .post-header{margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid rgba(201,168,76,.15)}
+    .post-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+    .post-tag{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.08em;padding:.15rem .5rem;border-radius:2px}
+    .tag-en    {color:#6bc5d2;background:rgba(107,197,210,.1);border:1px solid rgba(107,197,210,.22)}
+    .tag-th    {color:#c39bd3;background:rgba(195,155,211,.1);border:1px solid rgba(195,155,211,.22)}
+    .tag-cert  {color:var(--gold2);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.22)}
+    .tag-lab   {color:#5dba6a;background:rgba(93,186,106,.1);border:1px solid rgba(93,186,106,.22)}
+    .tag-pentest{color:#e07b5a;background:rgba(224,123,90,.1);border:1px solid rgba(224,123,90,.22)}
+    .tag-life  {color:#a89bc2;background:rgba(168,155,194,.1);border:1px solid rgba(168,155,194,.22)}
+    .tag-ctf   {color:#63d4af;background:rgba(99,212,175,.1);border:1px solid rgba(99,212,175,.22)}
+    .post-meta-row{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.2rem;font-size:.78rem;color:var(--text-muted)}
+    .post-meta-row .dot{opacity:.3}
+    .post-title{font-family:'Cinzel',serif;font-size:clamp(1.3rem,4vw,2rem);font-weight:700;color:var(--text);line-height:1.35;margin:0}
+    .post-body{max-width:740px;line-height:1.9;color:var(--text-muted);font-size:.97rem}
+    .post-body h2{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:600;color:var(--gold);margin:2.5rem 0 1rem;padding-bottom:.4rem;border-bottom:1px solid rgba(201,168,76,.15)}
+    .post-body h3{font-family:'Cinzel',serif;font-size:.88rem;font-weight:600;color:var(--text);margin:1.8rem 0 .8rem}
+    .post-body h4{font-family:'Cinzel',serif;font-size:.8rem;font-weight:600;color:var(--text-muted);margin:1.4rem 0 .6rem}
+    .post-body p{margin:0 0 1.2rem}
+    .post-body ul,.post-body ol{padding-left:1.5rem;margin:0 0 1.2rem}
+    .post-body li{margin-bottom:.4rem}
+    .post-body strong{color:var(--text)}
+    .post-body em{font-style:italic}
+    .post-body code{font-family:'Courier New',monospace;font-size:.84rem;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.15);padding:.1rem .35rem;border-radius:3px;color:var(--gold2)}
+    .post-body pre{background:rgba(0,0,0,.45);border:1px solid rgba(201,168,76,.15);border-radius:4px;padding:1.2rem 1.4rem;overflow-x:auto;margin:0 0 1.5rem}
+    .post-body pre code{background:none;border:none;padding:0;font-size:.82rem;line-height:1.45;color:#c9c9c9}
+    .post-body table{width:100%;border-collapse:collapse;margin:0 0 1.5rem;font-size:.86rem}
+    .post-body th{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.06em;color:var(--gold);text-align:left;padding:.6rem .8rem;border-bottom:1px solid rgba(201,168,76,.25)}
+    .post-body td{padding:.5rem .8rem;border-bottom:1px solid rgba(201,168,76,.08)}
+    .post-body tr:nth-child(even) td{background:rgba(201,168,76,.02)}
+    .post-body blockquote{border-left:3px solid var(--gold);padding:.8rem 1.4rem;margin:0 0 1.5rem;background:rgba(201,168,76,.04);border-radius:0 4px 4px 0;font-style:italic}
+    .post-body a{color:var(--gold);text-decoration:none}
+    .post-body a:hover{text-decoration:underline}
+    .post-body figure{margin:1.5rem 0 2rem;text-align:center}
+    .post-body figure img{max-width:100%;border-radius:6px;border:1px solid rgba(201,168,76,.12)}
+    .post-body figcaption{font-size:.75rem;color:var(--text-muted);margin-top:.5rem;font-style:italic}
+    .post-body hr{border:none;border-top:1px solid rgba(201,168,76,.15);margin:2rem 0}
+    .source-box{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.2);border-radius:4px;padding:.9rem 1.2rem;margin:0 0 2rem;font-size:.82rem}
+    .source-box p{margin:0 0 .25rem}
+    .source-box p:last-child{margin:0}
+    .post-footer{margin-top:4rem;padding-top:2.5rem;border-top:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+    .author-card{display:flex;align-items:center;gap:1rem}
+    .author-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(201,168,76,.3)}
+    .author-name{font-family:'Cinzel',serif;font-size:.85rem;font-weight:600;color:var(--text)}
+    .author-creds{font-size:.7rem;color:var(--text-muted);margin-top:.2rem}
+  .share-section{margin-top:3rem;padding:1.5rem 0;border-top:1px solid rgba(201,168,76,.1)}
+.share-label{font-family:'Cinzel',serif;font-size:.75rem;color:var(--text-muted);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.9rem}
+.share-buttons{display:flex;gap:.6rem;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .9rem;border-radius:4px;font-size:.75rem;font-family:'Cinzel',serif;text-decoration:none;cursor:pointer;border:1px solid rgba(201,168,76,.25);background:rgba(201,168,76,.04);color:var(--text-muted);transition:border-color .2s,color .2s,background .2s}
+.share-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.08)}
+.share-btn svg{flex-shrink:0}
+.lb[lang="en"]{display:none}
+html.lang-en .lb[lang="th"]{display:none}
+html.lang-en .lb[lang="en"]{display:block}
+.lang-pill{display:inline-flex;border:1px solid rgba(201,168,76,.3);border-radius:20px;overflow:hidden;font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.08em}
+.lang-pill a{padding:.28rem .6rem;text-decoration:none;color:var(--text-muted);transition:color .15s,background .15s;line-height:1}
+.lang-pill a.active{background:rgba(201,168,76,.18);color:var(--gold);pointer-events:none}
+.lang-pill a:not(.active):hover{background:rgba(201,168,76,.08);color:var(--text)}
+
+  .post-navlinks{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+  .post-navlink{flex:1;min-width:200px;background:var(--surface2);border:1px solid rgba(201,168,76,.13);border-radius:4px;padding:1rem 1.2rem;text-decoration:none;transition:all .25s;display:flex;flex-direction:column;gap:.3rem}
+  .post-navlink:hover{border-color:rgba(201,168,76,.4);transform:translateY(-2px)}
+  .post-navlink.next{text-align:right;align-items:flex-end}
+  .post-navlink-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+  .post-navlink-title{font-size:.85rem;color:var(--gold2);line-height:1.4}
+
+  .toc-toggle{position:fixed;top:6rem;left:1.25rem;z-index:850;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(12,10,8,.85);border:1px solid rgba(201,168,76,.3);color:var(--gold);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:border-color .2s}
+  .toc-toggle:hover{border-color:var(--gold)}
+  .toc-panel{position:fixed;top:9.5rem;left:1.25rem;z-index:849;width:240px;max-height:60vh;overflow-y:auto;background:rgba(12,10,8,.95);border:1px solid rgba(201,168,76,.25);border-radius:6px;padding:1rem;display:none;backdrop-filter:blur(6px)}
+  .toc-panel.open{display:block}
+  .toc-panel-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:.6rem}
+  .toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+  .toc-list a{font-size:.78rem;color:var(--text-muted);text-decoration:none;line-height:1.4;display:block}
+  .toc-list a:hover{color:var(--gold)}
+  @media (max-width:1100px){.toc-toggle,.toc-panel{display:none}}
+</style>
+</head>
+<body>
+<canvas id="stars-canvas"></canvas>
+<nav>
+<a class="nav-logo" href="../index.html">Sabastiaz 🪄</a>
+<ul class="nav-links">
+<li><a href="../index.html">Home</a></li>
+<li><a href="../about.html">About</a></li>
+<li><a href="../skills.html">Spells</a></li>
+<li><a href="../tools.html">Arsenal</a></li>
+<li><a class="active" href="../trials.html">Trials</a></li>
+<li><a href="../writings.html">Tomes</a></li>
+<li><a href="../honor.html">Honours</a></li>
+<li><a href="../wowza.html">Wowza</a></li>
+<li><a href="../event.html">Events</a></li>
+<li><a href="../changelog.html">Updates</a></li>
+<li><a href="../contact.html">Owl Post</a></li>
+<li><a href="../book-of-light.html">📖</a></li>
+<li><a href="../cocacola.html">🥤</a></li>
+</ul>
+<div class="lang-pill" id="lang-pill">
+<a class="lang-th" href="#">TH</a>
+<a class="lang-en" href="#">EN</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<button class="toc-toggle" id="toc-toggle" aria-label="Table of contents">📜</button>
+<div class="toc-panel" id="toc-panel">
+  <div class="toc-panel-label">✦ Table of Contents ✦</div>
+  <ul class="toc-list" id="toc-list"></ul>
+</div>
+
+<div class="page">
+<div class="content">
+<a class="post-back" href="../trials.html">← Back to Trials</a>
+<div class="post-header">
+<div class="post-tags">
+<span class="post-tag tag-th">TH</span>
+<span class="post-tag tag-en">EN</span>
+<span class="post-tag tag-ctf">CTF</span>
+<span class="post-tag tag-lab">Misc · Series</span>
+</div>
+<div class="post-meta-row">
+<span>November 29, 2026</span><span class="dot">✦</span><span>5 min read</span>
+</div>
+<h1 class="post-title"><span class="lb" lang="en">Fragments of the Dark Lord: STDIO CTF 2026 Write-up (Misc series)</span><span class="lb" lang="th">Fragments of the Dark Lord: เฉลยโจทย์ชุด STDIO CTF 2026 หมวด Misc</span></h1>
+</div>
+
+<div class="post-body lb" lang="en">
+<p><strong>Fragments of the Dark Lord</strong> is a Misc series I wrote for <strong>STDIO CTF 2026</strong> (2600 Thailand, the selection round for Global Cybersecurity Camp 2027). It has seven small challenges, one per Horcrux, plus a final that needs all seven.</p>
+
+<blockquote>Seven fragments of a shattered soul, scattered across time and memory. Each Horcrux hides a secret — find it, claim it, and carry it forward.<br/>When all seven are yours, bring them before the Dark Lord. Only then will the final seal break.</blockquote>
+
+<p>Two things to know up front:</p>
+<ul>
+<li>The seven sub-flags are plain text with no wrapper, for example <code>M3M0RY_0F_TH3_H31R</code>.</li>
+<li>Only the final flag uses the <code>STDIOCTF2026{...}</code> wrapper.</li>
+</ul>
+
+<h2>Overview</h2>
+<table>
+<tr><th>#</th><th>Horcrux</th><th>Type</th><th>Flag</th></tr>
+<tr><td>1</td><td>Tom Riddle's Diary</td><td>Encoding chain (5 layers)</td><td><code>M3M0RY_0F_TH3_H31R</code></td></tr>
+<tr><td>2</td><td>Marvolo Gaunt's Ring</td><td>Python RE (array math)</td><td><code>CURS3_0F_TH3_G4UNT</code></td></tr>
+<tr><td>3</td><td>Slytherin's Locket</td><td>Base64 × 5</td><td><code>S3CR3T_0F_S4L4Z4R</code></td></tr>
+<tr><td>4</td><td>Hufflepuff's Cup</td><td>Python date check bypass</td><td><code>V3SS3L_0F_H3LG4</code></td></tr>
+<tr><td>5</td><td>Ravenclaw's Diadem</td><td>XOR cipher</td><td><code>W1SD0M_B3Y0ND_M34SUR3</code></td></tr>
+<tr><td>6</td><td>Nagini</td><td>XOR cipher</td><td><code>V3N0M_0F_TH3_D4RK_L0RD</code></td></tr>
+<tr><td>7</td><td>Harry Potter</td><td>Static HTML + JavaScript</td><td><code>N31TH3R_C4N_L1V3</code></td></tr>
+</table>
+<p>Challenges 1–7 stand on their own. The final needs all seven flags.</p>
+
+<h2>1. Tom Riddle's Diary</h2>
+<blockquote>A dark diary that absorbs the soul of its writer. Tom Riddle poured a fragment of himself into its pages, encoding his secrets beneath five layers of obfuscation. Only those who unravel each layer will hear him speak.</blockquote>
+<p>File: <code>Challenge.txt</code>. The flag was hidden with ROT13 → binary → reverse → Base64 → hex, so you undo it in the opposite order: hex → Base64 → reverse → binary → ROT13.</p>
+<pre><code>import base64, codecs
+
+data = open("Challenge.txt").read().strip()
+s = bytes.fromhex(data).decode()            # 1. hex
+s = base64.b64decode(s).decode()            # 2. Base64
+s = s[::-1]                                 # 3. reverse
+s = "".join(chr(int(b, 2)) for b in s.split())  # 4. binary
+print(codecs.decode(s, "rot13"))            # 5. ROT13</code></pre>
+<p>Flag: <code>M3M0RY_0F_TH3_H31R</code></p>
+
+<h2>2. Marvolo Gaunt's Ring</h2>
+<blockquote>An ancient ring bearing the Resurrection Stone, once a proud heirloom of the Gaunt family — Slytherin's last descendants. Voldemort hid a piece of his soul within it, locking it behind a cipher of numbers. Reverse the math to break the curse.</blockquote>
+<p>File: <code>horcrux_ring.py</code>. The script holds an array of small numbers. Each one is a character code minus 40, so add 40 back:</p>
+<pre><code>ring = [27, 45, 42, 43, 11, 55, 8, 30, 55, 44, 32, 11, 55, 31, 12, 45, 38, 44]
+print("".join(chr(i + 40) for i in ring))</code></pre>
+<p>Flag: <code>CURS3_0F_TH3_G4UNT</code></p>
+
+<h2>3. Slytherin's Locket</h2>
+<blockquote>A golden locket bearing the serpentine S of Salazar Slytherin. The soul fragment within is sealed behind five consecutive layers of encoding — like a snake coiled five times around its secret. Peel each layer to reach the core.</blockquote>
+<p>File: <code>locket.py</code>. The input is the flag Base64-encoded five times over. Decode it five times:</p>
+<pre><code>import base64
+
+s = "Vm14b2QxUXhTa2RXYmtaVllrWmFXbHBYZEV0VFJtUkZVbXMxVGxKc1NrWldWekZIVkRGS2NtRjZhejA5"
+for _ in range(5):
+    s = base64.b64decode(s).decode()
+print(s)</code></pre>
+<p>Flag: <code>S3CR3T_0F_S4L4Z4R</code></p>
+
+<h2>4. Hufflepuff's Cup</h2>
+<blockquote>A small golden cup once belonging to Helga Hufflepuff, stolen and twisted into a vessel of dark magic. The cup only reveals its secret on one specific night — the night Voldemort first fell. You must convince it that night has come again.</blockquote>
+<p>File: <code>goblet.py</code>. The script only gives up the flag when the date is <code>1981-10-31</code>, Halloween 1981, the night of the attack on Godric's Hollow. Make it believe that is today, for example by patching the date the check reads, and the cup speaks.</p>
+<p>Flag: <code>V3SS3L_0F_H3LG4</code></p>
+
+<h2>5. Ravenclaw's Diadem</h2>
+<blockquote>"Wit beyond measure is man's greatest treasure." The lost diadem of Rowena Ravenclaw, said to enhance the wisdom of its wearer, is locked behind a cipher that only the worthy can break. The key is the House itself — speak its name to unlock wisdom.</blockquote>
+<p>File: <code>diadem.py</code>. A repeating-key XOR. The hint says the key is the House's name: <code>RAVENCLAW</code>.</p>
+<pre><code>def xor(data: bytes, key: bytes) -&gt; bytes:
+    return bytes(b ^ key[i % len(key)] for i, b in enumerate(data))
+
+print(xor(ciphertext, b"RAVENCLAW").decode())</code></pre>
+<p>Flag: <code>W1SD0M_B3Y0ND_M34SUR3</code></p>
+
+<h2>6. Nagini</h2>
+<blockquote>Voldemort's great serpent — loyal, ancient, and deadly. She speaks only in Parseltongue and guards her master's darkest secret. To hear what she whispers, you must name the other great serpent that once haunted the Chamber of Secrets for a thousand years.</blockquote>
+<p>File: <code>nagini.py</code>. Same XOR idea as the Diadem. The other great serpent of the Chamber of Secrets is the Basilisk, so the key is <code>BASILISK</code>.</p>
+<pre><code>print(xor(ciphertext, b"BASILISK").decode())</code></pre>
+<p>Flag: <code>V3N0M_0F_TH3_D4RK_L0RD</code></p>
+
+<h2>7. Harry Potter</h2>
+<blockquote>The seventh and final Horcrux — unintentional, unknown, living. A door stands between you and the truth. But like Harry in the Forbidden Forest, you must first walk toward death before the secret reveals itself.</blockquote>
+<p>File: <code>index.html</code>, a static page you open straight in the browser.</p>
+<ol>
+<li>Type <code>AVADA KEDAVRA</code> and cast it. The description changes to "The door is silent now..."</li>
+<li>View the page source (Ctrl+U). An HTML comment is hiding there:</li>
+</ol>
+<pre><code>&lt;!-- Harry falls...
+     But a soul fragment does not die so easily.
+     The Horcrux stirs — the true name echoes from beyond:
+     TjMxVEgzUl9DNE5fTDFWMw== --&gt;</code></pre>
+<ol start="3">
+<li>Base64-decode it: <code>TjMxVEgzUl9DNE5fTDFWMw==</code> → <code>N31TH3R_C4N_L1V3</code>.</li>
+<li>Type the unlock spell <code>4L0H0M0R4</code> (ALOHOMORA in leetspeak) and the page shows the flag.</li>
+</ol>
+<p>The comment is in the source the whole time, so you could read it without casting the curse first. The story just asks you to walk toward death before the door opens.</p>
+<p>Flag: <code>N31TH3R_C4N_L1V3</code></p>
+
+<h2>Final: Voldemort</h2>
+<blockquote>All seven Horcruxes have been found and destroyed. Now face the Dark Lord himself. Submit every fragment — and the ritual will return an encrypted cipher. You must decrypt it yourself.</blockquote>
+<p>The final is the Voldemort web service. Submit all seven sub-flags, in order. The service does not hand you the flag. It returns a Base64 ciphertext with two hints:</p>
+<pre><code>Key    = MD5(fragment1-fragment2-…-fragment7)
+Cipher = AES-128-ECB</code></pre>
+<p>Join the seven flags with <code>-</code> in Horcrux order, MD5 the string, and use the first 16 characters of the hex digest as the AES key:</p>
+<pre><code>import base64, hashlib
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import unpad
+
+flags = "-".join([
+    "M3M0RY_0F_TH3_H31R",
+    "CURS3_0F_TH3_G4UNT",
+    "S3CR3T_0F_S4L4Z4R",
+    "V3SS3L_0F_H3LG4",
+    "W1SD0M_B3Y0ND_M34SUR3",
+    "V3N0M_0F_TH3_D4RK_L0RD",
+    "N31TH3R_C4N_L1V3",
+])
+key = hashlib.md5(flags.encode()).hexdigest()   # 46778c6efe9659e4b45e3df20f825935
+key_bytes = key.encode()[:16]
+
+ct = base64.b64decode("&lt;ciphertext from the page&gt;")
+print(unpad(AES.new(key_bytes, AES.MODE_ECB).decrypt(ct), 16).decode())</code></pre>
+<p>Order matters: put the flags in the wrong order and the key is wrong, and so is everything after it.</p>
+<p>Master flag:</p>
+<pre><code>STDIOCTF2026{TH3_D4RK_L0RD_H4S_F4LL3N}</code></pre>
+
+<h2>Wrap-up</h2>
+<p>Each Horcrux is a short warm-up in one basic skill: layered encodings, reading a small Python script, a date check, repeating-key XOR, and looking at page source. The final ties them together with a key derived from all seven answers, so you cannot skip a single fragment.</p>
+
+</div>
+
+<div class="post-body lb" lang="th">
+<p><strong>Fragments of the Dark Lord</strong> เป็นโจทย์หมวด Misc แบบเป็นชุดที่ผมออกให้ <strong>STDIO CTF 2026</strong> (2600 Thailand รอบคัดเลือกตัวแทนไป Global Cybersecurity Camp 2027) มีโจทย์ย่อย 7 ข้อตาม Horcrux แต่ละชิ้น และข้อ Final ที่ต้องใช้ flag ครบทั้ง 7</p>
+
+<blockquote>Seven fragments of a shattered soul, scattered across time and memory. Each Horcrux hides a secret — find it, claim it, and carry it forward.<br/>When all seven are yours, bring them before the Dark Lord. Only then will the final seal break.<br/><br/>วิญญาณที่ถูกแบ่งเป็นเจ็ดชิ้น ซ่อนอยู่ในสิ่งของที่มืดที่สุดของโลกเวทมนตร์ รวบรวมทั้งเจ็ด แล้วนำไปเผชิญหน้ากับ Dark Lord เพราะมีเพียงผู้ที่ครอบครองทุกชิ้นส่วนเท่านั้นที่จะทำลายเขาได้</blockquote>
+
+<p>มีสองเรื่องที่ควรรู้ก่อนเริ่ม</p>
+<ul>
+<li>flag ของโจทย์ย่อยทั้ง 7 ข้อเป็นข้อความเปล่า ไม่มี wrapper เช่น <code>M3M0RY_0F_TH3_H31R</code></li>
+<li>มีแค่ flag ของข้อ Final ที่อยู่ในรูป <code>STDIOCTF2026{...}</code></li>
+</ul>
+
+<h2>ภาพรวม</h2>
+<table>
+<tr><th>#</th><th>Horcrux</th><th>ประเภท</th><th>Flag</th></tr>
+<tr><td>1</td><td>Tom Riddle's Diary</td><td>Encoding ซ้อน 5 ชั้น</td><td><code>M3M0RY_0F_TH3_H31R</code></td></tr>
+<tr><td>2</td><td>Marvolo Gaunt's Ring</td><td>Python RE (คำนวณ array)</td><td><code>CURS3_0F_TH3_G4UNT</code></td></tr>
+<tr><td>3</td><td>Slytherin's Locket</td><td>Base64 × 5</td><td><code>S3CR3T_0F_S4L4Z4R</code></td></tr>
+<tr><td>4</td><td>Hufflepuff's Cup</td><td>Bypass การเช็ควันที่ใน Python</td><td><code>V3SS3L_0F_H3LG4</code></td></tr>
+<tr><td>5</td><td>Ravenclaw's Diadem</td><td>XOR cipher</td><td><code>W1SD0M_B3Y0ND_M34SUR3</code></td></tr>
+<tr><td>6</td><td>Nagini</td><td>XOR cipher</td><td><code>V3N0M_0F_TH3_D4RK_L0RD</code></td></tr>
+<tr><td>7</td><td>Harry Potter</td><td>Static HTML + JavaScript</td><td><code>N31TH3R_C4N_L1V3</code></td></tr>
+</table>
+<p>ข้อ 1–7 ทำแยกกันได้ ส่วนข้อ Final ต้องใช้ flag ครบทั้ง 7</p>
+
+<h2>1. Tom Riddle's Diary</h2>
+<blockquote>A dark diary that absorbs the soul of its writer. Tom Riddle poured a fragment of himself into its pages, encoding his secrets beneath five layers of obfuscation. Only those who unravel each layer will hear him speak.</blockquote>
+<p>ไฟล์ <code>Challenge.txt</code> ตอนซ่อน flag ผมทำ ROT13 → binary → reverse → Base64 → hex ตามลำดับ เวลาแก้ก็ย้อนกลับ: hex → Base64 → reverse → binary → ROT13</p>
+<pre><code>import base64, codecs
+
+data = open("Challenge.txt").read().strip()
+s = bytes.fromhex(data).decode()            # 1. hex
+s = base64.b64decode(s).decode()            # 2. Base64
+s = s[::-1]                                 # 3. reverse
+s = "".join(chr(int(b, 2)) for b in s.split())  # 4. binary
+print(codecs.decode(s, "rot13"))            # 5. ROT13</code></pre>
+<p>Flag: <code>M3M0RY_0F_TH3_H31R</code></p>
+
+<h2>2. Marvolo Gaunt's Ring</h2>
+<blockquote>An ancient ring bearing the Resurrection Stone, once a proud heirloom of the Gaunt family — Slytherin's last descendants. Voldemort hid a piece of his soul within it, locking it behind a cipher of numbers. Reverse the math to break the curse.</blockquote>
+<p>ไฟล์ <code>horcrux_ring.py</code> ในสคริปต์มี array ตัวเลขเล็กๆ แต่ละตัวคือรหัสตัวอักษรที่ลบไป 40 แค่บวก 40 กลับก็อ่านได้</p>
+<pre><code>ring = [27, 45, 42, 43, 11, 55, 8, 30, 55, 44, 32, 11, 55, 31, 12, 45, 38, 44]
+print("".join(chr(i + 40) for i in ring))</code></pre>
+<p>Flag: <code>CURS3_0F_TH3_G4UNT</code></p>
+
+<h2>3. Slytherin's Locket</h2>
+<blockquote>A golden locket bearing the serpentine S of Salazar Slytherin. The soul fragment within is sealed behind five consecutive layers of encoding — like a snake coiled five times around its secret. Peel each layer to reach the core.</blockquote>
+<p>ไฟล์ <code>locket.py</code> input คือ flag ที่ encode ด้วย Base64 ซ้อนกัน 5 ชั้น ก็ decode 5 รอบ</p>
+<pre><code>import base64
+
+s = "Vm14b2QxUXhTa2RXYmtaVllrWmFXbHBYZEV0VFJtUkZVbXMxVGxKc1NrWldWekZIVkRGS2NtRjZhejA5"
+for _ in range(5):
+    s = base64.b64decode(s).decode()
+print(s)</code></pre>
+<p>Flag: <code>S3CR3T_0F_S4L4Z4R</code></p>
+
+<h2>4. Hufflepuff's Cup</h2>
+<blockquote>A small golden cup once belonging to Helga Hufflepuff, stolen and twisted into a vessel of dark magic. The cup only reveals its secret on one specific night — the night Voldemort first fell. You must convince it that night has come again.</blockquote>
+<p>ไฟล์ <code>goblet.py</code> สคริปต์จะคาย flag ก็ต่อเมื่อวันที่เป็น <code>1981-10-31</code> คือคืนฮาโลวีนปี 1981 ที่ Voldemort บุก Godric's Hollow ต้องทำให้มันเชื่อว่าวันนี้คือคืนนั้น เช่น แก้ค่าวันที่ที่สคริปต์ใช้เช็ค แล้วถ้วยก็จะยอมพูด</p>
+<p>Flag: <code>V3SS3L_0F_H3LG4</code></p>
+
+<h2>5. Ravenclaw's Diadem</h2>
+<blockquote>"Wit beyond measure is man's greatest treasure." The lost diadem of Rowena Ravenclaw, said to enhance the wisdom of its wearer, is locked behind a cipher that only the worthy can break. The key is the House itself — speak its name to unlock wisdom.</blockquote>
+<p>ไฟล์ <code>diadem.py</code> เป็น XOR แบบ key วนซ้ำ คำใบ้บอกว่า key คือชื่อบ้าน ก็คือ <code>RAVENCLAW</code></p>
+<pre><code>def xor(data: bytes, key: bytes) -&gt; bytes:
+    return bytes(b ^ key[i % len(key)] for i, b in enumerate(data))
+
+print(xor(ciphertext, b"RAVENCLAW").decode())</code></pre>
+<p>Flag: <code>W1SD0M_B3Y0ND_M34SUR3</code></p>
+
+<h2>6. Nagini</h2>
+<blockquote>Voldemort's great serpent — loyal, ancient, and deadly. She speaks only in Parseltongue and guards her master's darkest secret. To hear what she whispers, you must name the other great serpent that once haunted the Chamber of Secrets for a thousand years.</blockquote>
+<p>ไฟล์ <code>nagini.py</code> ใช้ XOR แบบเดียวกับ Diadem งูยักษ์อีกตัวที่อยู่ในห้องแห่งความลับมาพันปีคือ Basilisk เพราะฉะนั้น key คือ <code>BASILISK</code></p>
+<pre><code>print(xor(ciphertext, b"BASILISK").decode())</code></pre>
+<p>Flag: <code>V3N0M_0F_TH3_D4RK_L0RD</code></p>
+
+<h2>7. Harry Potter</h2>
+<blockquote>The seventh and final Horcrux — unintentional, unknown, living. A door stands between you and the truth. But like Harry in the Forbidden Forest, you must first walk toward death before the secret reveals itself.</blockquote>
+<p>ไฟล์ <code>index.html</code> เป็นหน้าเว็บ static เปิดในเบราว์เซอร์ได้เลย</p>
+<ol>
+<li>พิมพ์ <code>AVADA KEDAVRA</code> แล้วร่าย ข้อความจะเปลี่ยนเป็น "The door is silent now..."</li>
+<li>เปิด source ของหน้า (Ctrl+U) จะเจอ HTML comment ซ่อนอยู่</li>
+</ol>
+<pre><code>&lt;!-- Harry falls...
+     But a soul fragment does not die so easily.
+     The Horcrux stirs — the true name echoes from beyond:
+     TjMxVEgzUl9DNE5fTDFWMw== --&gt;</code></pre>
+<ol start="3">
+<li>Base64 decode <code>TjMxVEgzUl9DNE5fTDFWMw==</code> ได้ <code>N31TH3R_C4N_L1V3</code></li>
+<li>พิมพ์คาถาปลดล็อก <code>4L0H0M0R4</code> (ALOHOMORA แบบ leetspeak) หน้าเว็บจะแสดง flag</li>
+</ol>
+<p>จริงๆ comment นี้อยู่ใน source ตลอด จะเปิดดูเลยโดยไม่ร่ายคาถาก่อนก็ได้ แต่เนื้อเรื่องอยากให้เดินเข้าหาความตายก่อนประตูถึงจะเปิด</p>
+<p>Flag: <code>N31TH3R_C4N_L1V3</code></p>
+
+<h2>Final: Voldemort</h2>
+<blockquote>All seven Horcruxes have been found and destroyed. Now face the Dark Lord himself. Submit every fragment — and the ritual will return an encrypted cipher. You must decrypt it yourself.</blockquote>
+<p>ข้อสุดท้ายคือ Voldemort web service ใส่ flag ย่อยทั้ง 7 ตามลำดับแล้วกด submit ระบบจะไม่ให้ flag ตรงๆ แต่คืน ciphertext แบบ Base64 มาพร้อมคำใบ้</p>
+<pre><code>Key    = MD5(fragment1-fragment2-…-fragment7)
+Cipher = AES-128-ECB</code></pre>
+<p>เอา flag ทั้ง 7 มาต่อกันด้วย <code>-</code> ตามลำดับ Horcrux, hash ด้วย MD5 แล้วใช้ 16 ตัวแรกของ hex digest เป็น AES key</p>
+<pre><code>import base64, hashlib
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import unpad
+
+flags = "-".join([
+    "M3M0RY_0F_TH3_H31R",
+    "CURS3_0F_TH3_G4UNT",
+    "S3CR3T_0F_S4L4Z4R",
+    "V3SS3L_0F_H3LG4",
+    "W1SD0M_B3Y0ND_M34SUR3",
+    "V3N0M_0F_TH3_D4RK_L0RD",
+    "N31TH3R_C4N_L1V3",
+])
+key = hashlib.md5(flags.encode()).hexdigest()   # 46778c6efe9659e4b45e3df20f825935
+key_bytes = key.encode()[:16]
+
+ct = base64.b64decode("&lt;ciphertext จากหน้าเว็บ&gt;")
+print(unpad(AES.new(key_bytes, AES.MODE_ECB).decrypt(ct), 16).decode())</code></pre>
+<p>ลำดับสำคัญมาก ถ้าเรียง flag ผิด key ก็ผิด แล้วทุกอย่างหลังจากนั้นก็ผิดตาม</p>
+<p>Master flag</p>
+<pre><code>STDIOCTF2026{TH3_D4RK_L0RD_H4S_F4LL3N}</code></pre>
+
+<h2>สรุป</h2>
+<p>Horcrux แต่ละชิ้นเป็นโจทย์วอร์มอัปสั้นๆ ฝึกทักษะพื้นฐานทีละเรื่อง ทั้ง encoding ซ้อนชั้น อ่านสคริปต์ Python สั้นๆ การเช็ควันที่ XOR แบบ key วนซ้ำ และการดู source ของหน้าเว็บ ส่วนข้อ Final มัดทุกอย่างเข้าด้วยกันด้วย key ที่สร้างจากคำตอบทั้ง 7 ข้อ เลยข้ามชิ้นไหนไปไม่ได้เลย</p>
+
+</div>
+
+<div class="share-section">
+<span class="share-label">แชร์บทความนี้</span>
+<div class="share-buttons">
+<a class="share-btn share-x" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.733-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          X / Twitter
+        </a>
+<a class="share-btn share-li" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
+          LinkedIn
+        </a>
+<a class="share-btn share-fb" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
+          Facebook
+        </a>
+<button class="share-btn share-copy" onclick="copyLink(this)">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><rect height="13" rx="2" ry="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+<span>Copy Link</span>
+</button>
+</div>
+</div>
+<div class="post-footer">
+<div class="author-card">
+<img alt="Sabastiaz" class="author-avatar" src="../pic/Sabastiaz_Sly.png"/>
+<div>
+<div class="author-name">Sabastiaz</div>
+<div class="author-creds">Red Team Sorcerer | OSEP | OSCP | CAPE | CPTS | CRTO | C-ADPenX | Tenable.VM Specialist | Tenable Guardian Thailand</div>
+</div>
+</div>
+<div class="post-navlinks">
+<a class="post-navlink prev" href="dream-sequence-2-stdio-2026.html"><span class="post-navlink-label">← Previous</span><span class="post-navlink-title">The Dream Sequence 2: False Awakening</span></a>
+</div>
+<a class="post-back" href="../trials.html">← Back to Trials</a>
+</div>
+</div>
+</div>
+<script src="../stars.js"></script>
+<script src="../notif.js"></script>
+<script>
+  const ham = document.getElementById('nav-hamburger');
+  const ul  = document.querySelector('.nav-links');
+  if (ham) ham.addEventListener('click', () => {
+    const open = ham.getAttribute('aria-expanded') === 'true';
+    ham.setAttribute('aria-expanded', String(!open));
+    ul.classList.toggle('open', !open);
+  });
+</script>
+<script>
+(function(){
+  var u=encodeURIComponent(location.href);
+  var t=encodeURIComponent(document.title);
+  var x=document.querySelector('.share-x');
+  var li=document.querySelector('.share-li');
+  var fb=document.querySelector('.share-fb');
+  if(x)x.href='https://twitter.com/intent/tweet?url='+u+'&text='+t;
+  if(li)li.href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
+  if(fb)fb.href='https://www.facebook.com/sharer/sharer.php?u='+u;
+})();
+function copyLink(btn){
+  navigator.clipboard.writeText(location.href).then(function(){
+    var span=btn.querySelector('span');
+    span.textContent='✓ Copied!';
+    btn.style.color='var(--gold)';
+    btn.style.borderColor='var(--gold)';
+    setTimeout(function(){span.textContent='Copy Link';btn.style.color='';btn.style.borderColor='';},2000);
+  });
+}
+</script>
+<script>
+(function(){
+  var pill=document.getElementById('lang-pill');
+  if(!pill)return;
+  var m=document.documentElement.className.match(/lang-(\w+)/);
+  var lang=m?m[1]:'th';
+  function set(l){
+    document.documentElement.classList.remove('lang-th','lang-en');
+    document.documentElement.classList.add('lang-'+l);
+    localStorage.setItem('siteLang',l);
+    pill.querySelector('.lang-th').classList.toggle('active',l==='th');
+    pill.querySelector('.lang-en').classList.toggle('active',l==='en');
+  }
+  pill.querySelector('.lang-th').addEventListener('click',function(e){e.preventDefault();set('th');});
+  pill.querySelector('.lang-en').addEventListener('click',function(e){e.preventDefault();set('en');});
+  set(lang);
+})();
+</script>
+
+<script>
+(function(){
+  var toggle=document.getElementById('toc-toggle');
+  var panel=document.getElementById('toc-panel');
+  var list=document.getElementById('toc-list');
+  if(!toggle||!panel||!list)return;
+  toggle.addEventListener('click',function(){panel.classList.toggle('open');});
+
+  function build(){
+    var lang=document.documentElement.className.match(/lang-(\w+)/);
+    lang=lang?lang[1]:'th';
+    var body=document.querySelector('.post-body.lb[lang="'+lang+'"]');
+    list.innerHTML='';
+    if(!body)return;
+    var heads=body.querySelectorAll('h2');
+    heads.forEach(function(h){
+      var id=h.id;
+      var li=document.createElement('li');
+      var a=document.createElement('a');
+      a.href='#'+id;
+      a.textContent=h.textContent;
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+        panel.classList.remove('open');
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  }
+  build();
+  new MutationObserver(build).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<script>
+(function(){
+  var btn=document.getElementById('back-to-top');
+  window.addEventListener('scroll',function(){btn.classList.toggle('visible',window.scrollY>300);},{passive:true});
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+<script data-goatcounter="https://sabastiaz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

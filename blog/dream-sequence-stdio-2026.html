@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<script>
+(function(){var s=localStorage.getItem('siteLang');var a=(navigator.language||'').toLowerCase().startsWith('th')?'th':'en';document.documentElement.classList.add('lang-'+(s||a));})();
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dream Sequence: เฉลยโจทย์ STDIO CTF 2026 หมวด Misc | Sabastiaz</title>
+<meta content="Author's write-up of Dream Sequence, a hard audio challenge from STDIO CTF 2026: three real carriers, two decoys, drift alignment, geometry as a key, and a broken PNG." name="description"/>
+<meta content="Ratthapong Sommanus (Sabastiaz)" name="author"/>
+<meta content="index, follow" name="robots"/>
+<meta content="#1a1008" name="theme-color"/>
+<meta content="Dream Sequence: STDIO CTF 2026 Challenge Write-up (Misc) | Sabastiaz" property="og:title"/>
+<meta content="Author's write-up of Dream Sequence, a hard audio challenge from STDIO CTF 2026: three real carriers, two decoys, drift alignment, geometry as a key, and a broken PNG." property="og:description"/>
+<meta content="https://sabastiaz.lol/pic/thumb/dream-sequence.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../favicon.ico?v=6" rel="icon" type="image/x-icon"/>
+<link href="../favicon-32.png?v=6" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../favicon-16.png?v=6" rel="icon" sizes="16x16" type="image/png"/>
+<link href="https://sabastiaz.lol/blog/dream-sequence-stdio-2026.html" rel="canonical"/>
+
+<style>
+    .post-back{display:inline-flex;align-items:center;gap:.4rem;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.12em;color:var(--text-muted);text-decoration:none;margin-bottom:2rem;transition:color .2s}
+    .post-back:hover{color:var(--gold)}
+    .post-header{margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid rgba(201,168,76,.15)}
+    .post-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+    .post-tag{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.08em;padding:.15rem .5rem;border-radius:2px}
+    .tag-en    {color:#6bc5d2;background:rgba(107,197,210,.1);border:1px solid rgba(107,197,210,.22)}
+    .tag-th    {color:#c39bd3;background:rgba(195,155,211,.1);border:1px solid rgba(195,155,211,.22)}
+    .tag-cert  {color:var(--gold2);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.22)}
+    .tag-lab   {color:#5dba6a;background:rgba(93,186,106,.1);border:1px solid rgba(93,186,106,.22)}
+    .tag-pentest{color:#e07b5a;background:rgba(224,123,90,.1);border:1px solid rgba(224,123,90,.22)}
+    .tag-life  {color:#a89bc2;background:rgba(168,155,194,.1);border:1px solid rgba(168,155,194,.22)}
+    .tag-ctf   {color:#63d4af;background:rgba(99,212,175,.1);border:1px solid rgba(99,212,175,.22)}
+    .post-meta-row{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.2rem;font-size:.78rem;color:var(--text-muted)}
+    .post-meta-row .dot{opacity:.3}
+    .post-title{font-family:'Cinzel',serif;font-size:clamp(1.3rem,4vw,2rem);font-weight:700;color:var(--text);line-height:1.35;margin:0}
+    .post-body{max-width:740px;line-height:1.9;color:var(--text-muted);font-size:.97rem}
+    .post-body h2{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:600;color:var(--gold);margin:2.5rem 0 1rem;padding-bottom:.4rem;border-bottom:1px solid rgba(201,168,76,.15)}
+    .post-body h3{font-family:'Cinzel',serif;font-size:.88rem;font-weight:600;color:var(--text);margin:1.8rem 0 .8rem}
+    .post-body h4{font-family:'Cinzel',serif;font-size:.8rem;font-weight:600;color:var(--text-muted);margin:1.4rem 0 .6rem}
+    .post-body p{margin:0 0 1.2rem}
+    .post-body ul,.post-body ol{padding-left:1.5rem;margin:0 0 1.2rem}
+    .post-body li{margin-bottom:.4rem}
+    .post-body strong{color:var(--text)}
+    .post-body em{font-style:italic}
+    .post-body code{font-family:'Courier New',monospace;font-size:.84rem;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.15);padding:.1rem .35rem;border-radius:3px;color:var(--gold2)}
+    .post-body pre{background:rgba(0,0,0,.45);border:1px solid rgba(201,168,76,.15);border-radius:4px;padding:1.2rem 1.4rem;overflow-x:auto;margin:0 0 1.5rem}
+    .post-body pre code{background:none;border:none;padding:0;font-size:.82rem;line-height:1.45;color:#c9c9c9}
+    .post-body table{width:100%;border-collapse:collapse;margin:0 0 1.5rem;font-size:.86rem}
+    .post-body th{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.06em;color:var(--gold);text-align:left;padding:.6rem .8rem;border-bottom:1px solid rgba(201,168,76,.25)}
+    .post-body td{padding:.5rem .8rem;border-bottom:1px solid rgba(201,168,76,.08)}
+    .post-body tr:nth-child(even) td{background:rgba(201,168,76,.02)}
+    .post-body blockquote{border-left:3px solid var(--gold);padding:.8rem 1.4rem;margin:0 0 1.5rem;background:rgba(201,168,76,.04);border-radius:0 4px 4px 0;font-style:italic}
+    .post-body a{color:var(--gold);text-decoration:none}
+    .post-body a:hover{text-decoration:underline}
+    .post-body figure{margin:1.5rem 0 2rem;text-align:center}
+    .post-body figure img{max-width:100%;border-radius:6px;border:1px solid rgba(201,168,76,.12)}
+    .post-body figcaption{font-size:.75rem;color:var(--text-muted);margin-top:.5rem;font-style:italic}
+    .post-body hr{border:none;border-top:1px solid rgba(201,168,76,.15);margin:2rem 0}
+    .source-box{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.2);border-radius:4px;padding:.9rem 1.2rem;margin:0 0 2rem;font-size:.82rem}
+    .source-box p{margin:0 0 .25rem}
+    .source-box p:last-child{margin:0}
+    .post-footer{margin-top:4rem;padding-top:2.5rem;border-top:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+    .author-card{display:flex;align-items:center;gap:1rem}
+    .author-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(201,168,76,.3)}
+    .author-name{font-family:'Cinzel',serif;font-size:.85rem;font-weight:600;color:var(--text)}
+    .author-creds{font-size:.7rem;color:var(--text-muted);margin-top:.2rem}
+  .share-section{margin-top:3rem;padding:1.5rem 0;border-top:1px solid rgba(201,168,76,.1)}
+.share-label{font-family:'Cinzel',serif;font-size:.75rem;color:var(--text-muted);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.9rem}
+.share-buttons{display:flex;gap:.6rem;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .9rem;border-radius:4px;font-size:.75rem;font-family:'Cinzel',serif;text-decoration:none;cursor:pointer;border:1px solid rgba(201,168,76,.25);background:rgba(201,168,76,.04);color:var(--text-muted);transition:border-color .2s,color .2s,background .2s}
+.share-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.08)}
+.share-btn svg{flex-shrink:0}
+.lb[lang="en"]{display:none}
+html.lang-en .lb[lang="th"]{display:none}
+html.lang-en .lb[lang="en"]{display:block}
+.lang-pill{display:inline-flex;border:1px solid rgba(201,168,76,.3);border-radius:20px;overflow:hidden;font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.08em}
+.lang-pill a{padding:.28rem .6rem;text-decoration:none;color:var(--text-muted);transition:color .15s,background .15s;line-height:1}
+.lang-pill a.active{background:rgba(201,168,76,.18);color:var(--gold);pointer-events:none}
+.lang-pill a:not(.active):hover{background:rgba(201,168,76,.08);color:var(--text)}
+
+  .post-navlinks{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+  .post-navlink{flex:1;min-width:200px;background:var(--surface2);border:1px solid rgba(201,168,76,.13);border-radius:4px;padding:1rem 1.2rem;text-decoration:none;transition:all .25s;display:flex;flex-direction:column;gap:.3rem}
+  .post-navlink:hover{border-color:rgba(201,168,76,.4);transform:translateY(-2px)}
+  .post-navlink.next{text-align:right;align-items:flex-end}
+  .post-navlink-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+  .post-navlink-title{font-size:.85rem;color:var(--gold2);line-height:1.4}
+
+  .toc-toggle{position:fixed;top:6rem;left:1.25rem;z-index:850;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(12,10,8,.85);border:1px solid rgba(201,168,76,.3);color:var(--gold);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:border-color .2s}
+  .toc-toggle:hover{border-color:var(--gold)}
+  .toc-panel{position:fixed;top:9.5rem;left:1.25rem;z-index:849;width:240px;max-height:60vh;overflow-y:auto;background:rgba(12,10,8,.95);border:1px solid rgba(201,168,76,.25);border-radius:6px;padding:1rem;display:none;backdrop-filter:blur(6px)}
+  .toc-panel.open{display:block}
+  .toc-panel-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:.6rem}
+  .toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+  .toc-list a{font-size:.78rem;color:var(--text-muted);text-decoration:none;line-height:1.4;display:block}
+  .toc-list a:hover{color:var(--gold)}
+  @media (max-width:1100px){.toc-toggle,.toc-panel{display:none}}
+</style>
+</head>
+<body>
+<canvas id="stars-canvas"></canvas>
+<nav>
+<a class="nav-logo" href="../index.html">Sabastiaz 🪄</a>
+<ul class="nav-links">
+<li><a href="../index.html">Home</a></li>
+<li><a href="../about.html">About</a></li>
+<li><a href="../skills.html">Spells</a></li>
+<li><a href="../tools.html">Arsenal</a></li>
+<li><a class="active" href="../trials.html">Trials</a></li>
+<li><a href="../writings.html">Tomes</a></li>
+<li><a href="../honor.html">Honours</a></li>
+<li><a href="../wowza.html">Wowza</a></li>
+<li><a href="../event.html">Events</a></li>
+<li><a href="../changelog.html">Updates</a></li>
+<li><a href="../contact.html">Owl Post</a></li>
+<li><a href="../book-of-light.html">📖</a></li>
+<li><a href="../cocacola.html">🥤</a></li>
+</ul>
+<div class="lang-pill" id="lang-pill">
+<a class="lang-th" href="#">TH</a>
+<a class="lang-en" href="#">EN</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<button class="toc-toggle" id="toc-toggle" aria-label="Table of contents">📜</button>
+<div class="toc-panel" id="toc-panel">
+  <div class="toc-panel-label">✦ Table of Contents ✦</div>
+  <ul class="toc-list" id="toc-list"></ul>
+</div>
+
+<div class="page">
+<div class="content">
+<a class="post-back" href="../trials.html">← Back to Trials</a>
+<div class="post-header">
+<div class="post-tags">
+<span class="post-tag tag-th">TH</span>
+<span class="post-tag tag-en">EN</span>
+<span class="post-tag tag-ctf">CTF</span>
+<span class="post-tag tag-lab">Misc · Audio</span>
+</div>
+<div class="post-meta-row">
+<span>November 29, 2026</span><span class="dot">✦</span><span>6 min read</span>
+</div>
+<h1 class="post-title"><span class="lb" lang="en">Dream Sequence: STDIO CTF 2026 Challenge Write-up (Misc)</span><span class="lb" lang="th">Dream Sequence: เฉลยโจทย์ STDIO CTF 2026 หมวด Misc</span></h1>
+</div>
+
+<div class="post-body lb" lang="en">
+<p><strong>Dream Sequence</strong> is the Misc · Hard challenge I wrote for <strong>STDIO CTF 2026</strong> (2600 Thailand), the competition that selects Thailand's representatives for Global Cybersecurity Camp (GCC) 2027. Players get a single audio file, <code>station.wav</code>.</p>
+
+<blockquote>The recorder survived.<br/>The message did not.<br/>Nothing arrived when it was supposed to.<br/>Some voices lie.<br/>Some arrive late.<br/>Some were never meant to be heard.</blockquote>
+
+<h2>1. Initial recon</h2>
+<p>Start with the file's structure.</p>
+<pre><code>ffprobe station.wav</code></pre>
+<p>The key facts:</p>
+<pre><code>PCM signed 16-bit
+48000 Hz
+Stereo
+Duration: ~86.58 seconds</code></pre>
+<p>The first interesting thing is that the file is <strong>stereo</strong>, yet the left and right channels are almost identical. Their correlation is about:</p>
+<pre><code>0.99995</code></pre>
+<p>So this is not the simple trick of hiding a different message in each ear. The small differences between the channels, in phase and timing, still carry information, which fits the hint:</p>
+<pre><code>Nothing arrived when it was supposed to.
+Some arrive late.</code></pre>
+<p>Split into Mid/Side:</p>
+<pre><code>mid  = (left + right) / 2
+side = (left - right) / 2</code></pre>
+<p><code>side</code> is far quieter than the main signal, but it still shows carrier structure. The stereo relationship was built on purpose; it is not just the same audio copied twice.</p>
+
+<h2>2. Spectrogram</h2>
+<p>A spectrogram of <code>mid</code> shows several narrow carrier lines running through the whole file.</p>
+<table>
+<tr><th>Frequency</th><th>Observation</th><th>Role</th></tr>
+<tr><td>~769 Hz</td><td>phase switches between states</td><td><strong>Real</strong></td></tr>
+<tr><td>~1423 Hz</td><td>looks data-bearing, yields no payload</td><td>Decoy</td></tr>
+<tr><td>~3575 Hz</td><td>frequency takes several levels</td><td><strong>Real</strong></td></tr>
+<tr><td>~4117 Hz</td><td>clear, distinct amplitude levels</td><td><strong>Real</strong></td></tr>
+<tr><td>~6173 Hz</td><td>suspicious, but won't reconstruct with the other streams</td><td>Decoy</td></tr>
+</table>
+<p><em>Some voices lie.</em> means not every carrier is used. <em>Some were never meant to be heard.</em> says not to listen for speech, but to read the carriers in terms of amplitude, frequency, phase, and timing.</p>
+
+<h2>3. Extracting the carriers</h2>
+<p>Band-pass each carrier and build its analytic signal with a Hilbert transform.</p>
+<pre><code>import numpy as np
+from scipy.signal import butter, sosfiltfilt, hilbert
+
+SR = 48000
+
+def bandpass(x, lo, hi):
+    sos = butter(4, [lo, hi], btype="bandpass", fs=SR, output="sos")
+    return sosfiltfilt(sos, x)
+
+def features(x, lo, hi):
+    y = bandpass(x, lo, hi)
+    z = hilbert(y)
+    amplitude = np.abs(z)
+    phase = np.unwrap(np.angle(z))
+    inst_freq = np.gradient(phase) * SR / (2 * np.pi)
+    return amplitude, phase, inst_freq</code></pre>
+<p>The key point: the three real carriers each use a different modulation.</p>
+<pre><code>4117 Hz -&gt; Amplitude
+3575 Hz -&gt; Frequency
+ 769 Hz -&gt; Phase</code></pre>
+<p>These are the real "three voices" of the challenge.</p>
+
+<h2>4. Voice #1: 4117 Hz, differential AM</h2>
+<p>The envelope of the ~4117 Hz carrier doesn't wander randomly; it clusters into about four levels (after normalising and filtering):</p>
+<pre><code>~0.022
+~0.037
+~0.053
+~0.069</code></pre>
+<p>That is <strong>4-level AM</strong>, 2 bits per symbol, not binary AM. But the values are not X coordinates. They are <strong>ΔX</strong>, the change in X from the previous point, so they have to be integrated:</p>
+<pre><code>x = 0
+for dx in dx_stream:
+    x += dx
+    points.append((x, ...))</code></pre>
+<p>The word "differential" matters here. Turning the amplitude levels straight into ASCII just gives garbage.</p>
+
+<h2>5. Voice #2: 3575 Hz, Gray-coded FSK</h2>
+<p>The ~3575 Hz carrier shows little in its amplitude. Look at its instantaneous frequency instead:</p>
+<pre><code>freq = np.gradient(phase) * SR / (2 * np.pi)</code></pre>
+<p>Once the carrier's drift is removed, the frequency falls into about four states:</p>
+<pre><code>-6.3 Hz
+-1.6 Hz
++2.1 Hz
++7.4 Hz</code></pre>
+<p>The mapping is not a straight 00, 01, 10, 11. It is <strong>Gray code</strong>:</p>
+<pre><code>lowest      -&gt; 00
+low-middle  -&gt; 01
+high-middle -&gt; 11
+highest     -&gt; 10</code></pre>
+<p>In Gray code, neighbouring states differ by a single bit. Decoding this stream gives the <strong>Y</strong> axis. So far:</p>
+<pre><code>AM  -&gt; ΔX
+FSK -&gt; Y</code></pre>
+
+<h2>6. Voice #3: 769 Hz, phase state machine</h2>
+<p>The ~769 Hz carrier is what stops this from being solvable with AM and FSK alone.</p>
+<pre><code>phase = np.angle(hilbert(carrier))</code></pre>
+<p>The phase rotates between several states. Normalised and clustered, it forms a four-state machine:</p>
+<pre><code>MOVE
+HOLD
+SYNC
+END</code></pre>
+<p>This channel doesn't add another coordinate axis. It is a <strong>control channel</strong>, much like protocol framing:</p>
+<pre><code>SYNC
+MOVE
+MOVE
+HOLD
+MOVE
+HOLD
+...
+END</code></pre>
+<p>It tells you when to read geometry and when to read the timing channel.</p>
+
+<h2>7. "Nothing arrived when it was supposed to"</h2>
+<p>Lining up the AM, FSK, and phase streams by raw timestamp doesn't work. That is the challenge's main trap. Each carrier was given:</p>
+<pre><code>different delays
++
+small clock drift</code></pre>
+<p>so the voices slowly slide apart:</p>
+<pre><code>Voice A:
+|---S---|---1---|---2---|---3---|
+
+Voice B:
+   |---S---|---1---|---2---|---3---|
+
+Voice C:
+      |---S---|---1---|---2---|---3---|</code></pre>
+<p>The offset isn't constant across the file. Estimate the drift from transitions and SYNC events:</p>
+<pre><code>delay(t) = a + b*t</code></pre>
+<p>then warp each stream back onto a common timeline:</p>
+<pre><code>corrected_t = (observed_t - offset) / drift</code></pre>
+
+<h2>8. HOLD timing is another data channel</h2>
+<p>Once the streams are aligned, the <code>HOLD</code> states turn out to have different lengths, in three groups:</p>
+<pre><code>S =  6.8 ms
+M = 11.6 ms
+L = 17.8 ms</code></pre>
+<p>It is a three-valued timing channel, but S/M/L are not trits. Read them in pairs:</p>
+<pre><code>MS -&gt; 00
+SL -&gt; 01
+LS -&gt; 10
+ML -&gt; 11</code></pre>
+<p>For example:</p>
+<pre><code>M S | S L | L S | M L
+ 00 |  01 |  10 |  11</code></pre>
+<p>gives <code>00011011</code>, the byte <code>0x1b</code>. Continue and you get a binary stream. It still isn't the flag; it is the ciphertext.</p>
+
+<h2>9. Geometry is the key</h2>
+<p>Now everything is in hand:</p>
+<pre><code>ΔX
+Y
+MOVE/HOLD states
+ciphertext bits</code></pre>
+<p>Assembling ΔX and Y during <code>MOVE</code> states gives a sequence of points, <code>P0 → P1 → P2 → ...</code>. What matters is not reading text off the picture but the <strong>shape of the path</strong>. The movement vectors between points give a turn direction via the cross product:</p>
+<pre><code>v1 = P1 - P0
+v2 = P2 - P1
+
+cross = v1[0] * v2[1] - v1[1] * v2[0]
+if cross &gt; 0:
+    turn = "L"
+elif cross &lt; 0:
+    turn = "R"
+else:
+    turn = "S"</code></pre>
+<p>Doing this over the whole path gives an ordered turn sequence, which becomes the key:</p>
+<pre><code>import hashlib
+
+key = hashlib.sha256(turn_sequence).digest()</code></pre>
+<p>That is where the flag phrase comes from: <em>voices lie but geometry doesn't</em>. Some carriers lie, but once the streams are correctly aligned, the geometry gives a deterministic result.</p>
+
+<h2>10. Decrypting the timing payload</h2>
+<p>The HOLD-timing stream is the ciphertext, XORed with a SHA-256 counter keystream:</p>
+<pre><code>SHA256(key || counter_big_endian)</code></pre>
+<pre><code>import hashlib
+
+def decrypt(ciphertext, key, counter_size):
+    stream = bytearray()
+    counter = 0
+    while len(stream) &lt; len(ciphertext):
+        ctr = counter.to_bytes(counter_size, "big")
+        stream += hashlib.sha256(key + ctr).digest()
+        counter += 1
+    return bytes(a ^ b for a, b in zip(ciphertext, stream))</code></pre>
+<p>The decrypted data turns out to be a compressed stream.</p>
+
+<h2>11. zlib</h2>
+<pre><code>import zlib
+
+png = zlib.decompress(plaintext)</code></pre>
+<p>After decompression, there is a PNG signature:</p>
+<pre><code>89 50 4e 47 0d 0a 1a 0a</code></pre>
+<p>But it won't open. Another trap.</p>
+
+<h2>12. The broken PNG</h2>
+<p>Check the chunk structure:</p>
+<pre><code>PNG signature
+IHDR
+IDAT
+...
+IEND</code></pre>
+<p>The PNG is almost entirely valid, but <strong>one IDAT CRC is wrong</strong>. A PNG CRC covers <code>chunk_type || chunk_data</code>, not the length or the old CRC. Recompute it:</p>
+<pre><code>import struct
+import zlib
+
+def fix_png_crc(data):
+    out = bytearray(data[:8])
+    pos = 8
+    while pos &lt; len(data):
+        length = struct.unpack("&gt;I", data[pos:pos + 4])[0]
+        ctype = data[pos + 4:pos + 8]
+        chunk = data[pos + 8:pos + 8 + length]
+        crc = zlib.crc32(ctype + chunk) &amp; 0xffffffff
+        out += struct.pack("&gt;I", length) + ctype + chunk + struct.pack("&gt;I", crc)
+        pos += 12 + length
+    return bytes(out)
+
+open("recovered.png", "wb").write(fix_png_crc(png))</code></pre>
+<p>Now the PNG opens.</p>
+
+<h2>13. Final layer: QR</h2>
+<p>The image is a QR code. Scanning it gives:</p>
+<pre><code>STDIO2026{v01c35_l13_but_g30m3try_d035nt}</code></pre>
+<p>Read as: <em>voices lie but geometry doesn't</em>.</p>
+
+<h2>Solve chain summary</h2>
+<ol>
+<li>Stereo file with near-identical channels; the small differences carry meaning.</li>
+<li>The spectrogram shows five carriers: three real, two decoys.</li>
+<li>4117 Hz: 4-level AM giving ΔX, which must be integrated.</li>
+<li>3575 Hz: Gray-coded 4-state FSK giving Y.</li>
+<li>769 Hz: phase state machine MOVE/HOLD/SYNC/END, the control channel.</li>
+<li>Correct each carrier's delay and clock drift onto one timeline.</li>
+<li>HOLD lengths (S/M/L) read in pairs give 2 bits per pair: the ciphertext.</li>
+<li>Geometry → L/R/S turn sequence → SHA-256 → key.</li>
+<li>XOR with the SHA-256 counter keystream → zlib → PNG → fix the IDAT CRC → QR → flag.</li>
+</ol>
+
+</div>
+
+<div class="post-body lb" lang="th">
+<p><strong>Dream Sequence</strong> เป็นโจทย์หมวด Misc ระดับ Hard ที่ผมออกให้ <strong>STDIO CTF 2026</strong> (2600 Thailand) ซึ่งเป็นการแข่งขันคัดเลือกตัวแทนประเทศไทยไป Global Cybersecurity Camp (GCC) 2027 โจทย์ให้ไฟล์เสียงมาไฟล์เดียวคือ <code>station.wav</code></p>
+
+<blockquote>The recorder survived.<br/>The message did not.<br/>Nothing arrived when it was supposed to.<br/>Some voices lie.<br/>Some arrive late.<br/>Some were never meant to be heard.</blockquote>
+
+<h2>1. Initial Recon</h2>
+<p>เริ่มจากดูโครงสร้างของไฟล์ก่อน</p>
+<pre><code>ffprobe station.wav</code></pre>
+<p>ได้ข้อมูลหลัก ๆ ว่า</p>
+<pre><code>PCM signed 16-bit
+48000 Hz
+Stereo
+Duration: ~86.58 seconds</code></pre>
+<p>จุดแรกที่น่าสนใจคือไฟล์เป็น <strong>Stereo</strong> แต่เมื่อเทียบ Left กับ Right แล้ว ทั้งสอง channel คล้ายกันมาก correlation อยู่ประมาณ</p>
+<pre><code>0.99995</code></pre>
+<p>จึงไม่น่าใช่การซ่อนข้อความคนละข้างแบบง่าย ๆ แต่ความต่างเล็ก ๆ ระหว่าง channel ทั้ง phase และ timing ยังมีข้อมูลอยู่ ซึ่งเข้ากับ hint</p>
+<pre><code>Nothing arrived when it was supposed to.
+Some arrive late.</code></pre>
+<p>ลองแยกเป็น Mid/Side</p>
+<pre><code>mid  = (left + right) / 2
+side = (left - right) / 2</code></pre>
+<p><code>side</code> เบากว่าเสียงหลักมาก แต่ยังมีโครงสร้างของ carrier อยู่ แปลว่าความสัมพันธ์ของ stereo ถูกสร้างขึ้นโดยตั้งใจ ไม่ใช่แค่ copy เสียงเดียวกันสองข้าง</p>
+
+<h2>2. Spectrogram</h2>
+<p>เมื่อเอา <code>mid</code> ไปทำ spectrogram จะเห็นเส้น carrier แคบ ๆ หลายเส้นตลอดทั้งไฟล์</p>
+<table>
+<tr><th>Frequency</th><th>สิ่งที่เห็น</th><th>บทบาท</th></tr>
+<tr><td>~769 Hz</td><td>phase เปลี่ยนเป็น state</td><td><strong>ของจริง</strong></td></tr>
+<tr><td>~1423 Hz</td><td>ดูเหมือนมีข้อมูล แต่ไม่ให้ payload</td><td>Decoy</td></tr>
+<tr><td>~3575 Hz</td><td>frequency มีหลายระดับ</td><td><strong>ของจริง</strong></td></tr>
+<tr><td>~4117 Hz</td><td>amplitude มีหลายระดับชัดเจน</td><td><strong>ของจริง</strong></td></tr>
+<tr><td>~6173 Hz</td><td>ดูน่าสงสัย แต่ประกอบกับ stream อื่นไม่ได้</td><td>Decoy</td></tr>
+</table>
+<p>ประโยค <em>Some voices lie.</em> หมายความว่าไม่ได้ใช้ทุก carrier ส่วน <em>Some were never meant to be heard.</em> บอกว่าไม่ต้องพยายามฟังเป็นเสียงพูด แต่ให้มอง carrier ในมุมของ Amplitude, Frequency, Phase และ Timing</p>
+
+<h2>3. แยก carrier ออกมา</h2>
+<p>band-pass แต่ละ carrier แล้วสร้าง analytic signal ด้วย Hilbert transform</p>
+<pre><code>import numpy as np
+from scipy.signal import butter, sosfiltfilt, hilbert
+
+SR = 48000
+
+def bandpass(x, lo, hi):
+    sos = butter(4, [lo, hi], btype="bandpass", fs=SR, output="sos")
+    return sosfiltfilt(sos, x)
+
+def features(x, lo, hi):
+    y = bandpass(x, lo, hi)
+    z = hilbert(y)
+    amplitude = np.abs(z)
+    phase = np.unwrap(np.angle(z))
+    inst_freq = np.gradient(phase) * SR / (2 * np.pi)
+    return amplitude, phase, inst_freq</code></pre>
+<p>สิ่งสำคัญคือ carrier ทั้งสามใช้ modulation คนละแบบ</p>
+<pre><code>4117 Hz -&gt; Amplitude
+3575 Hz -&gt; Frequency
+ 769 Hz -&gt; Phase</code></pre>
+<p>นี่คือ "Three Voices" ตัวจริงของโจทย์</p>
+
+<h2>4. Voice #1: 4117 Hz, Differential AM</h2>
+<p>ดู envelope ของ carrier ประมาณ 4117 Hz จะเห็นว่า amplitude ไม่ได้เปลี่ยนแบบสุ่ม แต่รวมกลุ่มเป็นประมาณ 4 ระดับ (หลัง normalize และ filter)</p>
+<pre><code>~0.022
+~0.037
+~0.053
+~0.069</code></pre>
+<p>นี่ไม่ใช่ binary AM แต่เป็น <strong>4-level AM</strong> คือ 2 bit ต่อ symbol อย่างไรก็ตามค่าที่ได้ไม่ใช่พิกัด X ตรง ๆ แต่เป็น <strong>ΔX</strong> หรือการเปลี่ยนแปลงของ X จากจุดก่อนหน้า จึงต้อง integrate</p>
+<pre><code>x = 0
+for dx in dx_stream:
+    x += dx
+    points.append((x, ...))</code></pre>
+<p>คำว่า differential ตรงนี้สำคัญ ถ้าเอาระดับ amplitude ไปแปลงเป็น ASCII ตรง ๆ จะได้แต่ขยะ</p>
+
+<h2>5. Voice #2: 3575 Hz, Gray-coded FSK</h2>
+<p>carrier ประมาณ 3575 Hz ดูจาก amplitude แล้วไม่เห็นข้อมูลชัด แต่ถ้าดู instantaneous frequency</p>
+<pre><code>freq = np.gradient(phase) * SR / (2 * np.pi)</code></pre>
+<p>แล้วเอา drift ของ carrier ออก จะเห็น frequency state ประมาณ 4 กลุ่ม</p>
+<pre><code>-6.3 Hz
+-1.6 Hz
++2.1 Hz
++7.4 Hz</code></pre>
+<p>mapping ไม่ได้เรียง 00, 01, 10, 11 ตรง ๆ แต่ใช้ <strong>Gray code</strong></p>
+<pre><code>lowest      -&gt; 00
+low-middle  -&gt; 01
+high-middle -&gt; 11
+highest     -&gt; 10</code></pre>
+<p>ข้อดีของ Gray code คือ state ที่อยู่ติดกันต่างกันแค่ 1 bit เมื่อ decode stream นี้จะได้ค่าแกน <strong>Y</strong> ตอนนี้จึงมี</p>
+<pre><code>AM  -&gt; ΔX
+FSK -&gt; Y</code></pre>
+
+<h2>6. Voice #3: 769 Hz, Phase State Machine</h2>
+<p>carrier ประมาณ 769 Hz คือส่วนที่ทำให้แกะด้วย AM/FSK อย่างเดียวไม่ได้</p>
+<pre><code>phase = np.angle(hilbert(carrier))</code></pre>
+<p>phase ถูกหมุนอยู่หลาย state เมื่อ normalize และ cluster จะได้ state machine 4 state</p>
+<pre><code>MOVE
+HOLD
+SYNC
+END</code></pre>
+<p>channel นี้ไม่ได้ให้พิกัดเพิ่มอีกแกน แต่เป็น <strong>control channel</strong> เทียบได้กับ protocol framing</p>
+<pre><code>SYNC
+MOVE
+MOVE
+HOLD
+MOVE
+HOLD
+...
+END</code></pre>
+<p>ทำให้รู้ว่าเมื่อไหร่ควรอ่าน geometry และเมื่อไหร่ควรอ่านข้อความจาก timing channel</p>
+
+<h2>7. "Nothing arrived when it was supposed to"</h2>
+<p>ถ้าเอา stream ของ AM, FSK และ Phase มารวมกันตาม timestamp ดิบ ๆ จะไม่ตรงกัน นี่คือกับดักสำคัญของโจทย์ แต่ละ carrier ถูกใส่ทั้ง</p>
+<pre><code>different delays
++
+small clock drift</code></pre>
+<p>timestamp ของแต่ละ voice จึงค่อย ๆ เหลื่อมกันไปเรื่อย ๆ</p>
+<pre><code>Voice A:
+|---S---|---1---|---2---|---3---|
+
+Voice B:
+   |---S---|---1---|---2---|---3---|
+
+Voice C:
+      |---S---|---1---|---2---|---3---|</code></pre>
+<p>offset ไม่คงที่ตลอดไฟล์ ต้องประมาณ drift จาก transition และ SYNC event</p>
+<pre><code>delay(t) = a + b*t</code></pre>
+<p>แล้ว warp แต่ละ stream กลับมาที่ timeline เดียวกัน</p>
+<pre><code>corrected_t = (observed_t - offset) / drift</code></pre>
+
+<h2>8. HOLD timing คืออีก data channel</h2>
+<p>เมื่อ align stream ได้แล้ว จะพบว่า <code>HOLD</code> แต่ละครั้งยาวไม่เท่ากัน แบ่งได้ 3 กลุ่ม</p>
+<pre><code>S =  6.8 ms
+M = 11.6 ms
+L = 17.8 ms</code></pre>
+<p>เป็น timing channel แบบสามค่า แต่ห้ามแปลง S/M/L เป็น trit ตรง ๆ ต้องอ่านทีละคู่</p>
+<pre><code>MS -&gt; 00
+SL -&gt; 01
+LS -&gt; 10
+ML -&gt; 11</code></pre>
+<p>ตัวอย่าง</p>
+<pre><code>M S | S L | L S | M L
+ 00 |  01 |  10 |  11</code></pre>
+<p>ได้ <code>00011011</code> คือ byte <code>0x1b</code> ทำไปเรื่อย ๆ จะได้ binary stream ซึ่งยังไม่ใช่ flag แต่เป็น ciphertext</p>
+
+<h2>9. Geometry คือกุญแจ</h2>
+<p>ตอนนี้มีครบแล้ว</p>
+<pre><code>ΔX
+Y
+MOVE/HOLD states
+ciphertext bits</code></pre>
+<p>เอา ΔX กับ Y มาประกอบตาม state <code>MOVE</code> จะได้ลำดับของจุด <code>P0 → P1 → P2 → ...</code> สิ่งสำคัญไม่ได้อยู่ที่การอ่านข้อความจากภาพ แต่อยู่ที่ <strong>รูปร่างของเส้นทาง</strong> จาก vector การเคลื่อนที่ระหว่างจุด หาทิศการเลี้ยวได้ด้วย cross product</p>
+<pre><code>v1 = P1 - P0
+v2 = P2 - P1
+
+cross = v1[0] * v2[1] - v1[1] * v2[0]
+if cross &gt; 0:
+    turn = "L"
+elif cross &lt; 0:
+    turn = "R"
+else:
+    turn = "S"</code></pre>
+<p>ทำกับ geometry ทั้งหมดจะได้ turn sequence ตามลำดับ แล้วเอาไปสร้าง key</p>
+<pre><code>import hashlib
+
+key = hashlib.sha256(turn_sequence).digest()</code></pre>
+<p>นี่คือที่มาของ flag: <em>voices lie but geometry doesn't</em> carrier บางตัวโกหกได้ แต่ geometry หลัง align ถูกต้องแล้วจะให้ผลเหมือนเดิมเสมอ</p>
+
+<h2>10. ถอดรหัส timing payload</h2>
+<p>stream จาก HOLD timing คือ ciphertext เข้ารหัสด้วย XOR กับ keystream ที่สร้างจาก SHA-256 แบบ counter</p>
+<pre><code>SHA256(key || counter_big_endian)</code></pre>
+<pre><code>import hashlib
+
+def decrypt(ciphertext, key, counter_size):
+    stream = bytearray()
+    counter = 0
+    while len(stream) &lt; len(ciphertext):
+        ctr = counter.to_bytes(counter_size, "big")
+        stream += hashlib.sha256(key + ctr).digest()
+        counter += 1
+    return bytes(a ^ b for a, b in zip(ciphertext, stream))</code></pre>
+<p>หลัง decrypt จะเห็นว่าข้อมูลเป็น compressed stream</p>
+
+<h2>11. zlib</h2>
+<pre><code>import zlib
+
+png = zlib.decompress(plaintext)</code></pre>
+<p>หลัง decompress จะเจอ signature ของ PNG</p>
+<pre><code>89 50 4e 47 0d 0a 1a 0a</code></pre>
+<p>แต่เปิดไม่ได้ ซึ่งเป็นกับดักอีกชั้น</p>
+
+<h2>12. PNG เสีย</h2>
+<p>ตรวจ chunk structure</p>
+<pre><code>PNG signature
+IHDR
+IDAT
+...
+IEND</code></pre>
+<p>PNG เกือบถูกทั้งหมด แต่มี <strong>CRC ของ IDAT เสียอยู่หนึ่งจุด</strong> CRC ของ PNG คำนวณจาก <code>chunk_type || chunk_data</code> ไม่รวม length และ CRC เดิม แก้ได้ด้วย</p>
+<pre><code>import struct
+import zlib
+
+def fix_png_crc(data):
+    out = bytearray(data[:8])
+    pos = 8
+    while pos &lt; len(data):
+        length = struct.unpack("&gt;I", data[pos:pos + 4])[0]
+        ctype = data[pos + 4:pos + 8]
+        chunk = data[pos + 8:pos + 8 + length]
+        crc = zlib.crc32(ctype + chunk) &amp; 0xffffffff
+        out += struct.pack("&gt;I", length) + ctype + chunk + struct.pack("&gt;I", crc)
+        pos += 12 + length
+    return bytes(out)
+
+open("recovered.png", "wb").write(fix_png_crc(png))</code></pre>
+<p>แล้ว PNG ก็เปิดได้</p>
+
+<h2>13. ชั้นสุดท้าย: QR</h2>
+<p>ภาพสุดท้ายเป็น QR Code สแกนแล้วได้</p>
+<pre><code>STDIO2026{v01c35_l13_but_g30m3try_d035nt}</code></pre>
+<p>อ่านว่า <em>voices lie but geometry doesn't</em></p>
+
+<h2>สรุป Solve Chain</h2>
+<ol>
+<li>ไฟล์เป็น stereo ที่สอง channel เกือบเหมือนกัน แต่ความต่างเล็ก ๆ มีความหมาย</li>
+<li>spectrogram เจอ 5 carrier เป็นของจริง 3 ตัว อีก 2 ตัวเป็น decoy</li>
+<li>4117 Hz: AM 4 ระดับ ให้ค่า ΔX ต้อง integrate</li>
+<li>3575 Hz: FSK 4 state ที่ใช้ Gray code ให้ค่า Y</li>
+<li>769 Hz: phase state machine MOVE/HOLD/SYNC/END เป็น control channel</li>
+<li>แก้ delay และ clock drift ของแต่ละ carrier ให้ตรง timeline เดียวกัน</li>
+<li>ความยาวของ HOLD (S/M/L) อ่านทีละคู่ ได้ 2 bit ต่อคู่ เป็น ciphertext</li>
+<li>geometry → turn sequence L/R/S → SHA-256 → key</li>
+<li>XOR ด้วย SHA-256 counter keystream → zlib → PNG → แก้ CRC ของ IDAT → QR → flag</li>
+</ol>
+
+</div>
+
+<div class="share-section">
+<span class="share-label">แชร์บทความนี้</span>
+<div class="share-buttons">
+<a class="share-btn share-x" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.733-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          X / Twitter
+        </a>
+<a class="share-btn share-li" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
+          LinkedIn
+        </a>
+<a class="share-btn share-fb" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
+          Facebook
+        </a>
+<button class="share-btn share-copy" onclick="copyLink(this)">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><rect height="13" rx="2" ry="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+<span>Copy Link</span>
+</button>
+</div>
+</div>
+<div class="post-footer">
+<div class="author-card">
+<img alt="Sabastiaz" class="author-avatar" src="../pic/Sabastiaz_Sly.png"/>
+<div>
+<div class="author-name">Sabastiaz</div>
+<div class="author-creds">Red Team Sorcerer | OSEP | OSCP | CAPE | CPTS | CRTO | C-ADPenX | Tenable.VM Specialist | Tenable Guardian Thailand</div>
+</div>
+</div>
+<div class="post-navlinks">
+<a class="post-navlink next" href="dream-sequence-2-stdio-2026.html"><span class="post-navlink-label">Next →</span><span class="post-navlink-title">The Dream Sequence 2: False Awakening</span></a>
+</div>
+<a class="post-back" href="../trials.html">← Back to Trials</a>
+</div>
+</div>
+</div>
+<script src="../stars.js"></script>
+<script src="../notif.js"></script>
+<script>
+  const ham = document.getElementById('nav-hamburger');
+  const ul  = document.querySelector('.nav-links');
+  if (ham) ham.addEventListener('click', () => {
+    const open = ham.getAttribute('aria-expanded') === 'true';
+    ham.setAttribute('aria-expanded', String(!open));
+    ul.classList.toggle('open', !open);
+  });
+</script>
+<script>
+(function(){
+  var u=encodeURIComponent(location.href);
+  var t=encodeURIComponent(document.title);
+  var x=document.querySelector('.share-x');
+  var li=document.querySelector('.share-li');
+  var fb=document.querySelector('.share-fb');
+  if(x)x.href='https://twitter.com/intent/tweet?url='+u+'&text='+t;
+  if(li)li.href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
+  if(fb)fb.href='https://www.facebook.com/sharer/sharer.php?u='+u;
+})();
+function copyLink(btn){
+  navigator.clipboard.writeText(location.href).then(function(){
+    var span=btn.querySelector('span');
+    span.textContent='✓ Copied!';
+    btn.style.color='var(--gold)';
+    btn.style.borderColor='var(--gold)';
+    setTimeout(function(){span.textContent='Copy Link';btn.style.color='';btn.style.borderColor='';},2000);
+  });
+}
+</script>
+<script>
+(function(){
+  var pill=document.getElementById('lang-pill');
+  if(!pill)return;
+  var m=document.documentElement.className.match(/lang-(\w+)/);
+  var lang=m?m[1]:'th';
+  function set(l){
+    document.documentElement.classList.remove('lang-th','lang-en');
+    document.documentElement.classList.add('lang-'+l);
+    localStorage.setItem('siteLang',l);
+    pill.querySelector('.lang-th').classList.toggle('active',l==='th');
+    pill.querySelector('.lang-en').classList.toggle('active',l==='en');
+  }
+  pill.querySelector('.lang-th').addEventListener('click',function(e){e.preventDefault();set('th');});
+  pill.querySelector('.lang-en').addEventListener('click',function(e){e.preventDefault();set('en');});
+  set(lang);
+})();
+</script>
+
+<script>
+(function(){
+  var toggle=document.getElementById('toc-toggle');
+  var panel=document.getElementById('toc-panel');
+  var list=document.getElementById('toc-list');
+  if(!toggle||!panel||!list)return;
+  toggle.addEventListener('click',function(){panel.classList.toggle('open');});
+
+  function build(){
+    var lang=document.documentElement.className.match(/lang-(\w+)/);
+    lang=lang?lang[1]:'th';
+    var body=document.querySelector('.post-body.lb[lang="'+lang+'"]');
+    list.innerHTML='';
+    if(!body)return;
+    var heads=body.querySelectorAll('h2');
+    heads.forEach(function(h){
+      var id=h.id;
+      var li=document.createElement('li');
+      var a=document.createElement('a');
+      a.href='#'+id;
+      a.textContent=h.textContent;
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+        panel.classList.remove('open');
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  }
+  build();
+  new MutationObserver(build).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<script>
+(function(){
+  var btn=document.getElementById('back-to-top');
+  window.addEventListener('scroll',function(){btn.classList.toggle('visible',window.scrollY>300);},{passive:true});
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+<script data-goatcounter="https://sabastiaz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

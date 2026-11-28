@@ -6,13 +6,21 @@
     <atom:link href="https://sabastiaz.lol/feed.xml" rel="self" type="application/rss+xml" />
     <description>New scrolls, trials, awards, and site updates from Ratthapong Sommanus (Sabastiaz) — Red Team Sorcerer, Penetration Tester, Tenable Guardian of Thailand.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 03 Nov 2026 11:50:29 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 09:00:00 +0000</lastBuildDate>
     <ttl>60</ttl>
     <image>
       <url>https://sabastiaz.lol/pic/Sabastiaz_Sly.png</url>
       <title>Sabastiaz · Red Team Sorcerer</title>
       <link>https://sabastiaz.lol/</link>
     </image>
+    <item>
+      <title>[New Blog] Bloodshed: STDIO CTF 2025 Challenge Write-up</title>
+      <link>https://sabastiaz.lol/blog/bloodshed-stdio-2025.html</link>
+      <guid isPermaLink="false">https://sabastiaz.lol/blog/bloodshed-stdio-2025.html#2026-11-29</guid>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 +0000</pubDate>
+      <category>New Blog</category>
+      <description>Author's write-up of Bloodshed, the Windows Active Directory challenge from STDIO CTF 2025: a hidden zip, ForceChangePassword, SeBackupPrivilege to ntds.dit, and RDP pass-the-hash.</description>
+    </item>
     <item>
       <title>[New Award] Tenable Exposure Management CTF 2026 (Thailand Edition) - 1st Place 🥇</title>
       <link>https://sabastiaz.lol/honor.html</link>

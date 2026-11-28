@@ -152,7 +152,7 @@
     }
     .trial-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
       gap: 1.1rem;
     }
     .trial-card {
@@ -239,6 +239,67 @@
   </div>
 
   <div class="content">
+
+    <!-- ── STDIO CTF 2026 ── -->
+    <section class="event-block fade-up" aria-labelledby="ev-stdio-2026">
+      <div class="event-head">
+        <h2 class="event-name" id="ev-stdio-2026">STDIO CTF 2026</h2>
+        <span class="event-meta">2600 Thailand · Selection for GCC 2027</span>
+      </div>
+      <div class="trial-grid">
+        <article class="trial-card cat-ad">
+          <div class="trial-chips">
+            <span class="trial-chip">Windows · Active Directory</span>
+            <span class="trial-chip diff-insane">Insane</span>
+          </div>
+          <h3 class="trial-name">Hogweird</h3>
+          <p class="trial-desc">
+            Behind Hogweird's login banner is an old legacy migration that was never quite finished. Accounts nobody
+            cleaned up, permissions nobody audited. Nothing here can be brute-forced or guessed outright, and the
+            flag comes in two parts.
+          </p>
+          <div class="trial-foot"><span>Author · Sabastiaz</span><span class="soon">Write-up soon</span></div>
+        </article>
+
+        <article class="trial-card cat-misc">
+          <div class="trial-chips">
+            <span class="trial-chip">Misc · Audio</span>
+            <span class="trial-chip diff-hard">Hard</span>
+          </div>
+          <h3 class="trial-name">Dream Sequence</h3>
+          <p class="trial-desc quote">
+            The recorder survived. The message did not. Nothing arrived when it was supposed to.
+            Some voices lie. Some arrive late. Some were never meant to be heard.
+          </p>
+          <div class="trial-foot"><span>Author · Sabastiaz</span><span class="soon">Write-up soon</span></div>
+        </article>
+
+        <article class="trial-card cat-forensic">
+          <div class="trial-chips">
+            <span class="trial-chip">Forensics · Audio</span>
+            <span class="trial-chip diff-hard">Hard</span>
+          </div>
+          <h3 class="trial-name">The Dream Sequence 2: False Awakening</h3>
+          <p class="trial-desc quote">
+            The first recorder lied. The second remembered everything, just not in the same order.
+            One ear heard the truth early, the other heard it late. Recover the sequence.
+          </p>
+          <div class="trial-foot"><span>Author · Sabastiaz</span><span class="soon">Write-up soon</span></div>
+        </article>
+
+        <article class="trial-card cat-misc">
+          <div class="trial-chips">
+            <span class="trial-chip">Misc · Series of 7 + 1</span>
+          </div>
+          <h3 class="trial-name">Fragments of the Dark Lord</h3>
+          <p class="trial-desc quote">
+            Seven fragments of a shattered soul, scattered across time and memory. Find each Horcrux and claim
+            its secret. When all seven are yours, bring them before the Dark Lord.
+          </p>
+          <div class="trial-foot"><span>Author · Sabastiaz</span><span class="soon">Write-up soon</span></div>
+        </article>
+      </div>
+    </section>
 
     <!-- ── STDIO CTF 2025 ── -->
     <section class="event-block fade-up" aria-labelledby="ev-stdio-2025">

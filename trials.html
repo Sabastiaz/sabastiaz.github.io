@@ -134,57 +134,72 @@
       .forge-meta .dot { animation: none; opacity: 1; }
     }
 
-    /* ── Teaser list of trial categories ── */
-    .teaser-grid {
+    /* ── Authored trials, grouped by event ── */
+    .event-block { margin-bottom: 3.25rem; }
+    .event-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 0.5rem 1.25rem; flex-wrap: wrap;
+      padding-bottom: 0.75rem; margin-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(201,168,76,0.18);
+    }
+    .event-name {
+      font-family: 'Cinzel', serif; font-size: 1.15rem; font-weight: 700;
+      color: var(--gold2); letter-spacing: 0.04em;
+    }
+    .event-meta {
+      font-family: 'Cinzel', serif; font-size: 0.66rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+    .trial-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-bottom: 3rem;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.1rem;
     }
-
-    .teaser {
+    .trial-card {
       background: var(--surface);
-      border: 1px solid rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.14);
       border-radius: 4px;
-      padding: 1.5rem 1.4rem;
-      text-align: center;
-      opacity: 0.75;
-      position: relative;
-      transition: all 0.25s;
+      padding: 1.4rem 1.4rem 1.25rem;
+      display: flex; flex-direction: column; gap: 0.7rem;
+      position: relative; overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
     }
-
-    .teaser:hover {
-      opacity: 1;
-      border-color: rgba(201,168,76,0.3);
-      transform: translateY(-2px);
+    .trial-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--trial-accent, var(--gold)); opacity: 0.7;
     }
-
-    .teaser-icon {
-      font-size: 1.9rem;
-      margin-bottom: 0.5rem;
-      filter: drop-shadow(0 0 8px rgba(201,168,76,0.3));
+    .trial-card:hover { border-color: rgba(201,168,76,0.38); transform: translateY(-2px); }
+    .trial-card.cat-ad      { --trial-accent: #c0563f; }
+    .trial-card.cat-network { --trial-accent: #6bc5d2; }
+    .trial-card.cat-misc    { --trial-accent: #a98fd6; }
+    .trial-card.cat-forensic{ --trial-accent: #63d4af; }
+    .trial-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .trial-chip {
+      font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 2px;
+      color: var(--text-dim); border: 1px solid rgba(201,168,76,0.22);
+      background: rgba(201,168,76,0.05);
     }
-
-    .teaser-label {
-      font-family: 'Cinzel', serif;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      color: var(--text-dim);
-      line-height: 1.4;
+    .trial-chip.diff-hard   { color: #e8a35a; border-color: rgba(232,163,90,0.4); }
+    .trial-chip.diff-insane { color: #e07070; border-color: rgba(224,112,112,0.45); }
+    .trial-name {
+      font-family: 'Cinzel', serif; font-size: 1.02rem; font-weight: 700;
+      color: var(--text); line-height: 1.35;
     }
-
-    .teaser-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 0.4rem;
-      font-style: italic;
+    .trial-desc {
+      font-size: 0.92rem; color: var(--text-dim); line-height: 1.75; flex: 1;
     }
-
-    .teaser-lock {
-      position: absolute;
-      top: 8px; right: 10px;
-      font-size: 0.75rem;
-      opacity: 0.4;
+    .trial-desc.quote { font-style: italic; }
+    .trial-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding-top: 0.6rem; border-top: 1px solid rgba(201,168,76,0.08);
+      font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+    .trial-foot .soon { color: var(--gold); opacity: 0.75; }
+    @media (prefers-reduced-motion: reduce) {
+      .trial-card { transition: none; }
+      .trial-card:hover { transform: none; }
     }
   </style>
 </head>
@@ -225,43 +240,48 @@
 
   <div class="content">
 
-    <!-- Coming Soon forge panel -->
+    <!-- ── STDIO CTF 2025 ── -->
+    <section class="event-block fade-up" aria-labelledby="ev-stdio-2025">
+      <div class="event-head">
+        <h2 class="event-name" id="ev-stdio-2025">STDIO CTF 2025</h2>
+        <span class="event-meta">2600 Thailand · 8–9 Nov 2025</span>
+      </div>
+      <div class="trial-grid">
+        <article class="trial-card cat-ad">
+          <div class="trial-chips">
+            <span class="trial-chip">System · Active Directory</span>
+          </div>
+          <h3 class="trial-name">Bloodshed</h3>
+          <p class="trial-desc">
+            A Windows domain at <code>bloodshed.stdio</code>, entered with a single low-privileged user. Climb from
+            that foothold to the top of the domain, then find where the flag is actually hiding.
+          </p>
+          <div class="trial-foot"><span>Author · Sabastiaz</span><span class="soon">Write-up soon</span></div>
+        </article>
+
+        <article class="trial-card cat-network">
+          <div class="trial-chips">
+            <span class="trial-chip">Network Forensics</span>
+          </div>
+          <h3 class="trial-name">Network 1: Multi-step File Recovery</h3>
+          <p class="trial-desc">
+            A packet capture, a handful of HTTP uploads, and a password that only makes sense on an old phone keypad.
+            Recover what was sent and unlock the last file.
+          </p>
+          <div class="trial-foot"><span>Author · Sabastiaz</span><span class="soon">Write-up soon</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Write-ups still in the forge -->
     <div class="forge-panel fade-up">
-      <div class="forge-eyebrow">The Forge Is Still Burning</div>
+      <div class="forge-eyebrow">The Write-ups Are Still Being Forged</div>
       <img class="forge-hero" src="pic/trials-coming-soon.jpg" alt="Coming Soon · Stay Tuned - neon cyberpunk anime illustration, pink-haired coder in an Akatsuki-cloud hoodie at a glowing laptop, HUD worldmap backdrop" loading="lazy">
       <p class="forge-desc">
-        Writeups, blueprints, and post-mortems of the Capture-the-Flag challenges, lab dungeons, and training puzzles
-        I've authored - what the players saw, what they didn't, and the reasoning behind the twist in each one.
+        Blueprints and post-mortems for each trial above - what the players saw, what they didn't,
+        and the reasoning behind the twist in each one.
       </p>
       <span class="forge-meta"><span class="dot"></span>Being Forged</span>
-    </div>
-
-    <!-- Teaser categories (locked placeholders) -->
-    <div class="teaser-grid fade-up">
-      <div class="teaser">
-        <span class="teaser-lock">🔒</span>
-        <div class="teaser-icon">🏴‍☠️</div>
-        <div class="teaser-label">CTF Challenges</div>
-        <div class="teaser-sub">web, crypto, pwn, OSINT</div>
-      </div>
-      <div class="teaser">
-        <span class="teaser-lock">🔒</span>
-        <div class="teaser-icon">🏰</div>
-        <div class="teaser-label">Lab Dungeons</div>
-        <div class="teaser-sub">AD, cloud, hybrid labs</div>
-      </div>
-      <div class="teaser">
-        <span class="teaser-lock">🔒</span>
-        <div class="teaser-icon">📜</div>
-        <div class="teaser-label">Training Scenarios</div>
-        <div class="teaser-sub">workshops & bootcamps</div>
-      </div>
-      <div class="teaser">
-        <span class="teaser-lock">🔒</span>
-        <div class="teaser-icon">🧩</div>
-        <div class="teaser-label">Rune Puzzles</div>
-        <div class="teaser-sub">bite-size riddles</div>
-      </div>
     </div>
 
     <div style="text-align:center; margin-top:1rem;" class="fade-up">

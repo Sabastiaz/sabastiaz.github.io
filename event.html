@@ -290,6 +290,19 @@
       color: var(--text-muted);
       opacity: 0.5;
     }
+
+    /* ── Event photo gallery ── */
+    .ev-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 0.5rem; margin-top: 0.9rem; }
+    .ev-gallery a { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; border: 1px solid rgba(201,168,76,0.15); background: var(--surface2); }
+    .ev-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.9; transition: opacity 0.2s, transform 0.3s; }
+    .ev-gallery a:hover img { opacity: 1; transform: scale(1.04); }
+    .ev-gallery a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+    .ev-more { margin-top: 0.75rem; }
+    .ev-more summary { cursor: pointer; font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); list-style: none; padding: 0.4rem 0; }
+    .ev-more summary::-webkit-details-marker { display: none; }
+    .ev-more summary::before { content: '▸ '; }
+    .ev-more[open] summary::before { content: '▾ '; }
+    @media (prefers-reduced-motion: reduce) { .ev-gallery img { transition: none; } .ev-gallery a:hover img { transform: none; } }
   </style>
 </head>
 <body>
@@ -329,6 +342,59 @@
 
   <div class="content">
     <div class="event-grid">
+
+      <!-- ── Event: NCSA Offensive Security Forum (Nov 27, 2026) ── -->
+      <div class="event-card fade-up">
+        <div class="event-banner">
+          <img src="pic/events/ncsa/poster.jpg" alt="NCSA Offensive Security Forum poster with NCSA, Hacktivate, BigFish and Wowza logos and the two speakers" />
+        </div>
+
+        <div class="event-body">
+          <div class="event-meta-row">
+            <span class="event-org-badge">NCSA · สกมช.</span>
+            <span class="event-location-badge">📍 NCSA (สกมช.)</span>
+            <span class="event-org-badge" style="background:rgba(201,168,76,0.18);border-color:rgba(201,168,76,0.4);color:var(--gold2)">🎤 Speaker</span>
+          </div>
+
+          <div class="event-title">
+            NCSA Offensive Security <span>Forum 2026</span>
+          </div>
+
+          <div class="event-desc">
+            Co-presented with Chairat Toraya (Kyokito) at the NCSA Offensive Security Forum on 27 November 2026,
+            organised by NCSA (สกมช.) with Hacktivate, BigFish and Wowza. The 120-minute session,
+            "Basic Offensive Security in the AI Era: Think Like an Attacker", covered infrastructure and Active
+            Directory, web application security (OWASP Top 10:2025, IDOR, XSS, SQL injection, a real bug bounty
+            case study), and using AI agents for offensive work with guardrails and a human in the loop.
+          </div>
+
+          <div class="ev-gallery">
+            <a href="pic/events/ncsa/group.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/group.jpg" alt="Group photo of attendees and speakers at NCSA Offensive Security Forum" loading="lazy"></a>
+            <a href="pic/events/ncsa/speakers-slide.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/speakers-slide.jpg" alt="Meet the speakers slide: Sabastiaz (Infra, Active Directory, AI Agent) and Kyokito (Web, API Security, Bug Bounty)" loading="lazy"></a>
+            <a href="pic/events/ncsa/tomyum-slide.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/tomyum-slide.jpg" alt="Both speakers on stage with a slide about asking AI how to make tom yum" loading="lazy"></a>
+            <a href="pic/events/ncsa/owasp-talk.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/owasp-talk.jpg" alt="Explaining OWASP Top 10:2025 and where AI helps" loading="lazy"></a>
+          </div>
+          <details class="ev-more">
+            <summary>14 more photos</summary>
+            <div class="ev-gallery">
+            <a href="pic/events/ncsa/room-memes.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/room-memes.jpg" alt="Wide shot of the room with offensive-security meme slides" loading="lazy"></a>
+            <a href="pic/events/ncsa/memes-talk.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/memes-talk.jpg" alt="Speaking in front of a Red Team vs PT vs VA meme slide" loading="lazy"></a>
+            <a href="pic/events/ncsa/ai-limits.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/ai-limits.jpg" alt="Slide: Where AI gets it wrong" loading="lazy"></a>
+            <a href="pic/events/ncsa/tomyum-portrait.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/tomyum-portrait.jpg" alt="Pointing at the tom yum slide" loading="lazy"></a>
+            <a href="pic/events/ncsa/web-app-part2.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/web-app-part2.jpg" alt="Opening Part II: Web Application" loading="lazy"></a>
+            <a href="pic/events/ncsa/web-app-portrait.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/web-app-portrait.jpg" alt="Web Offensive Security section" loading="lazy"></a>
+            <a href="pic/events/ncsa/burp-repeater.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/burp-repeater.jpg" alt="Walking through a Burp Repeater request example" loading="lazy"></a>
+            <a href="pic/events/ncsa/cat-slide.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/cat-slide.jpg" alt="Slide with a cat photo" loading="lazy"></a>
+            <a href="pic/events/ncsa/xss.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/xss.jpg" alt="Slide: XSS, three types, one root cause" loading="lazy"></a>
+            <a href="pic/events/ncsa/bug-bounty.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/bug-bounty.jpg" alt="Slide: real-world bug bounty case study" loading="lazy"></a>
+            <a href="pic/events/ncsa/owasp-portrait.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/owasp-portrait.jpg" alt="Pointing at the OWASP Top 10 slide" loading="lazy"></a>
+            <a href="pic/events/ncsa/wowza-on-screen.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/wowza-on-screen.jpg" alt="Wowza page on the big screen: #wowza x NCSA Offensive Security Forum" loading="lazy"></a>
+            <a href="pic/events/ncsa/certificate-a.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/certificate-a.jpg" alt="Receiving a token of appreciation from NCSA" loading="lazy"></a>
+            <a href="pic/events/ncsa/certificate-b.jpg" target="_blank" rel="noopener"><img src="pic/events/ncsa/certificate-b.jpg" alt="Receiving a token of appreciation from NCSA" loading="lazy"></a>
+            </div>
+          </details>
+        </div>
+      </div>
 
       <!-- ── Event: Tenable Exposure Management CTF, Thailand Edition 2026 (Oct 2026) ── -->
       <div class="event-card fade-up">

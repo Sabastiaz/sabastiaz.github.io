@@ -1279,3 +1279,10 @@ body[class^="pg-"] .content { max-width: none !important; width: 100% !important
 .page-hero > .page-title { max-width: 64vw; }
 @media (max-width: 1000px) { .pg-about .rr-lab { display: none !important; } }
 @media (max-width: 900px) { .page-hero > .page-title { font-size: clamp(1.9rem, 9.5vw, 3.4rem) !important; overflow-wrap: normal !important; word-break: normal !important; } }
+
+/* Trials: wide 3:1 banner art on every card; featured card stacks banner on top */
+.pg-trials .trial-thumb { aspect-ratio: 3 / 1; height: auto !important; min-height: 0 !important; }
+.pg-trials .trial-thumb img { width: 100%; height: 100% !important; object-fit: cover; object-position: center; }
+.pg-trials .trial-featured { display: flex !important; flex-direction: column; }
+.pg-trials .trial-featured > .trial-thumb { grid-row: auto; min-height: 0 !important; }
+.pg-trials .trial-featured > :not(.trial-thumb) { margin-left: 0; margin-right: 0; }

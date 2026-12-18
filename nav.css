@@ -210,3 +210,7 @@ footer.gfoot { margin-top: 2.5rem !important; padding-bottom: 1rem !important; }
 .mobile-nav .nav-group-btn { border: 0 !important; box-shadow: none !important; background: none !important; }
 .mobile-nav a[href$="book-of-light.html"]::after { content: '  The Book of Light'; }
 .mobile-nav a[href$="cocacola.html"]::after { content: '  Coca-Cola Shrine'; }
+
+/* iOS WebKit does not stretch children of a flex <button>: give the bars a real width */
+.nav-hamburger { align-items: center !important; padding: 0 !important; }
+.nav-hamburger span { width: 20px !important; flex: none; transform-origin: center; }

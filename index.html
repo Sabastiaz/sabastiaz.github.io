@@ -1,755 +1,352 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sabastiaz | Red Team Sorcerer</title>
-  <!-- SEO & Search -->
-  <meta name="description" content="Sabastiaz (Ratthapong Sommanus) - Red Team Sorcerer, Penetration Tester, Offensive Security Specialist, Founder of Wowza Group. OSEP, OSCP, CRTO, CPTS, CEH certified. Tenable Guardian of Thailand. CVE-2025-48878 discoverer." />
-  <meta name="keywords" content="Sabastiaz, Ratthapong Sommanus, Red Team, Penetration Testing, OSEP, OSCP, CRTO, CPTS, CEH, Offensive Security, Wowza Group, Cybersecurity, CVE, Tenable Guardian, Active Directory, Bigfish Enterprise, Bug Bounty, Thailand" />
-  <meta name="author" content="Ratthapong Sommanus (Sabastiaz)" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#1a1008" />
-  <meta name="color-scheme" content="dark" />
-  <!-- Open Graph / Facebook / LINE -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Sabastiaz - Red Team Sorcerer" />
-  <meta property="og:url" content="https://sabastiaz.lol/" />
-  <link rel="canonical" href="https://sabastiaz.lol/" />
-  <meta property="og:title" content="Sabastiaz | Red Team Sorcerer" />
-  <meta property="og:description" content="Penetration Tester, Offensive Security Specialist &amp; Founder of Wowza Group. Tenable Guardian of Thailand." />
-  <meta property="og:image" content="https://sabastiaz.lol/pic/Sabastiaz_Sly.png" />
-  <meta property="og:locale" content="th_TH" />
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Sabastiaz | Red Team Sorcerer" />
-  <meta name="twitter:description" content="Red Team Specialist, OSEP/OSCP/CRTO/CPTS certified. Founder of Wowza Group. Tenable Guardian of Thailand." />
-  <meta name="twitter:image" content="https://sabastiaz.lol/pic/Sabastiaz_Sly.png" />
-  <!-- Apple -->
-  <link rel="apple-touch-icon" href="pic/Sabastiaz_Sly.png" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="alternate" type="application/rss+xml" title="Sabastiaz · Red Team Sorcerer" href="/feed.xml" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=6">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=6">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=6">
-  <link rel="apple-touch-icon" sizes="180x180" href="pic/Sabastiaz_Sly.png">
-  <style>
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      padding: 7rem 2rem 4rem;
-    }
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px),
-        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px);
-      pointer-events: none;
-    }
-    .hero-glow {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -60%);
-      width: 700px; height: 700px;
-      background: radial-gradient(circle, rgba(122,31,46,0.18) 0%, rgba(201,168,76,0.06) 40%, transparent 70%);
-      pointer-events: none;
-      animation: breathe 6s ease-in-out infinite;
-    }
-    @keyframes breathe {
-      0%,100% { transform: translate(-50%,-60%) scale(1); opacity: 0.8; }
-      50%      { transform: translate(-50%,-60%) scale(1.12); opacity: 1; }
-    }
-    .candles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-    .candle { position: absolute; display: flex; flex-direction: column; align-items: center; animation: candleFloat linear infinite; }
-    .candle-flame {
-      width: 6px; height: 10px;
-      background: radial-gradient(ellipse at 50% 80%, #ffcd7a, #ff9d3d, transparent);
-      border-radius: 50% 50% 30% 30%;
-      box-shadow: 0 0 8px #ff9d3d, 0 0 20px rgba(255,157,61,0.4);
-      animation: flameFlicker 0.8s ease-in-out infinite alternate;
-    }
-    .candle-body { width: 5px; background: linear-gradient(180deg, #e8dcc8, #b8a88a); border-radius: 1px; }
-    @keyframes candleFloat {
-      0%   { transform: translateY(110vh) rotate(-2deg); opacity: 0; }
-      5%   { opacity: 1; }
-      95%  { opacity: 1; }
-      100% { transform: translateY(-10vh) rotate(2deg); opacity: 0; }
-    }
-    @keyframes flameFlicker {
-      0%   { transform: scaleX(1) scaleY(1); }
-      100% { transform: scaleX(0.85) scaleY(1.1); }
-    }
-    .hero-inner { position: relative; z-index: 2; text-align: center; max-width: 900px; }
-    .hero-school {
-      font-family: 'Cinzel', serif;
-      font-size: 0.72rem; letter-spacing: 0.32em;
-      text-transform: uppercase; color: var(--gold); opacity: 0.65; margin-bottom: 1.5rem;
-    }
-    .hero-crest {
-      font-size: 5rem; display: block; margin-bottom: 0.75rem;
-      filter: drop-shadow(0 0 24px rgba(201,168,76,0.55));
-      animation: float 5s ease-in-out infinite;
-    }
-    .hero-name {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
-      font-weight: 900; letter-spacing: 0.06em; line-height: 1.15; margin-bottom: 0.5rem;
-      background: linear-gradient(135deg, #fffbf0 0%, var(--gold2) 45%, var(--candle) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      filter: drop-shadow(0 0 20px rgba(201,168,76,0.3));
-    }
-    .hero-alias { font-family: 'Crimson Text', serif; font-style: italic; font-size: 1.3rem; color: var(--text-muted); margin-bottom: 0.4rem; letter-spacing: 0.05em; }
-    .hero-alias em { color: var(--gold2); font-style: normal; }
-    .hero-roles { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin: 1.4rem 0; }
-    .role-badge {
-      font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
-      padding: 0.3rem 0.9rem; border-radius: 2px; border: 1px solid rgba(201,168,76,0.22);
-      color: var(--text-muted); background: rgba(201,168,76,0.05);
-    }
-    .role-badge.primary { background: rgba(122,31,46,0.2); border-color: rgba(201,168,76,0.35); color: var(--gold2); }
-    .hero-tagline { font-size: 1.1rem; font-style: italic; color: var(--text-dim); max-width: 580px; margin: 0 auto 2rem; line-height: 2; }
-    .hero-discipline { font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin: 1.75rem auto 0.55rem; }
-    .hero-specialties { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--text-muted); margin: 0 auto 1.6rem; max-width: 640px; }
-    .hero-specialties .sep { color: var(--gold); opacity: 0.5; margin: 0 0.5rem; }
-    .hero-pitch { font-family: 'Crimson Text', serif; font-size: 1.1rem; color: var(--text); line-height: 1.85; max-width: 640px; margin: 0 auto 1.6rem; }
-    .ornament { display: flex; align-items: center; gap: 1rem; justify-content: center; margin: 1.5rem 0; }
-    .ornament-line { flex: 1; max-width: 130px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
-    .ornament-line.r { background: linear-gradient(90deg, var(--gold), transparent); }
-    .ornament-sym { color: var(--gold); font-size: 1rem; opacity: 0.7; }
-    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .scroll-hint {
-      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
-      font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--text-muted); opacity: 0.45; animation: fadeUpDown 2.5s ease-in-out infinite;
-    }
-    .scroll-hint-arrow { width: 1px; height: 28px; background: linear-gradient(180deg, var(--gold), transparent); }
-    @keyframes fadeUpDown {
-      0%,100% { transform: translateX(-50%) translateY(0); opacity: 0.45; }
-      50%      { transform: translateX(-50%) translateY(6px); opacity: 0.7; }
-    }
-    .stats-bar { position: relative; z-index: 1; padding: 3rem 2rem; border-top: 1px solid rgba(201,168,76,0.08); border-bottom: 1px solid rgba(201,168,76,0.08); }
-    .stats-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: center; flex-wrap: wrap; }
-    .stat-item { flex: 1; min-width: 140px; text-align: center; padding: 1rem 1.5rem; position: relative; }
-    .stat-item:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 20%; bottom: 20%; width: 1px; background: rgba(201,168,76,0.12); }
-    .stat-num { font-family: 'Cinzel', serif; font-size: 2.2rem; font-weight: 900; color: var(--gold); text-shadow: 0 0 16px rgba(201,168,76,0.4); display: block; line-height: 1; margin-bottom: 0.4rem; }
-    .stat-lbl { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
-    .proof-section { position: relative; z-index: 1; padding: 4.5rem 2rem 1.5rem; }
-    .proof-header { text-align: center; margin-bottom: 2.5rem; }
-    .proof-label { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); opacity: 0.7; margin-bottom: 0.4rem; }
-    .proof-title { font-family: 'Cinzel', serif; font-size: clamp(1.3rem, 2.4vw, 1.8rem); font-weight: 700; color: var(--gold2); text-shadow: 0 0 20px rgba(201,168,76,0.2); }
-    .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; max-width: 1100px; margin: 0 auto; }
-    .proof-card {
-      background: var(--surface2); border: 1px solid rgba(201,168,76,0.14); border-radius: 4px;
-      padding: 1.5rem 1.4rem; text-decoration: none; display: flex; flex-direction: column;
-      gap: 0.55rem; position: relative; overflow: hidden; transition: all 0.25s;
-    }
-    .proof-card::after {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, var(--maroon), var(--gold), var(--maroon)); opacity: 0; transition: opacity 0.3s;
-    }
-    .proof-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.4), 0 0 18px rgba(201,168,76,0.08); }
-    .proof-card:hover::after { opacity: 1; }
-    .proof-eyebrow { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); opacity: 0.6; }
-    .proof-icon { font-size: 1.75rem; line-height: 1; }
-    .proof-headline { font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 700; color: var(--text); line-height: 1.4; }
-    .proof-sub { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; flex: 1; }
-    .proof-link { font-family: 'Cinzel', serif; font-size: 0.63rem; letter-spacing: 0.14em; color: var(--gold); opacity: 0.6; margin-top: 0.3rem; transition: opacity 0.2s, letter-spacing 0.2s; }
-    .proof-card:hover .proof-link { opacity: 1; letter-spacing: 0.2em; }
-    @media (prefers-reduced-motion: reduce) {
-      .proof-card { transition: none; }
-      .proof-card:hover { transform: none; }
-    }
-    .featured-section { position: relative; z-index: 1; padding: 5rem 2rem; background: linear-gradient(180deg, var(--surface) 0%, transparent 100%); }
-    .featured-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-    .featured-header { text-align: center; margin-bottom: 2.75rem; }
-    .featured-label { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); opacity: 0.7; margin-bottom: 0.4rem; }
-    .featured-title { font-family: 'Cinzel', serif; font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 700; color: var(--gold2); text-shadow: 0 0 20px rgba(201,168,76,0.2); }
-    .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; max-width: 1100px; margin: 0 auto; }
-    .featured-card {
-      background: var(--surface2); border: 1px solid rgba(201,168,76,0.14); border-radius: 4px;
-      padding: 1.6rem 1.5rem; text-decoration: none; display: flex; flex-direction: column;
-      gap: 0.6rem; position: relative; overflow: hidden; transition: all 0.25s;
-    }
-    .featured-card::after {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, var(--maroon), var(--gold), var(--maroon)); opacity: 0; transition: opacity 0.3s;
-    }
-    .featured-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.4), 0 0 18px rgba(201,168,76,0.08); }
-    .featured-card:hover::after { opacity: 1; }
-    .featured-domain { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); opacity: 0.65; display: flex; align-items: center; gap: 0.5rem; }
-    .featured-domain .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: 0.6; }
-    .featured-date { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.14em; color: var(--text-muted); text-transform: uppercase; }
-    .featured-title-row { font-family: 'Cinzel', serif; font-size: 0.98rem; font-weight: 700; color: var(--text); line-height: 1.45; }
-    .featured-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; flex: 1; }
-    .featured-link { font-family: 'Cinzel', serif; font-size: 0.63rem; letter-spacing: 0.14em; color: var(--gold); opacity: 0.6; margin-top: 0.3rem; transition: opacity 0.2s, letter-spacing 0.2s; }
-    .featured-card:hover .featured-link { opacity: 1; letter-spacing: 0.2em; }
-    .featured-more { text-align: center; margin-top: 2.25rem; }
-    .featured-more a { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); text-decoration: none; opacity: 0.75; padding: 0.6rem 1.4rem; border: 1px solid rgba(201,168,76,0.3); border-radius: 2px; transition: all 0.2s; }
-    .featured-more a:hover { opacity: 1; border-color: var(--gold); background: rgba(201,168,76,0.06); }
-    @media (prefers-reduced-motion: reduce) {
-      .featured-card { transition: none; }
-      .featured-card:hover { transform: none; }
-    }
-    .grimoire-section { background: var(--surface); position: relative; z-index: 1; padding: 5rem 2rem; }
-    .grimoire-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-    .grimoire-header { text-align: center; margin-bottom: 3.5rem; }
-    .grimoire-label { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); opacity: 0.7; margin-bottom: 0.5rem; }
-    .grimoire-title { font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 700; color: var(--gold2); text-shadow: 0 0 20px rgba(201,168,76,0.25); }
-    .chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; max-width: 1100px; margin: 0 auto; }
-    .chapter-card {
-      background: var(--surface2); border: 1px solid rgba(201,168,76,0.13); border-radius: 4px;
-      padding: 1.75rem 1.6rem; text-decoration: none; display: flex; flex-direction: column;
-      gap: 0.65rem; position: relative; overflow: hidden; transition: all 0.3s;
-    }
-    .chapter-card::before {
-      content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.05), transparent);
-      transition: left 0.5s ease; pointer-events: none;
-    }
-    .chapter-card::after {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, var(--maroon), var(--gold), var(--maroon)); opacity: 0; transition: opacity 0.3s;
-    }
-    .chapter-card:hover { border-color: rgba(201,168,76,0.38); transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.45), 0 0 22px rgba(201,168,76,0.07); }
-    .chapter-card:hover::before { left: 140%; }
-    .chapter-card:hover::after  { opacity: 1; }
-    .chapter-num { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--gold); opacity: 0.5; text-transform: uppercase; }
-    .chapter-icon { font-size: 2rem; }
-    .chapter-title { font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 700; color: var(--text); line-height: 1.4; }
-    .chapter-sub { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); opacity: 0.55; margin-top: -0.1rem; }
-    .chapter-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.75; flex: 1; }
-    .chapter-arrow { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.1em; color: var(--gold); opacity: 0.5; margin-top: 0.25rem; transition: opacity 0.2s, letter-spacing 0.2s; }
-    .chapter-card:hover .chapter-arrow { opacity: 1; letter-spacing: 0.18em; }
-    .quote-section { position: relative; z-index: 1; padding: 5rem 2rem; text-align: center; background: var(--surface); }
-    .quote-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-    .big-quote { font-family: 'Crimson Text', serif; font-size: clamp(1.3rem, 3vw, 1.9rem); font-style: italic; color: var(--text-dim); line-height: 1.9; max-width: 720px; margin: 0 auto 1.5rem; position: relative; }
-    .big-quote::before { content: '\201C'; position: absolute; top: -1rem; left: -1.5rem; font-size: 5rem; color: var(--gold); opacity: 0.12; font-family: 'Cinzel', serif; line-height: 1; }
-    .big-quote span { color: var(--gold2); font-style: normal; }
-    .quote-attr { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); opacity: 0.6; }
-    /* ── Hero profile image slideshow ── */
-    .hero-profile-slideshow {
-      max-width: 320px;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      margin: 1rem auto 0;
-      position: relative;
-      filter: drop-shadow(0 0 16px rgba(201,168,76,0.25));
-    }
-    .hero-profile-img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity 1s ease;
-    }
-    .hero-profile-img.active { opacity: 1; }
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sabastiaz | Red Team Sorcerer</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&amp;family=Cinzel+Decorative:wght@700;900&amp;family=Crimson+Text:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0b0a0f;
+    --bg2: #1a1424;
+    --plum: #2a1d3a;
+    --gold: #c5a059;
+    --gold2: #e9c97f;
+    --rose: #d96c98;
+    --ivory: #f1e7d3;
+    --dim: #b9ab92;
+    --muted: #857a68;
+    --line: rgba(197,160,89,.28);
+    --magic: #a35bd6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 17px;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
 
-    /* ── Mobile ── */
-    @media (max-width: 768px) {
-      .hero { padding: 5rem 1.25rem 3rem; }
-      .hero-glow { width: 340px; height: 340px; }
-      .hero-roles { gap: 0.4rem; }
-      .role-badge { font-size: 0.58rem; padding: 0.25rem 0.7rem; }
-      .hero-tagline { font-size: 0.95rem; }
-      .hero-ctas { flex-direction: column; align-items: center; }
-      .hero-ctas a { width: 100%; max-width: 280px; text-align: center; }
-      .hero-profile-slideshow { max-width: 240px; }
+  /* ── Nav ── */
+  nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    display: flex; align-items: center; gap: 2rem;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(180deg, rgba(11,10,15,.92), rgba(11,10,15,.55) 70%, transparent);
+    backdrop-filter: blur(6px);
+  }
+  .logo { display: flex; align-items: center; gap: .6rem; font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: .12em; font-size: 1.15rem; color: var(--gold2); }
+  .logo svg { width: 30px; height: 30px; }
+  .nav-links { display: flex; gap: .3rem; list-style: none; margin-left: auto; }
+  .nav-links a {
+    font-family: 'Cinzel', serif; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--dim); padding: .5rem .85rem; border: 1px solid transparent; border-radius: 6px; transition: .25s;
+  }
+  .nav-links a:hover { color: var(--gold2); }
+  .nav-links .nav-group-btn { font-size: .72rem; padding: .5rem .85rem; }
+  .nav-links a.active { color: var(--gold2); border-color: var(--gold); box-shadow: 0 0 14px rgba(197,160,89,.35), inset 0 0 10px rgba(197,160,89,.12); }
+  .nav-icons { display: flex; gap: .9rem; color: var(--gold2); font-size: 1.05rem; }
 
-      .stats-inner { gap: 0; }
-      .stat-item { min-width: 90px; padding: 0.75rem 0.6rem; }
-      .stat-item:not(:last-child)::after { display: none; }
-      .stat-num { font-size: 1.6rem; }
-      .stat-lbl { font-size: 0.55rem; }
+  /* ── Hero ── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    padding: 7rem 0 0 5vw;
+    overflow: hidden;
+  }
+  .hero-art {
+    position: absolute; inset: 0 0 0 30%;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 80%, rgba(0,0,0,.6) 100%), linear-gradient(180deg, #000 70%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 85%, rgba(0,0,0,.7) 100%);
+  }
+  .hero-art .ha { position: absolute; inset: 0; background: center 25% / cover no-repeat; opacity: 0; transition: opacity 1.4s ease; }
+  .hero-art .ha.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .hero-art .ha { transition: none; } }
+  .hero::after { /* bottom fade + purple haze */
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 85%, rgba(163,91,214,.22), transparent 70%),
+      radial-gradient(ellipse 50% 50% at 70% 100%, rgba(163,91,214,.25), transparent 70%),
+      linear-gradient(180deg, transparent 65%, var(--bg) 98%);
+  }
+  .hero-copy { position: relative; z-index: 2; max-width: 46rem; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 1rem;
+    font-family: 'Cinzel', serif; font-size: .78rem; letter-spacing: .42em; text-transform: uppercase; color: var(--gold);
+  }
+  .eyebrow::before, .eyebrow::after { content: ''; width: 46px; height: 1px; background: var(--gold); }
+  h1 {
+    font-family: 'Cinzel Decorative', 'Cinzel', serif; font-weight: 900;
+    font-size: clamp(2.4rem, 7.4vw, 6.6rem); line-height: 1; letter-spacing: .02em;
+    margin: 1.2rem 0 .6rem; width: max-content; max-width: none; padding-right: .15em;
+    background: linear-gradient(180deg, #fff1c9 0%, var(--gold2) 40%, #a77c35 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 22px rgba(197,160,89,.35));
+  }
+  .realname { font-family: 'Cinzel', serif; font-size: clamp(1rem, 2vw, 1.5rem); letter-spacing: .38em; color: var(--ivory); }
+  .roles { margin: 1.4rem 0; color: var(--dim); line-height: 1.8; font-size: 1.05rem; }
+  .roles span + span::before { content: '·'; margin: 0 .7rem; color: var(--gold); }
+  .quote { position: relative; font-style: italic; font-size: 1.45rem; line-height: 1.6; color: var(--ivory); padding: .4rem 2rem; margin: 1.6rem 0 2.2rem; }
+  .quote::before, .quote::after { position: absolute; font-family: 'Cinzel', serif; color: var(--gold); font-size: 2.2rem; font-style: normal; }
+  .quote::before { content: '\201C'; left: 0; top: -.4rem; }
+  .quote::after { content: '\201D'; right: 0; bottom: -1.2rem; }
+  .ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-family: 'Cinzel', serif; font-weight: 700; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase;
+    padding: 1rem 1.6rem; border-radius: 6px; transition: .25s;
+  }
+  .btn-gold { color: #1c1208; background: linear-gradient(180deg, #f3d996, var(--gold) 60%, #9c7531); box-shadow: 0 0 22px rgba(197,160,89,.45); }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(197,160,89,.65); }
+  .btn-ghost { color: var(--ivory); border: 1px solid var(--gold); background: rgba(11,10,15,.5); }
+  .btn-ghost:hover { background: rgba(197,160,89,.12); }
 
-      .chapters { grid-template-columns: 1fr 1fr; }
-      .grimoire-section { padding: 3rem 1rem; }
-      .quote-section { padding: 3rem 1.25rem; }
-    }
+  /* ── Pillars ── */
+  .pillars {
+    position: relative; z-index: 3;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    max-width: none; margin: -4rem auto 0; padding: 0 clamp(1rem, 3vw, 3.5rem);
+  }
+  .pillar { text-align: center; padding: 1.2rem 1rem; }
+  .pillar + .pillar { border-left: 1px solid var(--line); }
+  .pillar-ico { font-size: 1.9rem; margin-bottom: .6rem; filter: drop-shadow(0 0 10px rgba(197,160,89,.6)); }
+  .pillar-big { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.15rem; color: var(--gold2); letter-spacing: .06em; }
+  .pillar-small { font-family: 'Cinzel', serif; font-size: .64rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-top: .4rem; }
 
-    @media (max-width: 480px) {
-      .chapters { grid-template-columns: 1fr; }
-      .stat-item { min-width: 70px; }
-    }
+  .pow { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; max-width: none; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 3.5rem); }
+  .pow-item { padding: 1.3rem 1.2rem; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(180deg, rgba(42,29,58,.6), rgba(26,20,36,.5)); text-align: center; transition: .3s; }
+  .pow-item:hover { border-color: var(--gold); box-shadow: 0 0 22px rgba(197,160,89,.25); }
+  .pow-item b { display: block; font-family: 'Cinzel', serif; color: var(--gold2); font-size: 1.05rem; letter-spacing: .04em; }
+  .pow-item span { display: block; margin-top: .35rem; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-family: 'Cinzel', serif; }
+  @media (max-width: 820px) { .pow { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  /* ── Section heading ── */
+  .sec-h { display: flex; align-items: center; justify-content: center; gap: 1.4rem; margin: 5rem 0 2rem; font-family: 'Cinzel', serif; font-size: 1.35rem; letter-spacing: .3em; color: var(--gold2); text-transform: uppercase; }
+  .sec-h::before, .sec-h::after { content: ''; width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .sec-h::after { transform: scaleX(-1); }
 
-    /* ── Cert Marquee ── */
-    .cert-marquee-section {
-      position: relative; z-index: 1;
-      padding: 3rem 0;
-      background: var(--surface);
-      overflow: hidden;
-    }
-    .cert-marquee-section::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-    .cert-marquee-label {
-      text-align: center; margin-bottom: 1.5rem;
-      font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--gold); opacity: 0.6;
-    }
-    .marquee-wrapper {
-      position: relative; width: 100%;
-    }
-    .marquee-wrapper::before, .marquee-wrapper::after {
-      content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none;
-    }
-    .marquee-wrapper::before {
-      left: 0; background: linear-gradient(90deg, var(--surface), transparent);
-    }
-    .marquee-wrapper::after {
-      right: 0; background: linear-gradient(90deg, transparent, var(--surface));
-    }
-    .marquee-track {
-      display: flex; width: max-content;
-    }
-    .marquee-track:hover { animation-play-state: paused; }
-    .marquee-item {
-      flex-shrink: 0; height: 70px; margin: 0 1.5rem;
-      opacity: 0.75;
-      transition: opacity 0.3s, filter 0.3s, transform 0.3s;
-      object-fit: contain;
-    }
-    .marquee-item:hover {
-      opacity: 1; filter: drop-shadow(0 0 12px rgba(201,168,76,0.4));
-      transform: scale(1.12);
-    }
-    @keyframes marqueeScroll {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    @media (max-width: 768px) {
-      .marquee-item { height: 50px; margin: 0 1rem; }
-    }
-  </style>
-</head>
+  /* ── Archive cards ── */
+  .archives { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.2rem; max-width: none; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 3.5rem); }
+  .arc {
+    position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+    height: 300px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
+    background: var(--bg2); transition: .35s;
+  }
+  .arc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .arc::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(11,10,15,.05) 20%, rgba(11,10,15,.75) 58%, #0b0a0f 95%); }
+  .arc:hover { border-color: var(--gold); box-shadow: 0 0 26px rgba(197,160,89,.3); transform: translateY(-4px); }
+  .arc:hover img { transform: scale(1.06); }
+  .arc-body { position: relative; z-index: 2; padding: 1.2rem 1.3rem; }
+  .arc-title { font-family: 'Cinzel', serif; font-weight: 700; font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; }
+  .arc-desc { color: var(--dim); font-size: .95rem; margin-top: .3rem; line-height: 1.4; padding-right: 2rem; }
+  .arc-go { position: absolute; right: 1.2rem; bottom: 1.3rem; width: 28px; height: 28px; border: 1px solid var(--gold2); border-radius: 50%; display: grid; place-items: center; color: var(--gold2); font-size: .85rem; }
+
+  /* ── Recent tomes + trials ── */
+  .split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem; max-width: none; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 3.5rem); }
+  .panel { border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(180deg, rgba(42,29,58,.55), rgba(26,20,36,.4)); padding: 1.6rem; }
+  .panel h3 { font-family: 'Cinzel', serif; letter-spacing: .14em; font-size: 1.25rem; color: var(--gold2); }
+  .panel .sub { font-size: .9rem; color: var(--muted); margin-bottom: 1rem; font-family: 'Cinzel', serif; letter-spacing: .1em; }
+  .chips { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .chip { font-family: 'Cinzel', serif; font-size: .66rem; letter-spacing: .1em; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 4px; color: var(--dim); }
+  .chip.on { background: var(--gold); color: #1c1208; border-color: var(--gold); }
+  .row { display: grid; grid-template-columns: 76px 1fr auto; gap: 1rem; align-items: center; padding: .8rem 0; border-top: 1px solid rgba(197,160,89,.14); }
+  .row img { width: 76px; height: 50px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); }
+  .row-t { font-weight: 600; line-height: 1.3; }
+  .row-m { font-size: .82rem; color: var(--muted); }
+  .row-arrow { color: var(--gold2); }
+  .trophies { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+  .trophy { text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 1rem .5rem; background: rgba(11,10,15,.4); }
+  .trophy b { display: block; font-family: 'Cinzel', serif; color: var(--gold2); font-size: 1.2rem; margin: .35rem 0 .2rem; }
+  .trophy small { color: var(--dim); font-size: .78rem; line-height: 1.3; display: block; }
+  .seals { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.4rem; }
+  .mq { position: relative; margin: 4rem 0 0; padding: 2.2rem 0; overflow: hidden; background: linear-gradient(180deg, rgba(42,29,58,.35), rgba(11,10,15,.2)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .mq-label { text-align: center; margin-bottom: 1.4rem; font-family: 'Cinzel', serif; font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); opacity: .75; }
+  .mq-wrap { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .mq-track { display: flex; align-items: center; width: max-content; animation: mqScroll 45s linear infinite; }
+  .mq-track:hover { animation-play-state: paused; }
+  .mq-item { flex: none; height: 78px; margin: 0 1.8rem; object-fit: contain; opacity: .8; transition: opacity .3s, transform .3s, filter .3s; }
+  .mq-item:hover { opacity: 1; transform: scale(1.12); filter: drop-shadow(0 0 12px rgba(201,168,76,.45)); }
+  @keyframes mqScroll { to { transform: translateX(-50%); } }
+  @media (max-width: 768px) { .mq-item { height: 54px; margin: 0 1.1rem; } }
+  @media (prefers-reduced-motion: reduce) { .mq-track { animation-duration: 120s; } }
+  .split > .panel { display: flex; flex-direction: column; }
+  .split > .panel .trophies { margin-top: .4rem; }
+  .trophy { padding: 1.3rem .6rem !important; font-size: 1.3rem; }
+  .trophy b { font-size: 1.6rem !important; }
+  .seals-h { margin-top: auto; padding-top: 1.6rem; font-family: 'Cinzel', serif; font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: .8rem; }
+  .seals-h::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+  .panel .seals { display: grid !important; grid-template-columns: repeat(5, minmax(0,1fr)); gap: .8rem !important; margin-top: .9rem !important; }
+  .seal2 { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: .9rem .4rem .7rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(11,10,15,.4); text-decoration: none; transition: border-color .2s, transform .2s; }
+  .seal2:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .seal2 img { width: 100%; max-width: 92px; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
+  .seal2 span { font-family: 'Cinzel', serif; font-size: .72rem; letter-spacing: .1em; color: var(--gold2); }
+  @media (max-width: 520px) { .panel .seals { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+  .seal {
+    width: 66px; height: 74px; display: grid; place-items: center; text-align: center;
+    font-family: 'Cinzel', serif; font-weight: 700; font-size: .72rem; color: var(--gold2);
+    background: radial-gradient(circle at 50% 35%, #4a1e2c, #1d0e14);
+    clip-path: polygon(50% 0, 100% 18%, 100% 70%, 50% 100%, 0 70%, 0 18%);
+    box-shadow: inset 0 0 0 2px var(--gold);
+  }
+
+  /* ── Wowza band ── */
+  .wowza { position: relative; max-width: none; margin: 5rem auto 0; padding: 0 clamp(1rem, 3vw, 3.5rem); }
+  .wowza-in { position: relative; height: 240px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); display: flex; align-items: center; padding: 0 3rem; }
+  .wowza-in img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .wowza-in::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #0b0a0f 25%, rgba(122,31,46,.55) 70%, rgba(11,10,15,.3)); }
+  .wowza-txt { position: relative; z-index: 2; }
+  .wowza-txt h3 { font-family: 'Cinzel Decorative', serif; font-size: 2.4rem; color: var(--gold2); letter-spacing: .08em; }
+  .wowza-txt p { color: var(--dim); }
+
+  /* ── Footer strip ── */
+  footer { margin-top: 5rem; border-top: 1px solid var(--line); padding: 2rem; text-align: center; font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .2em; color: var(--muted); }
+
+  /* ── Responsive ── */
+  @media (max-width: 1100px) {
+    .nav-links { display: none; }
+    .archives { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  @media (max-width: 820px) {
+    nav { padding: .9rem 1.2rem; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.4rem 9rem; align-items: end; }
+    .hero-art { inset: 0; opacity: .45; -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent); mask-image: linear-gradient(180deg, #000 40%, transparent); }
+    .pillars { grid-template-columns: repeat(2, 1fr); margin-top: -6rem; row-gap: .5rem; }
+    .pillar:nth-child(3) { border-left: 0; }
+    .split { grid-template-columns: 1fr; }
+    .quote { font-size: 1.2rem; }
+  }
+  @media (max-width: 520px) {
+    .archives { grid-template-columns: 1fr; }
+    .arc { height: 220px; }
+    .trophies { grid-template-columns: 1fr; }
+  }
+</style>
+<link href="nav.css?v=1797567863" rel="stylesheet"/>
+<meta content="Sabastiaz (Ratthapong Sommanus) - Red Team Sorcerer, Penetration Tester, Offensive Security Specialist, Founder of Wowza Group. OSEP, OSCP, CRTO, CPTS, CEH certified. Tenable Guardian of Thailand. CVE-2025-48878 discoverer." name="description"/><meta content="Sabastiaz, Ratthapong Sommanus, Red Team, Penetration Testing, OSEP, OSCP, CRTO, CPTS, CEH, Offensive Security, Wowza Group, Cybersecurity, CVE, Tenable Guardian, Active Directory, Bigfish Enterprise, Bug Bounty, Thailand" name="keywords"/><meta content="Ratthapong Sommanus (Sabastiaz)" name="author"/><meta content="index, follow" name="robots"/><meta content="#1a1008" name="theme-color"/><meta content="dark" name="color-scheme"/><meta content="website" property="og:type"/><meta content="Sabastiaz - Red Team Sorcerer" property="og:site_name"/><meta content="https://sabastiaz.lol/" property="og:url"/><link href="https://sabastiaz.lol/" rel="canonical"/><meta content="Sabastiaz | Red Team Sorcerer" property="og:title"/><meta content="Penetration Tester, Offensive Security Specialist &amp; Founder of Wowza Group. Tenable Guardian of Thailand." property="og:description"/><meta content="https://sabastiaz.lol/pic/Sabastiaz_Sly.png" property="og:image"/><meta content="th_TH" property="og:locale"/><meta content="summary_large_image" name="twitter:card"/><meta content="Sabastiaz | Red Team Sorcerer" name="twitter:title"/><meta content="Red Team Specialist, OSEP/OSCP/CRTO/CPTS certified. Founder of Wowza Group. Tenable Guardian of Thailand." name="twitter:description"/><meta content="https://sabastiaz.lol/pic/Sabastiaz_Sly.png" name="twitter:image"/><link href="pic/Sabastiaz_Sly.png" rel="apple-touch-icon"/><link href="/feed.xml" rel="alternate" title="Sabastiaz · Red Team Sorcerer" type="application/rss+xml"/><link href="favicon.ico?v=6" rel="icon" type="image/x-icon"/><link href="favicon-32.png?v=6" rel="icon" sizes="32x32" type="image/png"/><link href="favicon-16.png?v=6" rel="icon" sizes="16x16" type="image/png"/><link href="pic/Sabastiaz_Sly.png" rel="apple-touch-icon" sizes="180x180"/></head>
 <body>
-<canvas id="stars-canvas"></canvas>
-<div class="candles" id="candles"></div>
-
 <nav>
-  <a href="index.html" class="nav-logo">Sabastiaz 🪄</a>
-  <ul class="nav-links">
-    <li><a href="index.html" class="active" title="Home">Home</a></li>
-    <li><a href="about.html" title="Experience & Expertise">About</a></li>
-    <li><a href="skills.html" title="Certifications">Spells</a></li>
-    <li><a href="tools.html" title="Tools">Arsenal</a></li>
-    <li><a href="trials.html" title="Labs & Challenges">Trials</a></li>
-    <li><a href="writings.html" title="Blog & Research">Tomes</a></li>
-    <li><a href="honor.html" title="Awards & Recognition">Honours</a></li>
-    <li><a href="wowza.html" title="Wowza Community">Wowza</a></li>
-    <li><a href="event.html" title="Events & Speaking">Events</a></li>
-    <li><a href="changelog.html" title="Changelog">Updates</a></li>
-   
-    <li><a href="contact.html" title="Contact">Owl Post</a></li>
-    <li><a href="book-of-light.html" title="The Book of Light">📖</a></li>
-    <li><a href="cocacola.html" title="Coca-Cola Shrine">🥤</a></li>
-  </ul>
-  <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
+<a class="nav-logo" href="index.html">Sabastiaz 🪄</a>
+<button aria-expanded="false" aria-label="Menu" class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+<ul class="nav-links"><li><a class="active" href="index.html">Home</a></li><li><a href="about.html">About</a></li><li class="nav-group"><span class="nav-group-btn" tabindex="0">Mastery ▾</span><ul class="nav-drop"><li><a href="skills.html"><b>Spells</b><small>Certifications</small></a></li><li><a href="tools.html"><b>Arsenal</b><small>Tools &amp; projects</small></a></li><li><a href="honor.html"><b>Honours</b><small>Awards &amp; recognition</small></a></li></ul></li><li class="nav-group"><span class="nav-group-btn" tabindex="0">Archives ▾</span><ul class="nav-drop"><li><a href="writings.html"><b>Tomes</b><small>Blog &amp; research</small></a></li><li><a href="trials.html"><b>Trials</b><small>Labs &amp; challenges</small></a></li></ul></li><li><a href="wowza.html">Wowza</a></li><li><a href="event.html">Events</a></li><li><a href="changelog.html">Updates</a></li><li><a href="contact.html">Owl Post</a></li><li><a href="book-of-light.html">📖</a></li><li><a href="cocacola.html">🥤</a></li></ul>
 </nav>
-
 <section class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-inner">
-    <div class="hero-school">Hogweird School of Witchcraft &amp; Red Team Operations</div>
-    <span class="hero-crest">🦅</span>
-    <h1 class="hero-name" id="hero-name">Ratthapong Sommanus</h1>
-    <p class="hero-alias">known in the wizarding world as <em>Sabastiaz</em></p>
-    <div class="hero-roles">
-      <span class="role-badge primary">Founder of Wowza </span>
-      <span class="role-badge">Penetration Tester</span>
-      <span class="role-badge">Tenable Guardian of Thailand</span>
-      
-    </div>
-    <div class="hero-profile-slideshow">
-      <img src="pic/Sabastiaz_Sly.png" alt="Sabastiaz" class="hero-profile-img active">
-      <img src="pic/gryp.png" alt="Sabastiaz" class="hero-profile-img">
-      <img src="pic/huff.png" alt="Sabastiaz" class="hero-profile-img">
-      <img src="pic/reven.png" alt="Sabastiaz" class="hero-profile-img">
-    </div>
-    <div class="ornament">
-      <div class="ornament-line"></div>
-      <span class="ornament-sym">⚡</span>
-      <div class="ornament-line r"></div>
-    </div>
-    <div class="hero-discipline">Offensive Security Specialist</div>
-    <div class="hero-specialties">
-      Active Directory Security<span class="sep">·</span>Red Team Operations<span class="sep">·</span>Exposure Management
-    </div>
-    <p class="hero-pitch">
-      I uncover real-world attack paths across enterprise environments
-      and translate technical findings into actionable security decisions.
-    </p>
-    <p class="hero-tagline">
-      Master of the Dark Arts of Active Directory conjuring attack chains,
-      hexing enterprise vulnerabilities, and translating ancient risk scrolls
-      for the Council of Executive Stakeholders.
-    </p>
-    <div class="hero-ctas">
-      <a href="about.html" class="btn-magic">Explore My Work</a>
-      <a href="contact.html" class="btn-outline">Let's Collaborate</a>
-    </div>
-  </div>
-  
+<div aria-label="Sabastiaz illustration" class="hero-art" role="img"><div class="ha on" style="background-image:url('pic/Sabastiaz_Sly.png')"></div><div class="ha" style="background-image:url('pic/gryp.png')"></div><div class="ha" style="background-image:url('pic/huff.png')"></div><div class="ha" style="background-image:url('pic/reven.png')"></div></div>
+<div class="hero-copy">
+<div class="eyebrow">The Arcane Security Researcher</div>
+<h1>SABASTIAZ</h1>
+<div class="realname">RATTHAPONG SOMMANUS</div>
+<p class="roles">
+<span>Offensive Security Specialist</span><span>Penetration Tester</span><span>Researcher</span><br/>
+<span>Founder of WOWZA</span><span>Tenable Guardian of Thailand</span>
+</p>
+<p class="quote">Where curiosity becomes knowledge,<br/>and knowledge becomes power.</p>
+<div class="ctas">
+<a class="btn btn-gold" href="#archives">🪄 Explore my work ›</a>
+<a class="btn btn-ghost" href="writings.html">📖 The Tomes</a>
+</div>
+</div>
 </section>
-
-<div class="stats-bar">
-  <div class="stats-inner">
-    <div class="stat-item"><span class="stat-num">19</span><div class="stat-lbl">Certifications</div></div>
-    <div class="stat-item"><span class="stat-num">22</span><div class="stat-lbl">Published Tomes</div></div>
-    <div class="stat-item"><span class="stat-num">9</span><div class="stat-lbl">Wowza Members</div></div>
-    <div class="stat-item"><span class="stat-num">4</span><div class="stat-lbl">Honours &amp; Awards</div></div>
-    <div class="stat-item"><span class="stat-num">1</span><div class="stat-lbl">CVE Discovered</div></div>
-  </div>
+<div class="pillars">
+<div class="pillar"><div class="pillar-ico">🎓</div><div class="pillar-big">OSCP · OSEP · CAPE</div><div class="pillar-small">Offensive Security</div></div>
+<div class="pillar"><div class="pillar-ico">🏆</div><div class="pillar-big">19 Certifications</div><div class="pillar-small">Technical Mastery</div></div>
+<div class="pillar"><div class="pillar-ico">🛡️</div><div class="pillar-big">Tenable Guardian</div><div class="pillar-small">of Thailand</div></div>
+<div class="pillar"><div class="pillar-ico">👥</div><div class="pillar-big">Founder of WOWZA</div><div class="pillar-small">Community &amp; CTF</div></div>
 </div>
-
-<section class="proof-section">
-  <div class="proof-header fade-up">
-    <div class="proof-label">✦ Proof of Work ✦</div>
-    <div class="proof-title">Verified Achievements</div>
-  </div>
-  <div class="proof-grid fade-up">
-    <a href="honor.html#cve-2025-48878" class="proof-card">
-      <div class="proof-eyebrow">Security Research</div>
-      <div class="proof-icon">🔬</div>
-      <div class="proof-headline">CVE-2025-48878</div>
-      <div class="proof-sub">Responsibly disclosed IDOR in Combodo iTop affecting the ModuleInstallation object.</div>
-      <div class="proof-link">View Advisory →</div>
-    </a>
-    <a href="honor.html#guardian-thailand" class="proof-card">
-      <div class="proof-eyebrow">Industry Recognition</div>
-      <div class="proof-icon">🛡️</div>
-      <div class="proof-headline">Tenable Guardian of Thailand</div>
-      <div class="proof-sub">Awarded by Tenable for exposure management research and community contribution in Thailand.</div>
-      <div class="proof-link">See the Honours →</div>
-    </a>
-    <a href="skills.html" class="proof-card">
-      <div class="proof-eyebrow">Offensive Security Certifications</div>
-      <div class="proof-icon">🪄</div>
-      <div class="proof-headline">OSCP · OSEP · CAPE</div>
-      <div class="proof-sub">Three cornerstone OffSec credentials across penetration testing, evasion, and cloud attack paths.</div>
-      <div class="proof-link">Browse the Spells →</div>
-    </a>
-    <a href="honor.html#tenable-ctf-2026" class="proof-card">
-      <div class="proof-eyebrow">Competition</div>
-      <div class="proof-icon">🥇</div>
-      <div class="proof-headline">Tenable Exposure Management CTF Thailand Champion 2026</div>
-      <div class="proof-sub">1st place at the Bangkok 2026 Tenable Exposure Management CTF (Thailand Edition), representing BigFish.</div>
-      <div class="proof-link">Read the Story →</div>
-    </a>
-  </div>
+<section aria-label="Certifications" class="mq">
+<div class="mq-label">✦ Mastered Incantations ✦</div>
+<div class="mq-wrap"><div class="mq-track"><img alt="OSEP" class="mq-item" loading="lazy" src="pic/448aacd7-d7f5-42a7-9f23-ea7a0e426a1c.png"/><img alt="OSCP" class="mq-item" loading="lazy" src="pic/a23a230d-6069-4150-8790-d02ad4a46f11.png"/><img alt="CRTO" class="mq-item" loading="lazy" src="pic/Zero-Point Security - Red Team Operator - 2025-10-05.png"/><img alt="CAPE" class="mq-item" loading="lazy" src="pic/CAPE.png"/><img alt="CPTS" class="mq-item" loading="lazy" src="pic/hack-the-box-certified-penetration-testing-specialist-htb-cpts.png"/><img alt="CRTA - Certified Red Team Analyst" class="mq-item" loading="lazy" src="pic/0275233b-704f-4ff5-9f2a-ae7cfcb4a463.png"/><img alt="CRTS V2 - Certified Red Team Specialist" class="mq-item" loading="lazy" src="pic/cc562c23-9203-4fda-bc9a-b262c4e1414f.png"/><img alt="Extreme Red Team Mailservice" class="mq-item" loading="lazy" src="pic/abb3911c-01d8-4bf5-90ca-0841f57d9618.png"/><img alt="CEH - Certified Ethical Hacker" class="mq-item" loading="lazy" src="pic/CEH_2E345519D3F7.png"/><img alt="C-ADPenX - Certified Active Directory Pentesting eXpert" class="mq-item" loading="lazy" src="pic/cert-stamp-c-adpenx.png"/><img alt="Tenable Vulnerability Management Specialist" class="mq-item" loading="lazy" src="pic/c39facd3-aea3-432b-972b-0c1e160390cc.png"/><img alt="TryHackMe PT1 Certified" class="mq-item" loading="lazy" src="pic/blob.png"/><img alt="" aria-hidden="true" class="mq-item" data-a="OSEP" loading="lazy" src="pic/448aacd7-d7f5-42a7-9f23-ea7a0e426a1c.png"/><img alt="" aria-hidden="true" class="mq-item" data-a="OSCP" loading="lazy" src="pic/a23a230d-6069-4150-8790-d02ad4a46f11.png"/><img alt="" aria-hidden="true" class="mq-item" data-a="CRTO" loading="lazy" src="pic/Zero-Point Security - Red Team Operator - 2025-10-05.png"/><img alt="" aria-hidden="true" class="mq-item" data-a="CAPE" loading="lazy" src="pic/CAPE.png"/><img alt="" aria-hidden="true" class="mq-item" data-a="CPTS" loading="lazy" src="pic/hack-the-box-certified-penetration-testing-specialist-htb-cpts.png"/><img alt="" aria-hidden="true" class="mq-item" data-a="CRTA - Certified Red Team Analyst" loading="lazy" src="pic/0275233b-704f-4ff5-9f2a-ae7cfcb4a463.png"/><img alt="" aria-hidden="true" class="mq-item" data-a="CRTS V2 - Certified Red Team Specialist" loading="lazy" src="pic/cc562c23-9203-4fda-bc9a-b262c4e1414f.png"/><img alt="" aria-hidden="true" class="mq-item" data-a="Extreme Red Team Mailservice" loading="lazy" src="pic/abb3911c-01d8-4bf5-90ca-0841f57d9618.png"/><img alt="" aria-hidden="true" class="mq-item" data-a="CEH - Certified Ethical Hacker" loading="lazy" src="pic/CEH_2E345519D3F7.png"/><img alt="" aria-hidden="true" class="mq-item" data-a="C-ADPenX - Certified Active Directory Pentesting eXpert" loading="lazy" src="pic/cert-stamp-c-adpenx.png"/><img alt="" aria-hidden="true" class="mq-item" data-a="Tenable Vulnerability Management Specialist" loading="lazy" src="pic/c39facd3-aea3-432b-972b-0c1e160390cc.png"/><img alt="" aria-hidden="true" class="mq-item" data-a="TryHackMe PT1 Certified" loading="lazy" src="pic/blob.png"/></div></div>
 </section>
-
-<div class="grimoire-section">
-  <div class="grimoire-header fade-up">
-    <div class="grimoire-label">✦ The Grand Grimoire ✦</div>
-    <div class="grimoire-title">Choose Your Chapter</div>
-  </div>
-  <div class="chapters fade-up">
-    <a href="about.html" class="chapter-card">
-      <div class="chapter-num">Chapter I</div>
-      <div class="chapter-icon">📖</div>
-      <div class="chapter-title">The Wizard's Chronicle</div>
-      <div class="chapter-sub">About & Experience</div>
-      <div class="chapter-desc">Identity, expertise, attack methodology, certifications, and the full case study of domain compromise.</div>
-      <div class="chapter-arrow">Open →</div>
-    </a>
-    <a href="skills.html" class="chapter-card">
-      <div class="chapter-num">Chapter II</div>
-      <div class="chapter-icon">🪄</div>
-      <div class="chapter-title">Mastered Incantations</div>
-      <div class="chapter-sub">Certifications</div>
-      <div class="chapter-desc">19 certifications across Offensive Security, Active Directory, Red Team tracks, and enterprise disciplines.</div>
-      <div class="chapter-arrow">Open →</div>
-    </a>
-    <a href="tools.html" class="chapter-card">
-      <div class="chapter-num">Chapter III</div>
-      <div class="chapter-icon">🔮</div>
-      <div class="chapter-title">The Prophecy Chamber</div>
-      <div class="chapter-sub">Focus & Projects</div>
-      <div class="chapter-desc">Current focus areas, ongoing dark arts research, and the Marauder's Terminal.</div>
-      <div class="chapter-arrow">Open →</div>
-    </a>
-    <a href="writings.html" class="chapter-card">
-      <div class="chapter-num">Chapter IV</div>
-      <div class="chapter-icon">📚</div>
-      <div class="chapter-title">The Restricted Section</div>
-      <div class="chapter-sub">Research & Write-ups</div>
-      <div class="chapter-desc">22 published scrolls, hosted here - OSCP, OSEP, CPTS, CAPE journeys, lab reviews, CTF write-ups, and philosophical writings.</div>
-      <div class="chapter-arrow">Open →</div>
-    </a>
-    <a href="honor.html" class="chapter-card">
-      <div class="chapter-num">Chapter V</div>
-      <div class="chapter-icon">🏆</div>
-      <div class="chapter-title">Hall of Honours</div>
-      <div class="chapter-sub">Awards & Recognition</div>
-      <div class="chapter-desc">Tenable Exposure Management CTF Thailand Champion 2026, Tenable Guardian of Thailand, Outstanding Technical Impact Award, and CVE-2025-48878 discovery.</div>
-      <div class="chapter-arrow">Open →</div>
-    </a>
-    <a href="wowza.html" class="chapter-card">
-      <div class="chapter-num">Chapter VI</div>
-      <div class="chapter-icon">🔥</div>
-      <div class="chapter-title">The Secret Order</div>
-      <div class="chapter-sub">Wowza Community</div>
-      <div class="chapter-desc">Wowza Group - a cybersecurity community forged in both Blue and Red Team disciplines.</div>
-      <div class="chapter-arrow">Open →</div>
-    </a>
-    <a href="event.html" class="chapter-card">
-      <div class="chapter-num">Chapter VII</div>
-      <div class="chapter-icon">🏟️</div>
-      <div class="chapter-title">Great Hall Gatherings</div>
-      <div class="chapter-sub">Events & Speaking</div>
-      <div class="chapter-desc">Summits, meetups, and wizarding security gatherings attended across the realm.</div>
-      <div class="chapter-arrow">Open →</div>
-    </a>
-    <a href="contact.html" class="chapter-card">
-      <div class="chapter-num">Chapter VIII</div>
-      <div class="chapter-icon">🦉</div>
-      <div class="chapter-title">The Owlery</div>
-      <div class="chapter-sub">Contact & Collaboration</div>
-      <div class="chapter-desc">Dispatch an owl for red team engagements, AD assessments, collaboration, or conference speaking.</div>
-      <div class="chapter-arrow">Open →</div>
-    </a>
-    <a href="changelog.html" class="chapter-card">
-      <div class="chapter-num">Chapter IX</div>
-      <div class="chapter-icon">📜</div>
-      <div class="chapter-title">The Marauder's Map Updates</div>
-      <div class="chapter-sub">Changelog</div>
-      <div class="chapter-desc">A living record of every enchantment, revision, and new scroll added to this realm.</div>
-      <div class="chapter-arrow">Open →</div>
-    </a>
-    <a href="book-of-light.html" class="chapter-card">
-      <div class="chapter-num">Chapter X</div>
-      <div class="chapter-icon">✨</div>
-      <div class="chapter-title">The Book of Light</div>
-      <div class="chapter-sub">A Little Light for Those Who Wander</div>
-      <div class="chapter-desc">คัมภีร์แห่งแสงดาว - open the book and let a page turn to a gentle message of encouragement, in Thai and English.</div>
-      <div class="chapter-arrow">Open →</div>
-    </a>
-  </div>
+<h2 class="sec-h">Proof of Work</h2>
+<div class="pow">
+<a class="pow-item" href="honor.html"><b>CVE-2025-48878</b><span>Security Research</span></a>
+<a class="pow-item" href="honor.html"><b>Guardian of Thailand</b><span>Industry Recognition</span></a>
+<a class="pow-item" href="skills.html"><b>OSCP · OSEP · CAPE</b><span>Certifications</span></a>
+<a class="pow-item" href="honor.html"><b>Thailand Champion</b><span>Tenable EM CTF 2026</span></a>
 </div>
-
-<section class="featured-section">
-  <div class="featured-header fade-up">
-    <div class="featured-label">✦ Featured Research ✦</div>
-    <div class="featured-title">Latest Scrolls from the Restricted Section</div>
-  </div>
-  <div class="featured-grid fade-up">
-    <a href="blog/godpotato.html" class="featured-card">
-      <div class="featured-domain"><span>Windows · PrivEsc</span><span class="dot"></span><span class="featured-date">Jul 2026</span></div>
-      <div class="featured-title-row">GodPotato - Technical Report on Windows Privilege Escalation</div>
-      <div class="featured-desc">Breakdown of the GodPotato impersonation chain on modern Windows - the SeImpersonatePrivilege path, DCOM activation trick, and detection surface.</div>
-      <div class="featured-link">Read Scroll →</div>
-    </a>
-    <a href="blog/sliver-c2.html" class="featured-card">
-      <div class="featured-domain"><span>Red Team · C2</span><span class="dot"></span><span class="featured-date">Jun 2026</span></div>
-      <div class="featured-title-row">Sliver C2 - Getting Started for Red Team Operations</div>
-      <div class="featured-desc">Operator-level walkthrough of the Sliver command-and-control framework: implant generation, listener setup, and the operational tradeoffs vs. Cobalt Strike.</div>
-      <div class="featured-link">Read Scroll →</div>
-    </a>
-    <a href="blog/mssql-domain.html" class="featured-card">
-      <div class="featured-domain"><span>Active Directory</span><span class="dot"></span><span class="featured-date">Feb 2026</span></div>
-      <div class="featured-title-row">From MSSQL to Domain Compromise - A Practical AD Attack Path</div>
-      <div class="featured-desc">End-to-end walkthrough of chaining MSSQL impersonation into full Active Directory domain compromise on Hack The Box Signed, with the mitigation story at each hop.</div>
-      <div class="featured-link">Read Scroll →</div>
-    </a>
-  </div>
-  <div class="featured-more fade-up">
-    <a href="writings.html">Browse the Full Restricted Section →</a>
-  </div>
+<h2 class="sec-h" id="archives">Explore the Archives</h2>
+<div class="archives">
+<a class="arc" href="writings.html"><img alt="" src="pic/thumb/oscp.jpg"/><div class="arc-body"><div class="arc-title">Tomes</div><div class="arc-desc">22 write-ups, journeys &amp; research</div><span class="arc-go">›</span></div></a>
+<a class="arc" href="trials.html"><img alt="" src="pic/thumb/hogweird.jpg"/><div class="arc-body"><div class="arc-title">Trials</div><div class="arc-desc">Challenges I authored &amp; CTFs</div><span class="arc-go">›</span></div></a>
+<a class="arc" href="honor.html"><img alt="" src="pic/tenable-ctf-podium.jpg"/><div class="arc-body"><div class="arc-title">Honours</div><div class="arc-desc">Awards &amp; milestones</div><span class="arc-go">›</span></div></a>
+<a class="arc" href="wowza.html"><img alt="" src="pic/wowza4k.jpg"/><div class="arc-body"><div class="arc-title">Wowza</div><div class="arc-desc">The guild &amp; security community</div><span class="arc-go">›</span></div></a>
+</div>
+<h2 class="sec-h">Latest from the Grimoire</h2>
+<div class="split">
+<div class="panel">
+<h3>Tomes</h3>
+<div class="sub">Security Research</div>
+<div class="chips"><a class="chip on" href="writings.html">All tomes ›</a></div>
+<a class="row" href="blog/intigriti-1126.html"><img alt="" src="pic/thumb/intigriti-1126.jpg"/><div><div class="row-t">The Signature Was Valid. The Data Wasn't. — Intigriti 1126 CTF</div><div class="row-m">CTF · Binary RE</div></div><span class="row-arrow">›</span></a>
+<a class="row" href="blog/osep.html"><img alt="" src="pic/thumb/osep.jpg"/><div><div class="row-t">Passed OffSec Experienced Penetration Tester (OSEP)</div><div class="row-m">Certification · Red Team</div></div><span class="row-arrow">›</span></a>
+<a class="row" href="blog/cpts.html"><img alt="" src="pic/thumb/cpts.jpg"/><div><div class="row-t">My Journey Through CPTS 100%</div><div class="row-m">Certification · HTB</div></div><span class="row-arrow">›</span></a>
+</div>
+<div class="panel">
+<h3>Trials &amp; Honours</h3>
+<div class="sub">Authored challenges · STDIO CTF</div>
+<div class="trophies">
+<div class="trophy">🧙<b>6</b><small>Challenges authored</small></div>
+<div class="trophy">📜<b>23</b><small>Published tomes</small></div>
+<div class="trophy">🔮<b>1</b><small>CVE discovered</small></div>
+</div>
+<div class="seals-h">Seals of Mastery</div>
+<div class="seals">
+<a class="seal2" href="skills.html"><img alt="OSCP badge" loading="lazy" src="pic/a23a230d-6069-4150-8790-d02ad4a46f11.png"/><span>OSCP</span></a><a class="seal2" href="skills.html"><img alt="OSEP badge" loading="lazy" src="pic/448aacd7-d7f5-42a7-9f23-ea7a0e426a1c.png"/><span>OSEP</span></a><a class="seal2" href="skills.html"><img alt="CAPE badge" loading="lazy" src="pic/CAPE.png"/><span>CAPE</span></a><a class="seal2" href="skills.html"><img alt="CRTA badge" loading="lazy" src="pic/0275233b-704f-4ff5-9f2a-ae7cfcb4a463.png"/><span>CRTA</span></a><a class="seal2" href="skills.html"><img alt="CPTS badge" loading="lazy" src="pic/hack-the-box-certified-penetration-testing-specialist-htb-cpts.png"/><span>CPTS</span></a>
+</div>
+</div>
+</div>
+<section class="wowza">
+<div class="wowza-in">
+<img alt="" src="pic/wowza4k.jpg"/>
+<div class="wowza-txt">
+<h3>WOWZA</h3>
+<p>The Guild · Security Research · CTF · Knowledge Sharing</p>
+<div style="margin-top:1.2rem"><a class="btn btn-ghost" href="wowza.html">Meet the guild ›</a></div>
+</div>
+</div>
 </section>
-
-<div class="quote-section fade-up">
-  <p class="big-quote">
-    "I never trust <span>anyone</span> who's more excited about
-    success than about doing the thing they want to be <span>successful</span> at."
-  </p>
-  <div class="quote-attr">- Albus Sabastiaz · Applied to Offensive Security</div>
-</div>
-
-<div class="cert-marquee-section">
-  <div class="cert-marquee-label">✦ Mastered Incantations ✦</div>
-  <div class="marquee-wrapper">
-    <div class="marquee-track" id="marquee-track">
-      <img class="marquee-item" src="pic/448aacd7-d7f5-42a7-9f23-ea7a0e426a1c.png" alt="OSEP" />
-      <img class="marquee-item" src="pic/a23a230d-6069-4150-8790-d02ad4a46f11.png" alt="OSCP" />
-      <img class="marquee-item" src="pic/Zero-Point Security - Red Team Operator - 2025-10-05.png" alt="CRTO" />
-      <img class="marquee-item" src="pic/CAPE.png" alt="CAPE" />
-      <img class="marquee-item" src="pic/hack-the-box-certified-penetration-testing-specialist-htb-cpts.png" alt="CPTS" />
-      <img class="marquee-item" src="pic/0275233b-704f-4ff5-9f2a-ae7cfcb4a463.png" alt="CRTA - Certified Red Team Analyst" />
-      <img class="marquee-item" src="pic/cc562c23-9203-4fda-bc9a-b262c4e1414f.png" alt="CRTS V2 - Certified Red Team Specialist" />
-      <img class="marquee-item" src="pic/abb3911c-01d8-4bf5-90ca-0841f57d9618.png" alt="Extreme Red Team Mailservice" />
-      <img class="marquee-item" src="pic/CEH_2E345519D3F7.png" alt="CEH - Certified Ethical Hacker" />
-      <img class="marquee-item" src="pic/cert-stamp-c-adpenx.png" alt="C-ADPenX - Certified Active Directory Pentesting eXpert" />
-      <img class="marquee-item" src="pic/c39facd3-aea3-432b-972b-0c1e160390cc.png" alt="Tenable Vulnerability Management Specialist" />
-      <img class="marquee-item" src="pic/blob.png" alt="TryHackMe PT1 Certified" />
-    </div>
-  </div>
-</div>
-
-<footer>
-  <span class="footer-wand">🪄</span>
-  ✦ &nbsp; SABASTIAZ &nbsp; · &nbsp; Ratthapong Sommanus &nbsp; · &nbsp; Red Team Sorcerer &nbsp; ✦
-  <br/><span style="display:block;margin-top:0.35rem;opacity:0.4"></span>
-</footer>
-
-<script src="stars.js"></script>
+<footer class="gfoot">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap" rel="stylesheet"/>
+<div class="gf-scroll">
+<svg aria-hidden="true" class="gf-rope" viewbox="0 0 200 120"><path d="M70 60 C 40 20, 10 30, 0 10"></path><path d="M70 64 C 45 70, 20 100, 0 112"></path><path d="M78 56 C 100 10, 130 4, 150 0"></path></svg>
+<svg aria-hidden="true" class="gf-wax" viewbox="0 0 120 132">
+<defs><radialgradient cx="38%" cy="32%" id="gfw" r="75%"><stop offset="0" stop-color="#c2283a"></stop><stop offset=".55" stop-color="#7d0f1e"></stop><stop offset="1" stop-color="#4a0510"></stop></radialgradient>
+<lineargradient id="gfg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6dc93"></stop><stop offset="1" stop-color="#b88a35"></stop></lineargradient></defs>
+<path d="M60 4c9 0 13 6 21 7s14 3 18 11 9 12 10 20-1 14 2 22-3 15-8 21-9 11-17 13c-4 1-5 6-5 12s-3 9-5 9-4-4-4-9 0-9-4-9c-6 0-10 4-12 9-1 4-3 7-5 6s-2-6-1-10 0-8-5-10c-7-3-12-8-15-15S9 69 10 61 6 47 11 39s6-14 13-19S36 12 43 9 51 4 60 4z" fill="url(#gfw)"></path>
+<circle cx="60" cy="58" fill="none" opacity=".55" r="37" stroke="#3d040c" stroke-width="3"></circle>
+<circle cx="60" cy="58" fill="#8f1424" r="33" stroke="#c1424f" stroke-opacity=".35"></circle>
+<g fill="url(#gfg)"><ellipse cx="53.5" cy="82.1" rx="4.4" ry="1.9" transform="rotate(195 53.5 82.1)"></ellipse><ellipse cx="45.7" cy="78.5" rx="4.4" ry="1.9" transform="rotate(215 45.7 78.5)"></ellipse><ellipse cx="39.5" cy="72.3" rx="4.4" ry="1.9" transform="rotate(235 39.5 72.3)"></ellipse><ellipse cx="35.9" cy="64.5" rx="4.4" ry="1.9" transform="rotate(255 35.9 64.5)"></ellipse><ellipse cx="35.1" cy="55.8" rx="4.4" ry="1.9" transform="rotate(275 35.1 55.8)"></ellipse><ellipse cx="37.3" cy="47.4" rx="4.4" ry="1.9" transform="rotate(295 37.3 47.4)"></ellipse><ellipse cx="42.3" cy="40.3" rx="4.4" ry="1.9" transform="rotate(315 42.3 40.3)"></ellipse> <ellipse cx="66.5" cy="82.1" rx="4.4" ry="1.9" transform="rotate(-15 66.5 82.1)"></ellipse><ellipse cx="74.3" cy="78.5" rx="4.4" ry="1.9" transform="rotate(-35 74.3 78.5)"></ellipse><ellipse cx="80.5" cy="72.3" rx="4.4" ry="1.9" transform="rotate(-55 80.5 72.3)"></ellipse><ellipse cx="84.1" cy="64.5" rx="4.4" ry="1.9" transform="rotate(-75 84.1 64.5)"></ellipse><ellipse cx="84.9" cy="55.8" rx="4.4" ry="1.9" transform="rotate(-95 84.9 55.8)"></ellipse><ellipse cx="82.7" cy="47.4" rx="4.4" ry="1.9" transform="rotate(-115 82.7 47.4)"></ellipse><ellipse cx="77.7" cy="40.3" rx="4.4" ry="1.9" transform="rotate(-135 77.7 40.3)"></ellipse></g>
+<path d="M60 27l2 5 5 0-4 3 2 5-5-3-5 3 2-5-4-3 5 0z" fill="url(#gfg)"></path>
+<text fill="url(#gfg)" font-family="Cinzel, serif" font-size="32" font-weight="700" text-anchor="middle" x="60" y="74">S</text>
+</svg>
+<svg aria-hidden="true" class="gf-crest2" viewbox="0 0 120 120">
+<g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M38 22h44v34c0 20-12 32-22 38-10-6-22-18-22-38z"></path><path d="M43 27h34v29c0 16-9 26-17 31-8-5-17-15-17-31z" stroke-width=".9"></path>
+<path d="M30 34c-12 18-8 44 14 60M90 34c12 18 8 44-14 60"></path><path d="M40 98h40l-4 8H44z"></path></g>
+<g fill="currentColor"><ellipse cx="46.3" cy="97.6" rx="4.4" ry="1.9" transform="rotate(200 46.3 97.6)"></ellipse><ellipse cx="34.3" cy="90.6" rx="4.4" ry="1.9" transform="rotate(220 34.3 90.6)"></ellipse><ellipse cx="25.4" cy="80.0" rx="4.4" ry="1.9" transform="rotate(240 25.4 80.0)"></ellipse><ellipse cx="20.6" cy="66.9" rx="4.4" ry="1.9" transform="rotate(260 20.6 66.9)"></ellipse><ellipse cx="20.6" cy="53.1" rx="4.4" ry="1.9" transform="rotate(280 20.6 53.1)"></ellipse><ellipse cx="73.7" cy="97.6" rx="4.4" ry="1.9" transform="rotate(-20 73.7 97.6)"></ellipse><ellipse cx="85.7" cy="90.6" rx="4.4" ry="1.9" transform="rotate(-40 85.7 90.6)"></ellipse><ellipse cx="94.6" cy="80.0" rx="4.4" ry="1.9" transform="rotate(-60 94.6 80.0)"></ellipse><ellipse cx="99.4" cy="66.9" rx="4.4" ry="1.9" transform="rotate(-80 99.4 66.9)"></ellipse><ellipse cx="99.4" cy="53.1" rx="4.4" ry="1.9" transform="rotate(-100 99.4 53.1)"></ellipse></g>
+<text fill="currentColor" font-family="Cinzel, serif" font-size="26" font-weight="700" text-anchor="middle" x="60" y="68">S</text>
+</svg>
+<div class="gf-scroll-k">✦ Sealed by the hand of ✦</div><div class="gf-sig">Sabastiaz<svg aria-hidden="true" class="gf-swoosh" preserveaspectratio="none" viewbox="0 0 400 30"><path d="M2 22 C 80 30, 160 4, 250 14 S 360 18, 398 6"></path></svg></div>
+<div class="gf-real">Ratthapong Sommanus</div>
+<div class="gf-roles">Red Team Sorcerer · Cybersecurity Assessment Specialist · Founder of Wowza Group</div></div>
+<div class="gf-main">
+<div class="gf-brand"><div aria-hidden="true" class="gf-crest"><span>S</span></div>
+<div><div class="gf-name">Sabastiaz</div><div class="gf-rn">Ratthapong Sommanus</div>
+<p class="gf-quote">“Where curiosity becomes knowledge, and knowledge becomes power.”</p>
+<ul class="gf-roles2"><li>🛡️ Red Team Sorcerer</li><li>📜 Cybersecurity Assessment Specialist</li><li>👥 Founder of Wowza Group</li></ul></div></div>
+<div class="gf-links"><div class="gf-col"><h4><span>🪄</span>The Wizard</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="skills.html">Spells (Certifications)</a></li><li><a href="honor.html">Honours (Awards)</a></li></ul></div><div class="gf-col"><h4><span>📚</span>The Archives</h4><ul><li><a href="tools.html">Arsenal (Tools)</a></li><li><a href="trials.html">Trials (Labs &amp; Challenges)</a></li><li><a href="writings.html">Tomes (Blog &amp; Research)</a></li><li><a href="changelog.html">Updates (Changelog)</a></li></ul></div><div class="gf-col"><h4><span>🏰</span>The World</h4><ul><li><a href="wowza.html">WOWZA (Community)</a></li><li><a href="event.html">Events</a></li><li><a href="book-of-light.html">The Book of Light</a></li><li><a href="cocacola.html">Coca-Cola Shrine 🥤</a></li></ul></div><div class="gf-col"><h4><span>✉️</span>Owl Post</h4><ul><li><a href="contact.html">Contact</a></li><li><a href="https://www.linkedin.com/in/ratthapong-sommanus-465b661b2/" rel="noopener" target="_blank">LinkedIn ↗</a></li><li><a href="https://github.com/Sabastiaz" rel="noopener" target="_blank">GitHub ↗</a></li><li><a href="https://medium.com/@sabastiaz" rel="noopener" target="_blank">Medium ↗</a></li><li><a href="https://facebook.com/sabastian.fhantomhive" rel="noopener" target="_blank">Facebook ↗</a></li></ul></div></div>
+<div class="gf-socrow"><a aria-label="Email" class="gf-soc" href="mailto:ratthapong_c@hotmail.com">✉️</a><a aria-label="LinkedIn" class="gf-soc" href="https://www.linkedin.com/in/ratthapong-sommanus-465b661b2/" rel="noopener" target="_blank">in</a><a aria-label="GitHub" class="gf-soc" href="https://github.com/Sabastiaz" rel="noopener" target="_blank">🐙</a><a aria-label="Medium" class="gf-soc" href="https://medium.com/@sabastiaz" rel="noopener" target="_blank">M</a><a aria-label="Facebook" class="gf-soc" href="https://facebook.com/sabastian.fhantomhive" rel="noopener" target="_blank">f</a></div>
+<div class="gf-base">© 2026 Sabastiaz. All rights reserved.<b>✦ Mischief Managed ✦</b></div>
+</div></footer>
 <script>
-  // Seamless infinite marquee
-  (function () {
-    const track = document.getElementById('marquee-track');
-    if (!track) return;
-    // Wait for images to load so widths are correct
-    window.addEventListener('load', function () {
-      // Clone all items to fill the gap
-      const items = track.innerHTML;
-      track.innerHTML = items + items + items;
-      const totalW = track.scrollWidth / 3;
-      let pos = 0;
-      let speed = 0.6; // px per frame
-      let paused = false;
-      track.addEventListener('mouseenter', function () { paused = true; });
-      track.addEventListener('mouseleave', function () { paused = false; });
-      function step() {
-        if (!paused) {
-          pos -= speed;
-          if (Math.abs(pos) >= totalW) pos += totalW;
-          track.style.transform = 'translateX(' + pos + 'px)';
-        }
-        requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    });
-  })();
-</script>
-<script>
-  (function () {
-    const container = document.getElementById('candles');
-    if (!container) return;
-    for (let i = 0; i < 12; i++) {
-      const c = document.createElement('div');
-      c.className = 'candle';
-      const bodyH = 20 + Math.random() * 30;
-      c.innerHTML = '<div class="candle-flame"></div><div class="candle-body" style="height:' + bodyH + 'px"></div>';
-      c.style.left = (5 + Math.random() * 90) + '%';
-      c.style.animationDuration = (18 + Math.random() * 22) + 's';
-      c.style.animationDelay = -(Math.random() * 30) + 's';
-      c.style.opacity = (0.35 + Math.random() * 0.45).toString();
-      container.appendChild(c);
-    }
-  })();
-</script>
-<script src="notif.js"></script>
-
-<script>
-(function(){
-  var slides = document.querySelectorAll('.hero-profile-slideshow .hero-profile-img');
-  if (!slides.length) return;
-  var i = 0;
-  setInterval(function(){
-    slides[i].classList.remove('active');
-    i = (i + 1) % slides.length;
-    slides[i].classList.add('active');
-  }, 4500);
+(function(){ /* hero portrait slideshow, same order and pace as the live home page */
+  var s = document.querySelectorAll('.hero-art .ha'); if (s.length < 2) return; var i = 0;
+  setInterval(function(){ s[i].classList.remove('on'); i = (i + 1) % s.length; s[i].classList.add('on'); }, 4500);
 })();
 </script>
-
-<button id="back-to-top" aria-label="Back to top">↑</button>
-<script>
-(function(){
-  var btn=document.getElementById('back-to-top');
-  window.addEventListener('scroll',function(){btn.classList.toggle('visible',window.scrollY>300);},{passive:true});
-  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
-})();
-</script>
-
-<script>
-(function(){
-  var RUNES = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ";
-  var target = document.getElementById('hero-name');
-  if (!target) return;
-  var realText = target.textContent;
-
-  function TextScramble(el) {
-    this.el = el;
-    this.frame = 0;
-    this.frameRequest = null;
-  }
-  TextScramble.prototype.setText = function(newText) {
-    var self = this;
-    var oldText = this.el.textContent;
-    var length = Math.max(oldText.length, newText.length);
-    var queue = [];
-    for (var i = 0; i < length; i++) {
-      var from = oldText[i] || '';
-      var to = newText[i] || '';
-      var start = Math.floor(Math.random() * 20);
-      var end = start + Math.floor(Math.random() * 20) + 10;
-      queue.push({ from: from, to: to, start: start, end: end, char: '' });
-    }
-    cancelAnimationFrame(this.frameRequest);
-    this.frame = 0;
-    return new Promise(function(resolve){
-      function update() {
-        var output = '';
-        var complete = 0;
-        for (var i = 0; i < queue.length; i++) {
-          var q = queue[i];
-          if (self.frame >= q.end) {
-            complete++;
-            output += q.to;
-          } else if (self.frame >= q.start) {
-            if (!q.char || Math.random() < 0.3) {
-              q.char = RUNES[Math.floor(Math.random() * RUNES.length)];
-            }
-            output += q.char;
-          } else {
-            output += q.from;
-          }
-        }
-        self.el.textContent = output;
-        if (complete === queue.length) {
-          resolve();
-        } else {
-          self.frameRequest = requestAnimationFrame(update);
-          self.frame++;
-        }
-      }
-      update();
-    });
-  };
-
-  var fx = new TextScramble(target);
-
-  function playScramble() {
-    var scrambled = realText.split('').map(function(){ return RUNES[Math.floor(Math.random()*RUNES.length)]; }).join('');
-    return fx.setText(scrambled).then(function(){
-      return new Promise(function(r){ setTimeout(r, 300); });
-    }).then(function(){
-      return fx.setText(realText);
-    });
-  }
-
-  function loop() {
-    playScramble().then(function(){
-      setTimeout(loop, 4000);
-    });
-  }
-
-  setTimeout(loop, 500);
-})();
-</script>
-<script data-goatcounter="https://sabastiaz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body>
+<script src="nav.js"></script>
+<script async="" data-goatcounter="https://sabastiaz.goatcounter.com/count" src="//gc.zgo.at/count.js"></script></body>
 </html>

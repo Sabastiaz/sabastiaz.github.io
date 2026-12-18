@@ -1286,3 +1286,12 @@ body[class^="pg-"] .content { max-width: none !important; width: 100% !important
 .pg-trials .trial-featured { display: flex !important; flex-direction: column; }
 .pg-trials .trial-featured > .trial-thumb { grid-row: auto; min-height: 0 !important; }
 .pg-trials .trial-featured > :not(.trial-thumb) { margin-left: 0; margin-right: 0; }
+
+/* Trials hero: show the Hogweird banner art clearly on the right */
+.pg-trials .page-hero::before { left: 34%; background-position: center center; background-size: cover; opacity: 1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%); }
+.pg-trials .page-hero::after { background:
+    linear-gradient(90deg, var(--bg) 30%, rgba(11,10,15,.35) 45%, transparent 60%),
+    linear-gradient(180deg, transparent 80%, var(--bg)); }
+@media (max-width: 900px) { .pg-trials .page-hero::before { left: 0; opacity: .35; } .pg-trials .page-hero::after { background: linear-gradient(180deg, rgba(11,10,15,.4), var(--bg)); } }
+@media (max-width: 900px) { .pg-trials .page-hero::before { display: none; } }

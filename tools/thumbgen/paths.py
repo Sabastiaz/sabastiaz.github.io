@@ -12,7 +12,7 @@ WRITINGS = SITE_ROOT / "writings.html"
 BACKUP_DIR = SITE_ROOT / "_backup_thumbgen"
 
 # og:image ในโพสต์ใช้ URL absolute ทั้งหมด (ตามของเดิม)
-SITE_URL = "https://sabastiaz.github.io"
+SITE_URL = "https://sabastiaz.lol"
 
 # ขนาดมาตรฐานของ thumbnail
 THUMB_W, THUMB_H = 900, 600

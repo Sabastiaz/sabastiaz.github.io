@@ -61,7 +61,7 @@ def run() -> Report:
 
         # og:image ที่ยังชี้ไฟล์ต้นฉบับใน pic/ แทน pic/thumb/
         if post.og_image and "/pic/thumb/" not in post.og_image:
-            rel = post.og_image.split("sabastiaz.github.io/", 1)[-1]
+            rel = re.sub(r"^https?://[^/]+/", "", post.og_image)
             rep.oversized_og.append((post, rel, _file_size_mb(rel)))
 
     for f in sorted(THUMB_DIR.glob("*")):

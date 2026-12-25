@@ -78,6 +78,36 @@
 
     .cert-card:hover::before { opacity: 1; }
 
+
+    /* ── OSCE3 jigsaw ── */
+    .osce3 {
+      border: 1px solid rgba(201,168,76,0.18); border-radius: 6px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.07), transparent 70%), var(--surface);
+      padding: 1.4rem 1.5rem 1.2rem; margin-bottom: 1.5rem;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1.5rem; align-items: center;
+    }
+    .osce3-k { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+    .osce3-t { font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: var(--gold); margin: 0.2rem 0 0.4rem; }
+    .osce3-t sup { font-size: 0.6em; }
+    .osce3-d { font-size: 0.88rem; color: var(--text-dim); line-height: 1.65; margin: 0 0 0.8rem; }
+    .osce3-bar { height: 6px; border-radius: 3px; background: rgba(201,168,76,0.1); overflow: hidden; margin-bottom: 0.45rem; }
+    .osce3-bar span { display: block; height: 100%; width: 66.7%; background: linear-gradient(90deg, var(--maroon), var(--gold)); }
+    .osce3-p { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold2); }
+    .osce3-p a { color: var(--text-muted); text-decoration: none; margin-left: 0.6rem; }
+    .osce3-p a:hover { color: var(--gold); }
+    .osce3 svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .osce3 .pc-on { fill: url(#osce3-fill); stroke: var(--gold); stroke-width: 1.5; }
+    .osce3 .pc-off { fill: rgba(201,168,76,0.03); stroke: rgba(201,168,76,0.55); stroke-width: 1.5; stroke-dasharray: 7 6; }
+    .osce3 .pc-gap { fill: rgba(0,0,0,0.35); stroke: rgba(201,168,76,0.15); stroke-width: 1; stroke-dasharray: 3 5; }
+    .osce3 .pc-name { font-family: 'Cinzel', serif; font-size: 26px; font-weight: 700; fill: #1a1008; text-anchor: middle; }
+    .osce3 .pc-sub { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; fill: rgba(26,16,8,0.75); text-anchor: middle; }
+    .osce3 .pc-off-name { font-family: 'Cinzel', serif; font-size: 26px; font-weight: 700; fill: var(--gold); text-anchor: middle; }
+    .osce3 .pc-off-sub { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; fill: var(--text-muted); text-anchor: middle; }
+    .osce3 .pc-float { animation: osce3-float 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes osce3-float { 0%,100% { transform: translate(18px,-14px) rotate(7deg); } 50% { transform: translate(22px,-20px) rotate(9deg); } }
+    @media (prefers-reduced-motion: reduce) { .osce3 .pc-float { animation: none; transform: translate(18px,-14px) rotate(7deg); } }
+    @media (max-width: 760px) { .osce3 { grid-template-columns: 1fr; } }
+
     /* In-progress / coming-soon states */
     .cert-card.in-progress {
       border-color: rgba(201,168,76,0.22);
@@ -336,6 +366,27 @@
 <div class="section-rune">Chapter I</div>
 <div class="section-title">Offensive Security</div>
 <div class="section-hdivider"></div>
+<div class="osce3">
+<div>
+<div class="osce3-k">OffSec Certified Expert</div>
+<div class="osce3-t">OSCE<sup>3</sup></div>
+<p class="osce3-d">ได้เมื่อผ่านครบสามใบ: OSEP, OSWE และ OSED ตอนนี้มีสองชิ้นแล้ว เหลือชิ้นสุดท้ายคือ OSED (EXP-301: Windows User Mode Exploit Development)</p>
+<div class="osce3-bar"><span></span></div>
+<div class="osce3-p">2 / 3 pieces<a href="https://www.offsec.com/certificates/osce3/" rel="noopener noreferrer" target="_blank">About OSCE³ ↗</a></div>
+</div>
+<svg aria-label="OSCE3 jigsaw: OSEP and OSWE earned, OSED coming soon" role="img" viewBox="-4 -30 640 180">
+<defs><linearGradient id="osce3-fill" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e3c77a"/><stop offset="1" stop-color="#a8822f"/></linearGradient></defs>
+<path class="pc-on" d="M0,0 H200 V48 a22,22 0 1,1 0,44 V140 H0 Z"/>
+<text class="pc-name" x="100" y="72">OSEP</text><text class="pc-sub" x="100" y="96">✓ EARNED</text>
+<path class="pc-on" d="M200,0 H400 V48 a22,22 0 1,1 0,44 V140 H200 V92 a22,22 0 1,0 0,-44 Z"/>
+<text class="pc-name" x="300" y="72">OSWE</text><text class="pc-sub" x="300" y="96">✓ EARNED</text>
+<path class="pc-gap" d="M400,0 H600 V140 H400 V92 a22,22 0 1,0 0,-44 Z"/>
+<g class="pc-float">
+<path class="pc-off" d="M400,0 H600 V140 H400 V92 a22,22 0 1,0 0,-44 Z"/>
+<text class="pc-off-name" x="505" y="72">OSED</text><text class="pc-off-sub" x="505" y="96">COMING SOON</text>
+</g>
+</svg>
+</div>
 <div class="cert-grid">
 <div class="cert-card">
 <div class="cert-header">
@@ -360,6 +411,17 @@
 <span class="cert-date">Aug 2025</span>
 </div>
 <div class="cert-id">ID: 158156733</div><img alt="" src="pic/osep.png"/>
+</div>
+<div class="cert-card coming-soon">
+<div class="cert-header">
+<div class="cert-name">OffSec Exploit Developer (OSED)</div>
+<span class="cert-status status-soon">Coming Soon</span>
+</div>
+<div class="cert-meta">
+<span class="cert-issuer">OffSec</span>
+<span class="cert-dot"></span>
+<span class="cert-date">EXP-301: Windows User Mode Exploit Development</span>
+</div>
 </div>
 <div class="cert-card">
 <div class="cert-header">

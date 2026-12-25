@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<script>
+(function(){var s=localStorage.getItem('siteLang');var a=(navigator.language||'').toLowerCase().startsWith('th')?'th':'en';document.documentElement.classList.add('lang-'+(s||a));})();
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>แนวทางพิชิต OSWE: อ่านโค้ดให้ขาด เขียน exploit ให้อยู่ | Sabastiaz</title>
+<meta content="แนวทางเตรียมตัวและวิธีคิดระหว่างสอบ OSWE (WEB-300) แบบ whitebox: mindset, source-to-sink, คลาสช่องโหว่ที่ต้องแม่น, การเขียน PoC อัตโนมัติ, บริหารเวลา 48 ชม. และรายงาน (NDA-safe)" name="description"/>
+<meta content="Ratthapong Sommanus (Sabastiaz)" name="author"/>
+<meta content="index, follow" name="robots"/>
+<meta content="#1a1008" name="theme-color"/>
+<meta content="แนวทางพิชิต OSWE: อ่านโค้ดให้ขาด เขียน exploit ให้อยู่ | Sabastiaz" property="og:title"/>
+<meta content="แนวทางเตรียมตัวและวิธีคิดระหว่างสอบ OSWE (WEB-300) แบบ whitebox: mindset, source-to-sink, คลาสช่องโหว่ที่ต้องแม่น, การเขียน PoC อัตโนมัติ, บริหารเวลา 48 ชม. และรายงาน (NDA-safe)" property="og:description"/>
+<meta content="https://sabastiaz.lol/pic/thumb/oswe-guide.jpg" property="og:image"/>
+<meta content="https://sabastiaz.lol/pic/thumb/oswe-guide.jpg" name="twitter:image"/>
+<meta content="https://sabastiaz.lol/blog/oswe-guide.html" property="og:url"/>
+<meta content="article" property="og:type"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../nav.css?v=1797574476" rel="stylesheet"/>
+<link href="../favicon.ico?v=6" rel="icon" type="image/x-icon"/>
+<link href="../favicon-32.png?v=6" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../favicon-16.png?v=6" rel="icon" sizes="16x16" type="image/png"/>
+<link href="https://sabastiaz.lol/blog/oswe-guide.html" rel="canonical"/>
+
+<style>
+  .post-back{display:inline-flex;align-items:center;gap:.4rem;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.12em;color:var(--text-muted);text-decoration:none;margin-bottom:2rem;transition:color .2s}
+  .post-back:hover{color:var(--gold)}
+  .post-header{margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid rgba(201,168,76,.15)}
+  .post-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+  .post-tag{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.08em;padding:.15rem .5rem;border-radius:2px}
+  .tag-en    {color:#6bc5d2;background:rgba(107,197,210,.1);border:1px solid rgba(107,197,210,.22)}
+  .tag-th    {color:#c39bd3;background:rgba(195,155,211,.1);border:1px solid rgba(195,155,211,.22)}
+  .tag-cert  {color:var(--gold2);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.22)}
+  .tag-lab   {color:#5dba6a;background:rgba(93,186,106,.1);border:1px solid rgba(93,186,106,.22)}
+  .tag-pentest{color:#e07b5a;background:rgba(224,123,90,.1);border:1px solid rgba(224,123,90,.22)}
+  .tag-life  {color:#a89bc2;background:rgba(168,155,194,.1);border:1px solid rgba(168,155,194,.22)}
+  .tag-ctf   {color:#63d4af;background:rgba(99,212,175,.1);border:1px solid rgba(99,212,175,.22)}
+  .post-meta-row{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.2rem;font-size:.78rem;color:var(--text-muted)}
+  .post-meta-row .dot{opacity:.3}
+  .post-title{font-family:'Cinzel',serif;font-size:clamp(1.3rem,4vw,2rem);font-weight:700;color:var(--text);line-height:1.35;margin:0}
+  .post-body{max-width:740px;line-height:1.9;color:var(--text-muted);font-size:.97rem}
+  .post-body h2{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:600;color:var(--gold);margin:2.5rem 0 1rem;padding-bottom:.4rem;border-bottom:1px solid rgba(201,168,76,.15)}
+  .post-body h3{font-family:'Cinzel',serif;font-size:.88rem;font-weight:600;color:var(--text);margin:1.8rem 0 .8rem}
+  .post-body h4{font-family:'Cinzel',serif;font-size:.8rem;font-weight:600;color:var(--text-muted);margin:1.4rem 0 .6rem}
+  .post-body p{margin:0 0 1.2rem}
+  .post-body ul,.post-body ol{padding-left:1.5rem;margin:0 0 1.2rem}
+  .post-body li{margin-bottom:.4rem}
+  .post-body strong{color:var(--text)}
+  .post-body em{font-style:italic;color:var(--text-muted)}
+  .post-body code{font-family:'Courier New',monospace;font-size:.84rem;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.15);padding:.1rem .35rem;border-radius:3px;color:var(--gold2)}
+  .post-body pre{background:rgba(0,0,0,.45);border:1px solid rgba(201,168,76,.15);border-radius:4px;padding:1.2rem 1.4rem;overflow-x:auto;margin:0 0 1.5rem}
+  .post-body pre code{background:none;border:none;padding:0;font-size:.82rem;line-height:1.45;color:#c9c9c9}
+  .post-body table{width:100%;border-collapse:collapse;margin:0 0 1.5rem;font-size:.88rem}
+  .post-body th{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.08em;color:var(--gold);text-align:left;padding:.6rem 1rem;border-bottom:1px solid rgba(201,168,76,.25)}
+  .post-body td{padding:.5rem 1rem;border-bottom:1px solid rgba(201,168,76,.08)}
+  .post-body blockquote{border-left:3px solid var(--gold);padding:.8rem 1.4rem;margin:0 0 1.5rem;background:rgba(201,168,76,.04);border-radius:0 4px 4px 0;font-style:italic}
+  .post-body a{color:var(--gold);text-decoration:none}
+  .post-body a:hover{text-decoration:underline}
+  .post-body figure{margin:1.5rem 0 2rem;text-align:center}
+  .post-body figure img{max-width:100%;border-radius:6px;border:1px solid rgba(201,168,76,.12)}
+  .post-body figcaption{font-size:.75rem;color:var(--text-muted);margin-top:.5rem;font-style:italic}
+  .post-body hr{border:none;border-top:1px solid rgba(201,168,76,.15);margin:2rem 0}
+  .post-footer{margin-top:4rem;padding-top:2.5rem;border-top:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+  .author-card{display:flex;align-items:center;gap:1rem}
+  .author-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(201,168,76,.3)}
+  .author-name{font-family:'Cinzel',serif;font-size:.85rem;font-weight:600;color:var(--text)}
+  .author-creds{font-size:.7rem;color:var(--text-muted);margin-top:.2rem}
+.share-section{margin-top:3rem;padding:1.5rem 0;border-top:1px solid rgba(201,168,76,.1)}
+.share-label{font-family:'Cinzel',serif;font-size:.75rem;color:var(--text-muted);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.9rem}
+.share-buttons{display:flex;gap:.6rem;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .9rem;border-radius:4px;font-size:.75rem;font-family:'Cinzel',serif;text-decoration:none;cursor:pointer;border:1px solid rgba(201,168,76,.25);background:rgba(201,168,76,.04);color:var(--text-muted);transition:border-color .2s,color .2s,background .2s}
+.share-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.08)}
+.share-btn svg{flex-shrink:0}
+.lb[lang="en"]{display:none}
+html.lang-en .lb[lang="th"]{display:none}
+html.lang-en .lb[lang="en"]{display:block}
+.lang-pill{display:inline-flex;border:1px solid rgba(201,168,76,.3);border-radius:20px;overflow:hidden;font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.08em}
+.lang-pill a{padding:.28rem .6rem;text-decoration:none;color:var(--text-muted);transition:color .15s,background .15s;line-height:1}
+.lang-pill a.active{background:rgba(201,168,76,.18);color:var(--gold);pointer-events:none}
+.lang-pill a:not(.active):hover{background:rgba(201,168,76,.08);color:var(--text)}
+
+  .post-navlinks{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+  .post-navlink{flex:1;min-width:200px;background:var(--surface2);border:1px solid rgba(201,168,76,.13);border-radius:4px;padding:1rem 1.2rem;text-decoration:none;transition:all .25s;display:flex;flex-direction:column;gap:.3rem}
+  .post-navlink:hover{border-color:rgba(201,168,76,.4);transform:translateY(-2px)}
+  .post-navlink.next{text-align:right;align-items:flex-end}
+  .post-navlink-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+  .post-navlink-title{font-size:.85rem;color:var(--gold2);line-height:1.4}
+  /* Page backdrop: this post's cover art, dimmed so the text stays readable */
+  body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(10,9,14,.55),rgba(10,9,14,.92) 70%),
+               linear-gradient(180deg,rgba(10,9,14,.35) 0%,rgba(10,9,14,.9) 55%,#0a090e 100%),
+               url('../pic/thumb/oswe-guide.jpg') center top/cover no-repeat;
+    filter:saturate(.9)}
+  /* Readability over the backdrop: larger, brighter text on a soft reading panel */
+  .page .content{max-width:880px;margin:0 auto;padding:2.4rem clamp(1.2rem,4vw,3.2rem) 3rem;
+    background:linear-gradient(180deg,rgba(12,10,16,.78),rgba(12,10,16,.9));border:1px solid rgba(201,168,76,.14);border-radius:14px;
+    box-shadow:0 30px 80px rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .post-body{position:relative;max-width:none;font-size:1.12rem;line-height:1.85;color:#ddd3bd}
+  .post-body strong,.post-body b{color:#f3e7c8}
+  .post-body h2{font-size:1.3rem}
+  .post-body h3{font-size:1.08rem}
+  .post-body code{font-size:.95rem}
+  .post-body pre code{font-size:.92rem}
+  .post-body img{display:block;max-width:100%;height:auto;margin:1.4rem auto;border-radius:8px}
+  .post-title{font-size:clamp(1.5rem,3.6vw,2.4rem)}
+  .post-meta-row{font-size:.88rem}
+  @media (max-width:640px){.page .content{border-radius:0;border-left:0;border-right:0}.post-body{font-size:1.04rem}}
+  .post-body table{display:block;max-width:100%;overflow-x:auto}
+  .post-body a,.post-body code{overflow-wrap:anywhere}
+
+  /* OSWE guide components */
+  .ow-lead{font-size:1.18rem;color:#e9dfc6;line-height:1.75}
+  .ow-meta{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.78rem;color:var(--text-muted);border-top:1px solid rgba(201,168,76,.15);padding-top:.9rem;margin:1rem 0 1.8rem}
+  .ow-meta b{color:var(--gold2);font-weight:500}
+  .ow-toc{background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.16);border-radius:10px;padding:1.1rem 1.4rem;margin:0 0 2.4rem}
+  .ow-toc p{margin:0 0 .6rem;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+  .ow-toc ol{margin:0;padding:0;list-style:none;counter-reset:toc;display:grid;gap:.35rem}
+  .ow-toc li{counter-increment:toc;margin:0}
+  .ow-toc a{color:#d6cbb0;text-decoration:none;display:flex;gap:.8rem;align-items:baseline;font-size:1rem}
+  .ow-toc a::before{content:counter(toc,decimal-leading-zero);font-family:ui-monospace,monospace;font-size:.78rem;color:var(--gold);min-width:1.4rem}
+  .ow-toc a:hover{color:var(--gold)}
+  .post-body section{margin:0 0 2.6rem;scroll-margin-top:80px}
+  .ow-sec{display:block;font-family:ui-monospace,monospace;font-size:.78rem;color:var(--gold);letter-spacing:.12em;margin-bottom:-.6rem}
+  .ow-dl{margin:1rem 0}
+  .ow-dl .row{padding:.7rem 0;border-bottom:1px solid rgba(201,168,76,.12)}
+  .ow-dl .row:first-child{border-top:1px solid rgba(201,168,76,.12)}
+  .ow-dl dt{font-weight:600;color:#f3e7c8}
+  .ow-dl dd{margin:.15rem 0 0;color:#c9bfa6;font-size:.98rem}
+  .ow-note{border-left:3px solid var(--gold);background:rgba(201,168,76,.07);padding:.9rem 1.1rem;border-radius:0 8px 8px 0;margin:1.3rem 0;font-size:1rem;color:#d6cbb0}
+  .ow-note.warn{border-left-color:#e07b5a;background:rgba(224,123,90,.08)}
+  .ow-note .tag{display:block;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+  .ow-note.warn .tag{color:#e8957a}
+  .ow-phase{display:grid;grid-template-columns:auto 1fr;gap:0 1.1rem;margin:1.2rem 0;border-top:1px solid rgba(201,168,76,.12)}
+  .ow-phase>div{padding:.8rem 0;border-bottom:1px solid rgba(201,168,76,.12)}
+  .ow-phase .t{font-family:ui-monospace,monospace;font-size:.8rem;color:var(--gold);white-space:nowrap;padding-top:1rem}
+  .ow-phase .d strong{display:block;margin-bottom:.1rem}
+  .ow-phase .d span{font-size:.98rem;color:#c9bfa6}
+  .ow-grid{display:grid;gap:.8rem;margin:1.2rem 0}
+  @media(min-width:640px){.ow-grid{grid-template-columns:1fr 1fr}}
+  .ow-card{background:rgba(255,255,255,.025);border:1px solid rgba(201,168,76,.14);border-radius:10px;padding:1rem 1.1rem}
+  .ow-card h4{margin:0 0 .4rem;font-size:1rem;color:#f3e7c8;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .ow-card p{margin:.3rem 0 0;font-size:.95rem;line-height:1.6;color:#c9bfa6}
+  .ow-card .chip{font-family:ui-monospace,monospace;font-size:.66rem;padding:.1rem .5rem;border-radius:999px;background:rgba(93,186,106,.12);color:#7fd18a;margin-left:auto;white-space:nowrap}
+  .ow-card .chip.warn{background:rgba(232,197,71,.12);color:#e8c547}
+  .ow-card .chip.crit{background:rgba(232,106,106,.13);color:#ef8a8a}
+  .post-body pre .c{color:#7f8893}.post-body pre .k{color:#5fd3bd}.post-body pre .s{color:#d8b981}
+  .ow-ref{width:100%;border-collapse:collapse;font-size:.9rem;margin:.8rem 0 1.4rem}
+  .ow-ref th{text-align:left;font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);padding:.5rem .8rem .5rem 0;border-bottom:1px solid rgba(201,168,76,.18)}
+  .ow-ref td{padding:.55rem .8rem .55rem 0;border-bottom:1px solid rgba(201,168,76,.1);vertical-align:top;color:#c9bfa6;line-height:1.5}
+  .ow-ref td:first-child{font-weight:600;color:#f3e7c8;white-space:nowrap}
+  .ow-ref td:nth-child(2){font-family:ui-monospace,monospace;font-size:.82rem;color:#e6dcc2}
+  .ow-check{list-style:none;padding:0}
+  .ow-check li{padding-left:1.8rem;position:relative}
+  .ow-check li::before{content:"";position:absolute;left:.2rem;top:.6rem;width:.8rem;height:.45rem;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+  .ow-closer{font-size:1.2rem;color:#f3e7c8;font-weight:600;line-height:1.6}
+  .ow-disc{font-size:.88rem;line-height:1.65;color:var(--text-muted);background:rgba(255,255,255,.025);border:1px solid rgba(201,168,76,.14);border-radius:10px;padding:.9rem 1.1rem;margin-top:2rem}
+</style>
+</head>
+<body>
+<canvas id="stars-canvas"></canvas>
+<nav>
+<a class="nav-logo" href="../index.html">Sabastiaz 🪄</a>
+<ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li class="nav-group"><span class="nav-group-btn" tabindex="0">Mastery ▾</span><ul class="nav-drop"><li><a href="../skills.html"><b>Spells</b><small>Certifications</small></a></li><li><a href="../tools.html"><b>Arsenal</b><small>Tools &amp; projects</small></a></li><li><a href="../honor.html"><b>Honours</b><small>Awards &amp; recognition</small></a></li></ul></li><li class="nav-group is-active"><span class="nav-group-btn" tabindex="0">Archives ▾</span><ul class="nav-drop"><li><a class="active" href="../writings.html"><b>Tomes</b><small>Blog &amp; research</small></a></li><li><a href="../trials.html"><b>Trials</b><small>Labs &amp; challenges</small></a></li></ul></li><li><a href="../wowza.html">Wowza</a></li><li><a href="../event.html">Events</a></li><li><a href="../changelog.html">Updates</a></li><li><a href="../contact.html">Owl Post</a></li><li><a href="../book-of-light.html">📖</a></li><li><a href="../cocacola.html">🥤</a></li></ul>
+
+<div class="lang-pill" id="lang-pill">
+<a class="lang-th" href="#">TH</a>
+<a class="lang-en" href="#">EN</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="page">
+<div class="content">
+<a class="post-back" href="../writings.html">← Back to Tomes</a>
+<div class="post-header">
+<div class="post-tags"><span class="post-tag tag-th">TH</span><span class="post-tag tag-en">EN</span><span class="post-tag tag-cert">Certification</span></div>
+<div class="post-meta-row">
+<span>December 26, 2026</span><span class="dot">✦</span><span>12 min read</span>
+</div>
+<h1 class="post-title"><span class="lb" lang="th">แนวทางพิชิต OSWE: อ่านโค้ดให้ขาด เขียน exploit ให้อยู่</span><span class="lb" lang="en">Passing OSWE: Read the Code, Automate the Exploit</span></h1>
+</div>
+<div class="post-body lb" lang="th">
+<p class="ow-lead">OSWE ไม่ได้วัดว่าคุณยิง payload สำเร็จรูปเป็นไหม แต่วัดว่าคุณอ่าน source code เจอจุดที่นักพัฒนามองข้าม แล้วร้อยมันเป็น exploit อัตโนมัติที่รันซ้ำได้หรือเปล่า บันทึกนี้คือแนวทางเตรียมตัวและวิธีคิดระหว่างสอบ เน้นระเบียบวิธี ไม่ใช่เฉลยเครื่องสอบ</p>
+<div class="ow-meta">
+<span><b>Format:</b> whitebox · source review</span>
+<b>เวลา:</b> เจาะ 48 ชม. + รายงาน 24 ชม.
+<b>ผ่าน:</b> ต้องถึงเกณฑ์แต้ม
+</div>
+<div class="ow-toc">
+<p>สารบัญ</p>
+<ol>
+<li><a href="#about">OSWE คืออะไร และวัดอะไรจริง ๆ</a></li>
+<li><a href="#mindset">เปลี่ยน mindset จาก blackbox เป็น whitebox</a></li>
+<li><a href="#prep">เตรียมตัวก่อนสอบ: คอร์ส แล็บ พื้นฐาน</a></li>
+<li><a href="#method">ระเบียบวิธีตอนเจอ source code</a></li>
+<li><a href="#workflow">ขั้นตอน Code Review ทีละขั้น</a></li>
+<li><a href="#taint">Cheatsheet: source และ sink</a></li>
+<li><a href="#classes">คลาสช่องโหว่ที่ต้องแม่น</a></li>
+<li><a href="#poc">เขียน PoC ให้เป็นสคริปต์เดียวจบ</a></li>
+<li><a href="#time">บริหารเวลา 48 ชั่วโมง</a></li>
+<li><a href="#report">รายงาน 24 ชั่วโมง คือครึ่งหนึ่งของเกม</a></li>
+<li><a href="#mistakes">กับดักที่ทำคนสอบตก + checklist</a></li>
+</ol>
+</div>
+<section id="about">
+<span class="ow-sec">01</span>
+<h2>OSWE คืออะไร และวัดอะไรจริง ๆ</h2>
+<div>
+<p>OSWE (OffSec Web Expert) คือใบรับรองสาย web application security ที่ได้จากการสอบคอร์ส WEB-300 จุดที่ต่างจากข้อสอบสาย offensive ตัวอื่นคือ <strong>คุณได้ source code ของแอป</strong> มาด้วย งานของคุณไม่ใช่เดาว่าแอปทำงานยังไง แต่คืออ่านโค้ดให้เจอตรรกะที่พลาด แล้วพิสูจน์ด้วย exploit ที่รันได้จริง</p>
+<p>ข้อสอบเป็นแบบ proctored (มีคนเฝ้าผ่านกล้องและแชร์หน้าจอ) ต่อ VPN เข้าไปเจาะเครื่องเป้าหมายภายใน 48 ชั่วโมง แล้วมีอีก 24 ชั่วโมงสำหรับส่งรายงาน โครงสร้างแต้มโดยทั่วไป:</p>
+<dl class="ow-dl">
+<div class="row"><dt>เครื่องเป้าหมายหลายเครื่อง</dt><dd>แต่ละเครื่องมักแบ่งเป็นสองด่าน: เข้าถึงในฐานะที่ไม่ควรได้ (เช่นเป็น admin) และยกระดับไปรันโค้ดบนเครื่อง (RCE)</dd></div>
+<div class="row"><dt>Flag สองชั้นต่อเครื่อง</dt><dd>โดยทั่วไปมีไฟล์ชั้นผู้ใช้ (local) และชั้นที่ได้หลัง RCE (proof) เก็บไปกรอกในหน้า control panel</dd></div>
+<div class="row"><dt>ต้องถึงเกณฑ์แต้มรวม</dt><dd>ไม่จำเป็นต้องได้ครบทุก flag เสมอ แต่ต้องรวมแต้มให้ถึงเส้นผ่าน และรายงานต้องทำซ้ำได้</dd></div>
+</dl>
+<div class="ow-note"><span class="tag">หัวใจ</span>เกณฑ์ตัดสินไม่ใช่ "ยิงติดไหม" แต่คือ "คุณเข้าใจว่าทำไมมันติด และเขียนสคริปต์ที่ทำซ้ำได้โดยอัตโนมัติไหม" การ exploit ด้วยมือทีละขั้นผ่าน Burp ได้ flag ก็จริง แต่หลายด่านผู้ตรวจอยากเห็นสคริปต์ที่ทำทั้ง chain รวดเดียว</div>
+</div>
+
+</section>
+<section id="mindset">
+<span class="ow-sec">02</span>
+<h2>เปลี่ยน mindset จาก blackbox เป็น whitebox</h2>
+<div>
+<p>คนที่มาจากสาย bug bounty หรือ OSCP มักติดนิสัย "ยิงก่อน คิดทีหลัง" — fuzz endpoint, โยน payload รัว ๆ, ดูว่าอะไรเด้ง วิธีนี้ช้าและพลาดง่ายใน OSWE เพราะช่องโหว่ที่เขาออกแบบมามักซ่อนในตรรกะที่ fuzzer มองไม่เห็น</p>
+<p>ให้คิดแบบ <strong>code reviewer ที่มีเจตนาร้าย</strong>: เปิดโค้ดอ่านจาก entry point ไล่ตามการไหลของข้อมูลที่ผู้ใช้ควบคุมได้ (source) ไปจนถึงจุดที่มันถูกเอาไปใช้แบบอันตราย (sink) ช่องโหว่เกือบทุกตัวอยู่บนเส้นทาง source-to-sink ที่ขาดการกรองตรงกลาง</p>
+<ul>
+<li><strong>Source:</strong> พารามิเตอร์ HTTP, header, cookie, ไฟล์อัปโหลด, ค่าใน JSON/XML, ชื่อไฟล์</li>
+<li><strong>Transform:</strong> ฟังก์ชัน escape, validate, decode, cast — จุดนี้แหละที่มักมีบั๊ก เช่น escape เฉพาะบางบริบท หรือ validate ฝั่ง client เท่านั้น</li>
+<li><strong>Sink:</strong> query ฐานข้อมูล, คำสั่ง shell, template engine, ฟังก์ชัน deserialize, การเขียนไฟล์, การประกอบ path</li>
+</ul>
+<p>พอเจอ transform ที่อ่อนแอคั่นระหว่าง source กับ sink อันตราย — นั่นคือช่องโหว่ของคุณ จงอ่านฟังก์ชัน escape/validate นั้น <strong>ทั้งตัว</strong> อย่าเชื่อแค่ชื่อฟังก์ชัน หลายครั้งฟังก์ชันชื่อ <code>sanitize()</code> กลับแทบไม่ทำอะไรเลย</p>
+<div class="ow-note"><span class="tag">เครื่องมืออ่านโค้ด</span>ใช้ IDE ที่กระโดดตามนิยามฟังก์ชันได้ (VS Code, PhpStorm, IntelliJ) แล้ว grep คำที่เป็น sink อันตรายก่อน เช่น <code>exec</code>, <code>system</code>, <code>unserialize</code>, <code>eval</code>, <code>Runtime</code>, การต่อสตริง SQL, ชื่อฟังก์ชัน render template จากนั้นไล่ย้อนว่ามี input ของผู้ใช้ไปถึงได้ไหม</div>
+</div>
+
+</section>
+<section id="prep">
+<span class="ow-sec">03</span>
+<h2>เตรียมตัวก่อนสอบ: คอร์ส แล็บ พื้นฐาน</h2>
+<div>
+<h3>พื้นฐานภาษาที่ต้องอ่านออก</h3>
+<p>คุณไม่ต้องเขียนภาษาพวกนี้เป็น แต่ต้อง <strong>อ่านเข้าใจ</strong>: PHP, Java, Node.js/JavaScript, C#, Python โดยเฉพาะ PHP กับ Java ต้องแม่นพฤติกรรมแปลก ๆ เช่น type juggling ของ PHP (<code>==</code> เทียบหลวม) และ object serialization ของ Java/PHP</p>
+<h3>ใช้คอร์ส WEB-300 ให้คุ้ม</h3>
+<ul>
+<li>ทำแล็บในคอร์สให้ครบ และทำ <strong>extra mile exercises</strong> ทุกข้อ หลายอันคือตัวอย่างเทคนิคที่โผล่ในข้อสอบจริง</li>
+<li>อย่าแค่ทำตาม walkthrough ปิดเฉลยแล้วลองหาเองก่อน การ "หาเจอเอง" คือทักษะที่ข้อสอบวัด</li>
+<li>ฝึกแปลงทุก manual exploit ให้เป็นสคริปต์ Python ด้วย <code>requests</code> ตั้งแต่ซ้อม สร้างนิสัยเขียน PoC อัตโนมัติ</li>
+</ul>
+<h3>แล็บเสริมนอกคอร์ส</h3>
+<p>อยากเพิ่มชั่วโมงบิน ฝึกวิเคราะห์ CVE ของแอปโอเพนซอร์สจริง: ดาวน์โหลดเวอร์ชันที่มีช่องโหว่ อ่าน diff ของแพตช์ แล้วลองเขียน exploit จากศูนย์ การ <strong>อ่านแพตช์ย้อนกลับ</strong> (ช่องโหว่คืออะไร ดูจากสิ่งที่เขาแก้) เป็นทักษะทรงพลังมากสำหรับ whitebox ลองหัวข้อยอดฮิต: PHP object injection/PHAR, Java deserialization, SSTI, auth bypass ใน CMS โอเพนซอร์ส</p>
+<h3>ชุดเครื่องมือและ snippet ที่ควรมีก่อนเข้าห้องสอบ</h3>
+<ul>
+<li>template สคริปต์ Python (argparse + <code>requests.Session</code>) พร้อมใช้</li>
+<li>ฟังก์ชัน binary search สำหรับ blind/boolean extraction</li>
+<li>snippet ตั้ง listener, จัดการ cookie/CSRF token, และ helper เข้ารหัส base64/url</li>
+<li>เครื่องมือสร้าง payload deserialize (เช่น ตระกูล gadget ของ PHP/Java) และเข้าใจพอจะประกอบเองเมื่อ library ที่เครื่องมือรองรับไม่มี</li>
+<li>template รายงานที่จัดหัวข้อไว้แล้ว เหลือแค่เติมเนื้อ</li>
+</ul>
+<div class="ow-note"><span class="tag">ของต้องมี</span>อย่าเสียเวลาในสนามจริงกับงานที่เตรียมได้ล่วงหน้า ทุกนาทีที่ประหยัดจากการมี snippet พร้อม คือนาทีที่เอาไปอ่านโค้ดได้</div>
+</div>
+
+</section>
+<section id="method">
+<span class="ow-sec">04</span>
+<h2>ระเบียบวิธีตอนเจอ source code</h2>
+<p>พอได้เครื่องเป้าหมายและ source code มาแล้ว อย่าเพิ่งรีบยิง ให้ไล่ตามลำดับนี้</p>
+
+<div class="ow-phase">
+<div class="t">ขั้น 0</div><div class="d"><strong>ทำแผนที่แอป</strong><span>ไล่ route/controller ทั้งหมด, หน้าไหนต้อง auth หน้าไหนไม่ต้อง, role มีกี่ระดับ, จุดไหนรับ input จากผู้ใช้ จดเป็นรายการไว้</span></div>
+<div class="t">ขั้น 1</div><div class="d"><strong>หาทางเข้า (auth)</strong><span>มองหาจุดที่ตรรกะยืนยันตัวตนหรือสิทธิ์พลาด เช่น การเทียบค่าแบบหลวม, token เดาได้, reset/magic link ที่ควบคุมได้, หรือ logic ที่กลับด้านจากที่ควรเป็น</span></div>
+<div class="t">ขั้น 2</div><div class="d"><strong>ยืนยัน source-to-sink</strong><span>เมื่อสงสัยจุดใด ไล่ว่า input เดินทางถึง sink อันตรายผ่าน filter อะไรบ้าง อ่านฟังก์ชัน escape/validate ให้ขาดว่ากันอะไรไม่กันอะไร</span></div>
+<div class="t">ขั้น 3</div><div class="d"><strong>สร้าง oracle เล็ก ๆ</strong><span>สำหรับ blind เริ่มจากสัญญาณที่แยกจริง/เท็จได้ชัด เช่น status code (200 vs 500) หรือเวลาตอบที่ต่างกัน ก่อนขยายเป็นการดึงข้อมูลเต็ม</span></div>
+<div class="t">ขั้น 4</div><div class="d"><strong>ยกระดับสู่ RCE</strong><span>จากสิทธิ์ที่ได้ มองหา sink ที่นำไปสู่การรันโค้ด: template injection, deserialization, เขียนไฟล์ลงตำแหน่งที่ถูกรัน, หรือฟีเจอร์ import/upload</span></div>
+<div class="t">ขั้น 5</div><div class="d"><strong>รวมเป็นสคริปต์เดียว</strong><span>ร้อยทุกขั้นเป็น exploit อัตโนมัติ รับ IP เป้าหมายกับ callback แล้วได้ shell/flag รวดเดียว</span></div>
+</div>
+
+<div class="ow-note warn"><span class="tag">ระวัง</span><b>อย่าตกหลุม rabbit hole</b> — ถ้าจุดหนึ่งอ่านแล้วตัน 2-3 ชั่วโมง ให้จดไว้แล้วขยับไปจุดอื่น โค้ดที่ดูน่าสงสัยที่สุดบางทีก็เป็นทางตันที่ตั้งใจวางไว้ให้เสียเวลา</div>
+</section>
+<section id="workflow">
+<span class="ow-sec">05</span>
+<h2>ขั้นตอน Code Review ทีละขั้น</h2>
+<p>พอได้ source แล้ว เดินตามลำดับนี้ จาก "ใช้แอปเป็น" ไปจนถึง "สคริปต์ที่รันได้"</p>
+
+<ol>
+<li><strong>ใช้แอปแบบผู้ใช้ปกติก่อน.</strong> เปิดผ่าน Burp คลิกทุกเมนู ดูว่ามีฟีเจอร์อะไร (upload, import, template, ตั้งค่า) ฟีเจอร์ที่ "ทำอะไรกับไฟล์หรือ OS" คือเป้าหมายของ RCE</li>
+<li><strong>Map route ไปหาโค้ด.</strong> หาไฟล์ routing (<code>routes.php</code>, <code>web.xml</code>, <code>@RequestMapping</code>, <code>urls.py</code>, <code>app.get()</code>) เพื่อรู้ว่า URL ไหนเรียกฟังก์ชันไหน</li>
+<li><strong>แยก endpoint ที่ไม่ต้อง login.</strong> หา middleware/filter ที่ตรวจ session แล้วดูว่า route ไหนไม่ผ่าน หรือมี whitelist path ที่ข้ามการตรวจ (เช่นลงท้าย <code>.css</code> หรือขึ้นต้น <code>/api/public</code>)</li>
+<li><strong>Grep sink แล้วไล่ย้อนกลับ.</strong> ใช้ grep ด้านล่าง หรือ IDE "Find Usages" ไล่จาก sink ไปหา source จดเส้นทางเป็น <code>ไฟล์:บรรทัด</code> (ใช้ในรายงานได้เลย)</li>
+<li><strong>ยืนยันด้วย debugger และ log.</strong> ตั้ง breakpoint ที่ sink ส่ง request ดูค่าจริง เปิด DB query log (MySQL <code>general_log</code>, PostgreSQL <code>log_statement='all'</code>) จะเห็นทันทีว่า payload ไปอยู่ตรงไหนของ query</li>
+<li><strong>เขียน PoC end-to-end.</strong> แปลงทุกขั้นที่ทำด้วยมือเป็น Python script ตัวเดียว รันจากศูนย์แล้วได้ shell ทุกครั้ง (คือสิ่งที่ต้องแนบในรายงาน)</li>
+</ol>
+
+<div class="ow-note"><span class="tag">Burp</span><b>Intercept แบบติดตั้ง CA cert (ช่วยได้เยอะ):</b> วาง Burp เป็น proxy แล้วติดตั้ง CA certificate ของ Burp ลงเบราว์เซอร์/OS (เปิด <code>http://burp</code> → CA Certificate → import) จะ intercept ทราฟฟิก HTTPS ได้โดยไม่ติด cert error เห็น request/response จริงของแอปที่เป็น TLS และแก้ payload สดได้ สำหรับ thick client หรือที่ไม่ใช่เบราว์เซอร์ ให้ trust cert ที่ระดับ OS</div>
+<pre><code><span class="c"># grep หา sink อันตราย แล้วไล่ย้อนไปหา source</span>
+<span class="c"># PHP</span>
+grep -rn "eval\|exec\|system\|shell_exec\|passthru\|popen\|unserialize" --include=*.php .
+<span class="c"># Java</span>
+grep -rn "Runtime.exec\|ProcessBuilder\|readObject" --include=*.java .
+<span class="c"># Python / Node</span>
+grep -rn "eval\|subprocess\|os.system\|pickle.loads\|child_process" .
+<span class="c"># SQL ที่ต่อ string (ไม่ใช่ prepared)</span>
+grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
+</section>
+<section id="taint">
+<span class="ow-sec">06</span>
+<h2>Cheatsheet: source ของ input และ sink อันตราย</h2>
+<p>taint analysis สั้น ๆ: input เข้ามาที่ "source" ถ้าไหลถึง "sink" โดยไม่ถูกกรองให้ตรงบริบท = ช่องโหว่ สองตารางนี้คือรายการที่ต้อง grep หาให้ไว</p>
+
+<h3>Source — จุดที่ input เข้ามา (ถือว่าอันตรายเสมอ)</h3>
+<table class="ow-ref">
+<thead><tr><th>Lang</th><th>Source</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>PHP</td><td>$_GET, $_POST, $_REQUEST, $_COOKIE, $_FILES, $_SERVER['HTTP_*'], php://input</td><td>Always tainted</td></tr>
+<tr><td>Java</td><td>request.getParameter(), request.getHeader(), request.getCookies(), getInputStream()</td><td>HttpServletRequest</td></tr>
+<tr><td>Python</td><td>request.args, request.form, request.json, request.cookies, request.headers</td><td>Flask/Django</td></tr>
+<tr><td>Node.js</td><td>req.query, req.body, req.params, req.cookies, req.headers</td><td>Express</td></tr>
+<tr><td>.NET</td><td>Request.QueryString, Request.Form, Request.Cookies, Request.Headers</td><td>ASP.NET</td></tr>
+</tbody>
+</table>
+<h3>Sink — ฟังก์ชันอันตราย แยกตามช่องโหว่</h3>
+<table class="ow-ref">
+<thead><tr><th>Vuln</th><th>Sink examples</th></tr></thead>
+<tbody>
+<tr><td>RCE</td><td>exec(), system(), shell_exec(), Runtime.exec(), ProcessBuilder, subprocess.call()</td></tr>
+<tr><td>SQLi</td><td>mysqli_query(), pg_query(), executeQuery(), cursor.execute() with string concat</td></tr>
+<tr><td>SSTI</td><td>render_template_string(), env.from_string(), Twig::render() with user template</td></tr>
+<tr><td>XSS</td><td>echo $_GET['x'], innerHTML=, document.write(), v-html=, dangerouslySetInnerHTML</td></tr>
+<tr><td>Deser</td><td>unserialize(), ObjectInputStream.readObject(), pickle.loads(), yaml.load()</td></tr>
+<tr><td>LFI/RFI</td><td>include($var), require($var), fopen($var), file_get_contents($var)</td></tr>
+</tbody>
+</table>
+</section>
+<section id="classes">
+<span class="ow-sec">07</span>
+<h2>คลาสช่องโหว่ที่ต้องแม่น</h2>
+<p>ไม่ต้องรู้ทุกเทคนิคบนโลก แต่กลุ่มนี้คือแกนหลักที่ OSWE วนเวียนอยู่ ต้องอ่านโค้ดแล้วจำแนกออกทันที แต่ละการ์ดบอก <b>วิธีสังเกตในโค้ด</b> และ <b>แนวทาง exploit</b></p>
+
+<div class="ow-grid">
+<div class="ow-card"><h4>Auth / Authorization bypass <span class="chip">เข้าทาง</span></h4>
+<p><b>สังเกต:</b> การเทียบค่าแบบหลวม, role ที่ default ผิด, logic ที่ "คนแรก = admin", token/magic link สร้างจากค่าที่เดาได้ <b>Exploit:</b> ปลอมเงื่อนไขให้ผ่าน หรือสร้าง token เอง เพื่อเข้าเป็นสิทธิ์สูง</p>
+</div>
+<div class="ow-card"><h4>Blind / Boolean SQLi <span class="chip warn">ดึงข้อมูล</span></h4>
+<p><b>สังเกต:</b> input ต่อเข้า query ในบริบทที่ escape ไม่ครอบคลุม (เช่น กัน quote แต่ปล่อย numeric). <b>Exploit:</b> เขียน binary search ดึงข้อมูลทีละตัวอักษรผ่าน oracle จริง/เท็จ</p>
+</div>
+<div class="ow-card"><h4>Insecure Deserialization <span class="chip crit">RCE</span></h4>
+<p><b>สังเกต:</b> <code>unserialize()</code>, <code>PharData</code>, <code>readObject</code>, BinaryFormatter บน data ที่ผู้ใช้คุมได้ <b>Exploit:</b> ประกอบ gadget chain (PHP/Java/.NET) ให้ไหลไปสู่คำสั่งระบบ</p>
+</div>
+<div class="ow-card"><h4>Server-Side Template Injection <span class="chip crit">RCE</span></h4>
+<p><b>สังเกต:</b> input ไหลเข้า template engine โดยตรง (เช่นเนื้อหาอีเมล/เพจที่ผู้ใช้แก้ได้). <b>Exploit:</b> ใช้ไวยากรณ์ของ engine เรียก object ที่รันคำสั่งได้ หนีข้อจำกัด sandbox</p>
+</div>
+<div class="ow-card"><h4>Stored XSS → Account Takeover <span class="chip warn">chain</span></h4>
+<p><b>สังเกต:</b> output encoding ที่กันบางอักขระไม่กันบางอักขระ (เช่น escape <code>&lt; &gt;</code> แต่ปล่อย single quote). <b>Exploit:</b> แหกออกจากบริบท attribute ไปเป็น event handler ขโมย session ของ admin</p>
+</div>
+<div class="ow-card"><h4>Type juggling / logic flaws <span class="chip">เข้าทาง</span></h4>
+<p><b>สังเกต:</b> PHP <code>==</code> ระหว่าง hash กับ input, การ cast ที่ไม่ตั้งใจ, business logic ที่ลืมเคสขอบ <b>Exploit:</b> ส่งค่าที่ loose compare แล้วเป็นจริง (magic hash, array แทน string) เพื่อผ่าน check</p>
+</div>
+</div>
+<div class="ow-note"><span class="tag">ข้อคิด</span>ช่องโหว่เดี่ยว ๆ มักไม่พอผ่านด่าน เสน่ห์ของ OSWE คือการ <b>ร้อย chain</b>: bypass เข้าเป็น admin ก่อน แล้วค่อยใช้ฟีเจอร์ของ admin เป็นทางสู่ RCE เสมอมองว่าช่องโหว่แต่ละตัวปลดล็อกอะไรต่อ</div>
+</section>
+<section id="poc">
+<span class="ow-sec">08</span>
+<h2>เขียน PoC ให้เป็นสคริปต์เดียวจบ</h2>
+<p>นี่คือทักษะที่แยกคนผ่านกับคนตก exploit ที่ดีของ OSWE คือสคริปต์ Python ที่รับอาร์กิวเมนต์น้อยที่สุด แล้วทำทั้ง chain ให้เอง โครงที่แนะนำ:</p>
+
+<pre><code><span class="c"># โครง exploit อัตโนมัติ (รูปแบบทั่วไป ไม่ผูกกับเครื่องใด)</span>
+<span class="k">import</span> requests, sys, argparse, string
+
+<span class="k">def</span> oracle(s, target, cond):
+    <span class="c"># คืน True/False จากสัญญาณที่แยกได้ เช่น status code</span>
+    r = s.get(f<span class="s">"{target}/endpoint"</span>, params={<span class="s">"q"</span>: cond})
+    <span class="k">return</span> r.status_code == 500
+
+<span class="k">def</span> extract(s, target, query, n=64):
+    <span class="c"># binary search ascii ทีละตัวอักษร</span>
+    out = <span class="s">""</span>
+    <span class="k">for</span> i <span class="k">in</span> range(1, n+1):
+        lo, hi = 32, 126
+        <span class="k">while</span> lo &lt; hi:
+            mid = (lo+hi)//2
+            <span class="k">if</span> oracle(s, target, f<span class="s">"ascii(substr(({query}),{i},1))&gt;{mid}"</span>):
+                lo = mid+1
+            <span class="k">else</span>:
+                hi = mid
+        out += chr(lo); print(out, end=<span class="s">"\r"</span>)
+    <span class="k">return</span> out
+
+<span class="k">def</span> main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument(<span class="s">"target"</span>)        <span class="c"># IP/URL เป้าหมาย</span>
+    ap.add_argument(<span class="s">"lhost"</span>)         <span class="c"># address ที่เครื่องเป้าหมาย callback</span>
+    ap.add_argument(<span class="s">"-i"</span>, action=<span class="s">"store_true"</span>)  <span class="c"># รัน chain แล้วเปิด shell</span>
+    a = ap.parse_args()
+
+    s = requests.Session()               <span class="c"># ถือ cookie ข้ามขั้นให้อัตโนมัติ</span>
+    stage1_auth_bypass(s, a.target)      <span class="c"># ด่าน 1: เข้าเป็น admin</span>
+    stage2_rce(s, a.target, a.lhost)     <span class="c"># ด่าน 2: ยกระดับเป็น RCE</span>
+
+<span class="k">if</span> __name__ == <span class="s">"__main__"</span>:
+    main()</code></pre>
+<ul>
+<li><strong>ใช้ <code>requests.Session()</code></strong> เพื่อให้ cookie และ token เดินข้ามขั้นเอง ไม่ต้อง copy-paste ด้วยมือ</li>
+<li><strong>แยกแต่ละด่านเป็นฟังก์ชัน</strong> ทดสอบทีละด่านได้ ดีบักง่าย และเขียนอธิบายในรายงานตรงไปตรงมา</li>
+<li><strong>ทำ output ให้อ่านรู้เรื่อง</strong> พิมพ์บอกว่าอยู่ขั้นไหน ได้ค่าอะไรมา ใช้ทั้งดีบักและแคปใส่รายงาน</li>
+<li><strong>ตั้ง default ที่สมเหตุสมผล</strong> แต่เปิดให้ override ผ่าน flag เช่นพอร์ต listener เผื่อสภาพแวดล้อมต่างกัน</li>
+<li><strong>ทดสอบรันตั้งแต่ศูนย์</strong> หลัง revert เครื่อง เพื่อยืนยันว่าทำงาน end-to-end ไม่ติดสถานะค้างจากการลองมือ</li>
+</ul>
+
+<div class="ow-note warn"><span class="tag">กฎเหล็ก</span><b>สคริปต์ต้องรันซ้ำได้</b> ตอนตรวจ ผู้ตรวจจะ revert เครื่องแล้วรันสคริปต์ของคุณ ถ้ามันพึ่งสถานะที่คุณเผลอสร้างไว้ตอนลองมือ มันจะพังและคุณเสียแต้ม ทดสอบบนเครื่องที่ revert สดเสมอ</div>
+</section>
+<section id="time">
+<span class="ow-sec">09</span>
+<h2>บริหารเวลา 48 ชั่วโมง</h2>
+<p>48 ชั่วโมงฟังดูเยอะ แต่หายไว ถ้าไม่มีวินัยเรื่องเวลาและการพัก</p>
+
+<ol>
+<li><strong>8-10 ชั่วโมงแรก: อ่านและทำแผนที่</strong> อย่าเพิ่งเขียน exploit ให้เข้าใจแอปทั้งตัวก่อน จุดที่น่าสงสัยจะค่อย ๆ โผล่</li>
+<li><strong>ตั้ง timebox ต่อจุด</strong> ให้เวลาแต่ละสมมติฐานไม่เกิน 2-3 ชั่วโมง ตันแล้วจดไว้ ขยับต่อ</li>
+<li><strong>นอนให้ได้</strong> สมองล้าอ่านโค้ดพลาดและมองข้ามของง่าย ๆ นอน 5-6 ชั่วโมงคุ้มกว่าฝืนตาปรือทั้งคืน</li>
+<li><strong>เก็บหลักฐานระหว่างทาง</strong> แคปหน้าจอและบันทึกทุกขั้นที่สำเร็จ "ตอนนั้น" อย่ารอเก็บทีหลัง</li>
+<li><strong>กันเวลาสำรองท้ายสุด</strong> เผื่อเวลารวมสคริปต์และทดสอบ end-to-end อย่าให้ flag สุดท้ายมาตอนเหลือ 30 นาที</li>
+</ol>
+
+<div class="ow-note"><span class="tag">เคล็ด</span>ถ้าตันหลายชั่วโมง ให้กลับไปอ่านส่วนที่ "คิดว่าเข้าใจแล้ว" ซ้ำ ช่องโหว่ OSWE จำนวนมากซ่อนในโค้ดที่ดูธรรมดาจนเรากวาดตาผ่าน</div>
+</section>
+<section id="report">
+<span class="ow-sec">10</span>
+<h2>รายงาน 24 ชั่วโมง คือครึ่งหนึ่งของเกม</h2>
+<p>เก็บ flag ครบแต่เขียนรายงานไม่ผ่าน = สอบตก ให้ความสำคัญกับรายงานเท่ากับการเจาะ โครงที่ควรมีต่อเครื่อง:</p>
+
+<ul class="ow-check">
+<li><b>ทำซ้ำได้:</b> ผู้อ่านต้องทำตามรายงานแล้วได้ผลเดิม ใส่ทุกขั้น ทุกคำสั่ง ทุกไฟล์ที่จำเป็น</li>
+<li><b>อธิบาย "ทำไม" ไม่ใช่แค่ "ทำอะไร":</b> ชี้บรรทัดในโค้ดที่เป็นต้นเหตุ และเหตุผลที่มันเป็นช่องโหว่</li>
+<li><b>Flag ครบและตรงกัน:</b> ค่าใน flag ต้องตรงกันระหว่างเนื้อรายงาน ภาพ output ของสคริปต์ และหน้า control panel</li>
+<li><b>PoC เต็มพร้อมวิธีรัน:</b> ใส่โค้ดเต็ม ระบุอาร์กิวเมนต์และ default ให้ชัด</li>
+<li><b>รายละเอียดสม่ำเสมอ:</b> IP เป้าหมาย/ชื่อโฮสต์/พอร์ต ตรงกันทั้งฉบับ ไม่มีค่าหลงจากการ copy</li>
+<li><b>Dead ends/ข้อสังเกต:</b> แสดงกระบวนการคิด แม้ทางที่ไม่สำเร็จก็มีค่า</li>
+</ul>
+
+<div class="ow-note warn"><span class="tag">ตรวจก่อนส่ง</span>ไล่อ่านทั้งฉบับด้วยหัวที่พักแล้วอย่างน้อยหนึ่งรอบ ตรวจ flag ครบและตรงกันทุกที่ ตรวจว่าไม่มี IP หรือค่าตัวอย่างหลงจากของเก่า ตรวจเลขหัวข้อให้ต่อเนื่อง และตรวจว่าสคริปต์ที่แปะมารันได้จริง รายงานที่เรียบร้อยสะท้อนงานที่เรียบร้อย</div>
+</section>
+<section id="mistakes">
+<span class="ow-sec">11</span>
+<h2>กับดักที่ทำคนสอบตก + checklist</h2>
+<ul>
+<li><b>ยิงก่อนอ่าน.</b> เสียหลายชั่วโมงกับการ fuzz ทั้งที่คำตอบอยู่ในโค้ด 20 บรรทัด</li>
+<li><b>ไม่ทำสคริปต์อัตโนมัติ.</b> exploit ด้วยมือได้ flag แต่สคริปต์ทำซ้ำไม่ได้ตอนตรวจ</li>
+<li><b>พึ่งสถานะที่เผลอสร้าง.</b> สคริปต์ทำงานเพราะเคยลองมือไว้ก่อน พอ revert แล้วพัง</li>
+<li><b>ละเลยรายงาน.</b> ทุ่มเวลาเจาะจนเหลือเวลาเขียนรายงานน้อยเกินไป</li>
+<li><b>ติด rabbit hole.</b> ดื้อกับจุดเดียวเป็นวัน แทนที่จะพักแล้วมองภาพรวมใหม่</li>
+<li><b>ไม่พัก ไม่นอน.</b> ชั่วโมงที่ 30 ที่ตาปรือ อ่านโค้ดพลาดมากกว่าตอนสดชื่น</li>
+</ul>
+
+<h3>Checklist ก่อนกดส่ง</h3>
+<ul class="ow-check">
+<li>ทุก flag ที่ได้ ถูกกรอกในหน้า control panel และปรากฏตรงกันในรายงาน</li>
+<li>ทุกสคริปต์รันได้จากศูนย์บนเครื่องที่เพิ่ง revert</li>
+<li>ไม่มี IP/hostname/พอร์ต หรือค่าตัวอย่างหลงจากของเก่า</li>
+<li>เลขหัวข้อและภาพประกอบต่อเนื่อง ไม่มีอ้างอิงภาพผิดอัน</li>
+<li>มีคำอธิบาย root cause ชี้บรรทัดโค้ดสำหรับทุกช่องโหว่</li>
+<li>ส่งไฟล์ตามรูปแบบที่ OffSec กำหนด (ชนิดไฟล์/ชื่อไฟล์/ที่อัปโหลด) ก่อนหมดเวลา</li>
+</ul>
+
+<hr/>
+<p class="ow-closer">สรุปให้สั้นที่สุด: อ่านโค้ดเหมือน reviewer ที่มีเจตนาร้าย ร้อยช่องโหว่เป็น chain พิสูจน์ด้วยสคริปต์ที่รันซ้ำได้ แล้วเขียนรายงานให้คนอื่นทำตามได้ เท่านี้ Try Harder ก็กลายเป็น Try Smarter</p>
+
+</section>
+<div class="ow-disc">บันทึกนี้เล่าเฉพาะ <b>ระเบียบวิธีและแนวทางเตรียมตัว</b> โดยทั่วไป ไม่มีการเปิดเผยเนื้อหาข้อสอบจริง ชื่อเครื่องเป้าหมาย payload เฉพาะเจาะจง หรือ flag ใด ๆ ตามข้อตกลงการรักษาความลับ (Exam NDA) ของ OffSec เทคนิคทั้งหมดที่กล่าวถึงเป็นความรู้สาธารณะในวงการ web security</div>
+
+</div>
+<div class="post-body lb" lang="en">
+<p class="ow-lead">OSWE does not test whether you can fire off ready-made payloads. It tests whether you can read source code, find the logic a developer overlooked, and chain it into a repeatable, automated exploit. These are my notes on how to prepare and how to think during the exam — methodology, not an answer key.</p>
+<div class="ow-meta">
+<span><b>Format:</b> whitebox · source review</span>
+<b>Time:</b> 48h attack + 24h report
+<b>Pass:</b> hit the point threshold
+</div>
+<div class="ow-toc">
+<p>Contents</p>
+<ol>
+<li><a href="#about-en">What OSWE is, and what it really tests</a></li>
+<li><a href="#mindset-en">Shift from blackbox to whitebox thinking</a></li>
+<li><a href="#prep-en">Before the exam: course, labs, fundamentals</a></li>
+<li><a href="#method-en">A method for working through source code</a></li>
+<li><a href="#workflow-en">Code review, step by step</a></li>
+<li><a href="#taint-en">Cheatsheet: sources and sinks</a></li>
+<li><a href="#classes-en">The vulnerability classes to master</a></li>
+<li><a href="#poc-en">Build the PoC as one self-contained script</a></li>
+<li><a href="#time-en">Managing the 48 hours</a></li>
+<li><a href="#report-en">The 24-hour report is half the game</a></li>
+<li><a href="#mistakes-en">Traps that fail people + checklist</a></li>
+</ol>
+</div>
+<section id="about-en">
+<span class="ow-sec">01</span>
+<h2>What OSWE is, and what it really tests</h2>
+
+<div>
+<p>OSWE (OffSec Web Expert) is the web-application security certification earned by passing the WEB-300 course exam. What sets it apart from other offensive exams is that <strong>you are given the application's source code</strong>. Your job is not to guess how the app behaves — it is to read the code, find the flawed logic, and prove it with a working exploit.</p>
+<p>The exam is proctored (webcam and screen-share) over a VPN. You have 48 hours to compromise the targets and a further 24 hours to submit the report. The scoring generally looks like this:</p>
+<dl class="ow-dl">
+<div class="row"><dt>Multiple target machines</dt><dd>Each is usually split into two stages: gaining access you should not have (e.g. becoming admin) and escalating to code execution on the host (RCE).</dd></div>
+<div class="row"><dt>Two flags per machine</dt><dd>Typically a user-level file (local) and a post-RCE file (proof), which you submit in the control panel.</dd></div>
+<div class="row"><dt>Hit the total threshold</dt><dd>You don't always need every flag, but your points must reach the pass line and your report must be reproducible.</dd></div>
+</dl>
+<div class="ow-note"><span class="tag">The crux</span>The bar is not "did it fire" but "do you understand why it fired, and can you script it to repeat automatically?" Clicking through a chain by hand in Burp earns the flag, but for many stages the graders want to see one script that runs the whole chain end to end.</div>
+</div>
+</section>
+<section id="mindset-en">
+<span class="ow-sec">02</span>
+<h2>Shift from blackbox to whitebox thinking</h2>
+
+<div>
+<p>People coming from bug bounty or OSCP often default to "fire first, think later" — fuzz the endpoints, spray payloads, see what bounces. That is slow and error-prone in OSWE, because the intended vulnerabilities usually hide in logic a fuzzer never sees.</p>
+<p>Think like a <strong>code reviewer with malicious intent</strong>: open the code at an entry point and follow user-controlled data (the source) all the way to where it is used dangerously (the sink). Almost every bug lives on a source-to-sink path that is missing a filter in the middle.</p>
+<ul>
+<li><strong>Source:</strong> HTTP parameters, headers, cookies, uploaded files, values inside JSON/XML, filenames.</li>
+<li><strong>Transform:</strong> escape, validate, decode, cast functions — this is where the bug usually is: escaping only one context, or validation done client-side only.</li>
+<li><strong>Sink:</strong> database queries, shell commands, template engines, deserialization calls, file writes, path assembly.</li>
+</ul>
+<p>When a weak transform sits between a source and a dangerous sink — that is your vulnerability. Read that escape/validate function <strong>in full</strong>; never trust it by name. A function called <code>sanitize()</code> often does almost nothing.</p>
+<div class="ow-note"><span class="tag">Reading tools</span>Use an IDE that jumps to definitions (VS Code, PhpStorm, IntelliJ). Grep for dangerous sinks first — <code>exec</code>, <code>system</code>, <code>unserialize</code>, <code>eval</code>, <code>Runtime</code>, SQL string concatenation, template-render calls — then trace backward to see whether user input can reach them.</div>
+</div>
+</section>
+<section id="prep-en">
+<span class="ow-sec">03</span>
+<h2>Before the exam: course, labs, fundamentals</h2>
+
+<div>
+<h3>Languages you must be able to read</h3>
+<p>You do not need to write these fluently, but you must <strong>read and understand</strong> them: PHP, Java, Node.js/JavaScript, C#, Python. PHP and Java especially: know their quirks — PHP type juggling (loose <code>==</code> comparison) and Java/PHP object serialization.</p>
+<h3>Get the most out of WEB-300</h3>
+<ul>
+<li>Finish every course lab and do all the <strong>extra-mile exercises</strong>. Many are miniature versions of techniques that appear on the real exam.</li>
+<li>Don't just follow the walkthrough. Close it and try to find the bug yourself first — "finding it yourself" is the skill being graded.</li>
+<li>Turn every manual exploit into a Python script using <code>requests</code> while you practise. Build the automation habit early.</li>
+</ul>
+<h3>Extra labs beyond the course</h3>
+<p>To build more hours, practise on real open-source CVEs: download a vulnerable version, read the patch diff, and write the exploit from scratch. <strong>Reading patches in reverse</strong> (infer the bug from what they fixed) is a powerful whitebox skill. Hit the popular topics: PHP object injection/PHAR, Java deserialization, SSTI, and auth bypasses in open-source CMSes.</p>
+<h3>Toolkit and snippets to have ready before exam day</h3>
+<ul>
+<li>A Python script template (argparse + <code>requests.Session</code>) ready to go.</li>
+<li>A binary-search function for blind/boolean extraction.</li>
+<li>Snippets to start a listener, handle cookies/CSRF tokens, and base64/url helpers.</li>
+<li>Deserialization payload tooling (e.g. the PHP/Java gadget families) — and enough understanding to hand-build a chain when the tool lacks the target's exact library.</li>
+<li>A report template with the sections already laid out, so you only fill in content.</li>
+</ul>
+<div class="ow-note"><span class="tag">Must-haves</span>Don't burn exam time on work you could prepare beforehand. Every minute saved by having a snippet ready is a minute you spend reading code.</div>
+</div>
+</section>
+<section id="method-en">
+<span class="ow-sec">04</span>
+<h2>A method for working through source code</h2>
+
+<p>Once you have the target and its source, don't rush to attack. Work in this order.</p>
+
+<div class="ow-phase">
+<div class="t">Step 0</div><div class="d"><strong>Map the app</strong><span>List every route/controller, which pages require auth and which don't, how many roles exist, and every point that takes user input. Write it down.</span></div>
+<div class="t">Step 1</div><div class="d"><strong>Find a way in (auth)</strong><span>Look for flawed authentication/authorization logic: loose comparisons, guessable tokens, controllable reset/magic links, or logic that is inverted from what it should be.</span></div>
+<div class="t">Step 2</div><div class="d"><strong>Confirm source-to-sink</strong><span>For each suspect, trace how input reaches a dangerous sink and through which filters. Read the escape/validate function until you know exactly what it blocks and what it misses.</span></div>
+<div class="t">Step 3</div><div class="d"><strong>Build a tiny oracle</strong><span>For blind bugs, start from a signal that clearly separates true/false — a status code (200 vs 500) or a timing difference — before scaling up to full data extraction.</span></div>
+<div class="t">Step 4</div><div class="d"><strong>Escalate to RCE</strong><span>From the access you gained, find a sink that leads to code execution: template injection, deserialization, writing a file to an executed location, or an import/upload feature.</span></div>
+<div class="t">Step 5</div><div class="d"><strong>Fold into one script</strong><span>Chain every step into an automated exploit that takes the target IP and a callback and returns a shell/flag in one run.</span></div>
+</div>
+<div class="ow-note warn"><span class="tag">Careful</span><b>Avoid the rabbit hole</b> — if a lead is dead after 2–3 hours, note it and move on. The most suspicious-looking code is sometimes a decoy placed there to waste your time.</div>
+</section>
+<section id="workflow-en">
+<span class="ow-sec">05</span>
+<h2>Code review, step by step</h2>
+
+<p>Once you have the source, follow this order — from "use the app" to "a script that runs."</p>
+
+<ol>
+<li><strong>Use the app as a normal user first.</strong> Browse it through Burp, click every menu, note the features (upload, import, template, settings). Anything that "touches files or the OS" is an RCE target.</li>
+<li><strong>Map routes to code.</strong> Find the routing files (<code>routes.php</code>, <code>web.xml</code>, <code>@RequestMapping</code>, <code>urls.py</code>, <code>app.get()</code>) to learn which URL calls which function.</li>
+<li><strong>Isolate the unauthenticated endpoints.</strong> Find the middleware/filter that checks the session, then see which routes skip it, or which whitelisted paths bypass the check (e.g. ending in <code>.css</code> or starting with <code>/api/public</code>).</li>
+<li><strong>Grep the sinks, then trace backward.</strong> Use the greps below or your IDE's "Find Usages" to walk from sink to source; record the path as <code>file:line</code> (ready for the report).</li>
+<li><strong>Confirm with a debugger and logs.</strong> Set a breakpoint at the sink, send a request, read the real values. Turn on the DB query log (MySQL <code>general_log</code>, PostgreSQL <code>log_statement='all'</code>) to see exactly where your payload lands in the query.</li>
+<li><strong>Write an end-to-end PoC.</strong> Turn every manual step into one Python script that runs from zero and returns a shell every time — that is what the report must include.</li>
+</ol>
+<div class="ow-note"><span class="tag">Burp</span><b>Intercept with the CA cert installed (big help):</b> put Burp in the proxy path and install Burp's CA certificate into the browser/OS (open <code>http://burp</code> → CA Certificate → import). You can then intercept HTTPS traffic without cert errors, see the app's real TLS requests/responses, and edit payloads live. For a thick client or non-browser, trust the cert at the OS level.</div>
+<pre><code><span class="c"># grep for dangerous sinks, then trace back to the source</span>
+<span class="c"># PHP</span>
+grep -rn "eval\|exec\|system\|shell_exec\|passthru\|popen\|unserialize" --include=*.php .
+<span class="c"># Java</span>
+grep -rn "Runtime.exec\|ProcessBuilder\|readObject" --include=*.java .
+<span class="c"># Python / Node</span>
+grep -rn "eval\|subprocess\|os.system\|pickle.loads\|child_process" .
+<span class="c"># SQL built by string concatenation (not prepared)</span>
+grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
+</section>
+<section id="taint-en">
+<span class="ow-sec">06</span>
+<h2>Cheatsheet: input sources and dangerous sinks</h2>
+
+<p>Taint analysis in short: input enters at a "source"; if it reaches a "sink" without context-appropriate filtering, that's a bug. These two tables are what to grep for first.</p>
+<h3>Sources — where input enters (always tainted)</h3>
+<table class="ow-ref">
+<thead><tr><th>Lang</th><th>Source</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>PHP</td><td>$_GET, $_POST, $_REQUEST, $_COOKIE, $_FILES, $_SERVER['HTTP_*'], php://input</td><td>Always tainted</td></tr>
+<tr><td>Java</td><td>request.getParameter(), request.getHeader(), request.getCookies(), getInputStream()</td><td>HttpServletRequest</td></tr>
+<tr><td>Python</td><td>request.args, request.form, request.json, request.cookies, request.headers</td><td>Flask/Django</td></tr>
+<tr><td>Node.js</td><td>req.query, req.body, req.params, req.cookies, req.headers</td><td>Express</td></tr>
+<tr><td>.NET</td><td>Request.QueryString, Request.Form, Request.Cookies, Request.Headers</td><td>ASP.NET</td></tr>
+</tbody>
+</table>
+<h3>Sinks — dangerous functions by vulnerability</h3>
+<table class="ow-ref">
+<thead><tr><th>Vuln</th><th>Sink examples</th></tr></thead>
+<tbody>
+<tr><td>RCE</td><td>exec(), system(), shell_exec(), Runtime.exec(), ProcessBuilder, subprocess.call()</td></tr>
+<tr><td>SQLi</td><td>mysqli_query(), pg_query(), executeQuery(), cursor.execute() with string concat</td></tr>
+<tr><td>SSTI</td><td>render_template_string(), env.from_string(), Twig::render() with user template</td></tr>
+<tr><td>XSS</td><td>echo $_GET['x'], innerHTML=, document.write(), v-html=, dangerouslySetInnerHTML</td></tr>
+<tr><td>Deser</td><td>unserialize(), ObjectInputStream.readObject(), pickle.loads(), yaml.load()</td></tr>
+<tr><td>LFI/RFI</td><td>include($var), require($var), fopen($var), file_get_contents($var)</td></tr>
+</tbody>
+</table>
+</section>
+<section id="classes-en">
+<span class="ow-sec">07</span>
+<h2>The vulnerability classes to master</h2>
+
+<p>You don't need every technique on earth, but this set is the core OSWE circles around — you must classify them on sight in the code. Each card gives <b>how to spot it</b> and <b>how to exploit it</b>.</p>
+<div class="ow-grid">
+<div class="ow-card"><h4>Auth / Authorization bypass <span class="chip">entry</span></h4>
+
+<p><b>Spot:</b> loose comparisons, wrong default role, "first account = admin" logic, tokens/magic links derived from guessable values. <b>Exploit:</b> satisfy the condition falsely or forge the token to log in as a privileged user.</p></div>
+<div class="ow-card"><h4>Blind / Boolean SQLi <span class="chip warn">exfil</span></h4>
+
+<p><b>Spot:</b> input concatenated into a query in a context the escaping doesn't cover (e.g. quotes blocked but numeric context open). <b>Exploit:</b> binary-search the data one character at a time through a true/false oracle.</p></div>
+<div class="ow-card"><h4>Insecure Deserialization <span class="chip crit">RCE</span></h4>
+
+<p><b>Spot:</b> <code>unserialize()</code>, <code>PharData</code>, <code>readObject</code>, BinaryFormatter on user-controlled data. <b>Exploit:</b> assemble a gadget chain (PHP/Java/.NET) that flows into a system command.</p></div>
+<div class="ow-card"><h4>Server-Side Template Injection <span class="chip crit">RCE</span></h4>
+
+<p><b>Spot:</b> input flowing straight into a template engine (e.g. an email/page body the user can edit). <b>Exploit:</b> use the engine's syntax to reach an object that runs commands, escaping any sandbox.</p></div>
+<div class="ow-card"><h4>Stored XSS → Account Takeover <span class="chip warn">chain</span></h4>
+
+<p><b>Spot:</b> output encoding that blocks some characters but not others (e.g. escapes <code>&lt; &gt;</code> but leaves single quotes). <b>Exploit:</b> break out of the attribute context into an event handler and steal the admin's session.</p></div>
+<div class="ow-card"><h4>Type juggling / logic flaws <span class="chip">entry</span></h4>
+
+<p><b>Spot:</b> PHP <code>==</code> between a hash and input, unintended casts, business logic that forgets edge cases. <b>Exploit:</b> send a value that compares loosely-true (magic hashes, an array instead of a string) to pass the check.</p></div>
+</div>
+<div class="ow-note"><span class="tag">Key idea</span>A single bug rarely passes a stage. The craft of OSWE is <b>chaining</b>: bypass your way to admin first, then turn an admin-only feature into RCE. Always ask what each bug unlocks next.</div>
+</section>
+<section id="poc-en">
+<span class="ow-sec">08</span>
+<h2>Build the PoC as one self-contained script</h2>
+
+<p>This is what separates a pass from a fail. A good OSWE exploit is a Python script that takes the fewest arguments possible and runs the whole chain itself. A recommended skeleton:</p>
+<pre><code><span class="c"># generic automated-exploit skeleton (not tied to any machine)</span>
+<span class="k">import</span> requests, sys, argparse, string
+
+<span class="k">def</span> oracle(s, target, cond):
+    <span class="c"># return True/False from a distinguishing signal, e.g. status code</span>
+    r = s.get(f<span class="s">"{target}/endpoint"</span>, params={<span class="s">"q"</span>: cond})
+    <span class="k">return</span> r.status_code == 500
+
+<span class="k">def</span> extract(s, target, query, n=64):
+    <span class="c"># binary search ascii, one char at a time</span>
+    out = <span class="s">""</span>
+    <span class="k">for</span> i <span class="k">in</span> range(1, n+1):
+        lo, hi = 32, 126
+        <span class="k">while</span> lo &lt; hi:
+            mid = (lo+hi)//2
+            <span class="k">if</span> oracle(s, target, f<span class="s">"ascii(substr(({query}),{i},1))&gt;{mid}"</span>):
+                lo = mid+1
+            <span class="k">else</span>:
+                hi = mid
+        out += chr(lo); print(out, end=<span class="s">"\r"</span>)
+    <span class="k">return</span> out
+
+<span class="k">def</span> main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument(<span class="s">"target"</span>)        <span class="c"># target IP/URL</span>
+    ap.add_argument(<span class="s">"lhost"</span>)         <span class="c"># address the target calls back to</span>
+    ap.add_argument(<span class="s">"-i"</span>, action=<span class="s">"store_true"</span>)  <span class="c"># run chain, then drop a shell</span>
+    a = ap.parse_args()
+
+    s = requests.Session()               <span class="c"># carries cookies across steps</span>
+    stage1_auth_bypass(s, a.target)      <span class="c"># stage 1: become admin</span>
+    stage2_rce(s, a.target, a.lhost)     <span class="c"># stage 2: escalate to RCE</span>
+
+<span class="k">if</span> __name__ == <span class="s">"__main__"</span>:
+    main()</code></pre>
+
+<ul>
+<li><strong>Use <code>requests.Session()</code></strong> so cookies and tokens flow across steps automatically — no copy-pasting by hand.</li>
+<li><strong>Split each stage into a function.</strong> You can test one stage at a time, debug easily, and describe it cleanly in the report.</li>
+<li><strong>Make output readable.</strong> Print which stage you're in and what you recovered — useful both for debugging and for report screenshots.</li>
+<li><strong>Set sensible defaults</strong> but allow overrides via flags (e.g. listener port) in case the environment differs.</li>
+<li><strong>Test from zero</strong> after reverting the machine, to confirm it works end to end and doesn't depend on state left over from manual testing.</li>
+</ul>
+<div class="ow-note warn"><span class="tag">Iron rule</span><b>The script must be repeatable.</b> When grading, the reviewer reverts the machine and runs your script. If it relies on state you accidentally created during manual testing, it breaks and you lose points. Always test on a freshly reverted machine.</div>
+</section>
+<section id="time-en">
+<span class="ow-sec">09</span>
+<h2>Managing the 48 hours</h2>
+
+<p>48 hours sounds like a lot, but it vanishes without discipline around time and rest.</p>
+
+<ol>
+<li><strong>First 8–10 hours: read and map.</strong> Don't write exploits yet. Understand the whole app first; the suspicious spots surface on their own.</li>
+<li><strong>Timebox each lead.</strong> Give each hypothesis no more than 2–3 hours. Stuck? Note it and move on.</li>
+<li><strong>Sleep.</strong> A tired brain misreads code and overlooks easy things. 5–6 hours of sleep beats grinding bleary-eyed all night.</li>
+<li><strong>Collect evidence as you go.</strong> Screenshot and log every successful step at the moment it happens — don't save it for later.</li>
+<li><strong>Reserve time at the end</strong> to assemble the script and test end to end. Don't let the final flag land with 30 minutes left.</li>
+</ol>
+<div class="ow-note"><span class="tag">Tip</span>If you're stuck for hours, re-read the parts you "already understood." Many OSWE bugs hide in code so ordinary you skimmed right past it.</div>
+</section>
+<section id="report-en">
+<span class="ow-sec">10</span>
+<h2>The 24-hour report is half the game</h2>
+
+<p>Full flags but a failing report = you fail. Treat the report as seriously as the attack. A per-machine structure to include:</p>
+
+<ul class="ow-check">
+<li><b>Reproducible:</b> a reader must follow the report and get the same result. Include every step, command, and required file.</li>
+<li><b>Explain "why," not just "what":</b> point to the lines of code that cause it and why they are a vulnerability.</li>
+<li><b>Flags complete and consistent:</b> flag values must match across the prose, the script's output screenshots, and the control panel.</li>
+<li><b>Full PoC with run instructions:</b> include the complete code and state its arguments and defaults clearly.</li>
+<li><b>Consistent details:</b> target IP/hostname/port must match throughout — no leftover values from copy-paste.</li>
+<li><b>Dead ends / observations:</b> show your thought process; even the paths that didn't work have value.</li>
+</ul>
+<div class="ow-note warn"><span class="tag">Check before you submit</span>Read the whole report at least once with a rested mind. Verify every flag is present and consistent, that no leftover IPs or placeholder values remain, that section numbering is continuous, and that the pasted script actually runs. A tidy report reflects tidy work.</div>
+</section>
+<section id="mistakes-en">
+<span class="ow-sec">11</span>
+<h2>Traps that fail people + checklist</h2>
+
+<ul>
+<li><b>Firing before reading.</b> Hours lost fuzzing when the answer is in 20 lines of code.</li>
+<li><b>No automation.</b> Hand-exploited the flag, but the script won't repeat at grading time.</li>
+<li><b>Depending on accidental state.</b> The script works because you'd tested by hand first — then breaks after a revert.</li>
+<li><b>Neglecting the report.</b> So much time attacking that too little is left to write it up.</li>
+<li><b>Rabbit holes.</b> Stubbornly grinding one lead for a day instead of resting and re-reading the whole picture.</li>
+<li><b>No rest, no sleep.</b> At hour 30, bleary eyes misread far more code than fresh ones.</li>
+</ul>
+<h3>Pre-submit checklist</h3>
+
+<ul class="ow-check">
+<li>Every captured flag is entered in the control panel and matches the report.</li>
+<li>Every script runs from zero on a freshly reverted machine.</li>
+<li>No leftover IPs/hostnames/ports or placeholder values remain.</li>
+<li>Section numbers and figures are continuous, with no mismatched image references.</li>
+<li>A root-cause explanation points to code lines for every vulnerability.</li>
+<li>Submit in OffSec's required format (file type/name/upload location) before time runs out.</li>
+</ul>
+<hr/>
+
+<p class="ow-closer">The shortest version: read code like a reviewer with bad intentions, chain the bugs together, prove it with a repeatable script, and write a report someone else can follow. Do that, and "Try Harder" becomes "Try Smarter."</p>
+</section>
+<div class="ow-disc">These notes cover <b>general methodology and preparation</b> only. They disclose no real exam content, target machine names, specific payloads, or flags, per OffSec's exam NDA. Every technique mentioned is public knowledge in the web-security field.</div>
+
+</div>
+<div class="share-section">
+<span class="share-label">แชร์บทความนี้</span>
+<div class="share-buttons">
+<a class="share-btn share-x" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.733-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          X / Twitter
+        </a>
+<a class="share-btn share-li" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
+          LinkedIn
+        </a>
+<a class="share-btn share-fb" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
+          Facebook
+        </a>
+<button class="share-btn share-copy" onclick="copyLink(this)">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><rect height="13" rx="2" ry="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+<span>Copy Link</span>
+</button>
+</div>
+</div>
+<div class="post-footer">
+<div class="author-card">
+<img alt="Sabastiaz" class="author-avatar" src="../pic/Sabastiaz_Sly.png"/>
+<div>
+<div class="author-name">Sabastiaz</div>
+<div class="author-creds">Red Team Sorcerer | OSWE | OSEP | OSCP | CAPE | CPTS | CRTO | C-ADPenX | Tenable.VM Specialist | Tenable Guardian Thailand</div>
+</div>
+</div>
+<div class="post-navlinks">
+<a class="post-navlink prev" href="osep.html"><span class="post-navlink-label">← Previous</span><span class="post-navlink-title">Passed OffSec Experienced Penetration Tester (OSEP) with secret.txt</span></a>
+<a class="post-navlink next" href="oscp-guide-th.html"><span class="post-navlink-label">Next →</span><span class="post-navlink-title">เตรียมตัวสอบ OSCP ยังไงให้ผ่านแบบไร้ข้อกังวล</span></a>
+</div>
+<a class="post-back" href="../writings.html">← Back to Tomes</a>
+</div>
+</div>
+</div>
+<footer class="gfoot">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap" rel="stylesheet"/>
+<div class="gf-scroll">
+<svg aria-hidden="true" class="gf-rope" viewbox="0 0 200 120"><path d="M70 60 C 40 20, 10 30, 0 10"></path><path d="M70 64 C 45 70, 20 100, 0 112"></path><path d="M78 56 C 100 10, 130 4, 150 0"></path></svg>
+<svg aria-hidden="true" class="gf-wax" viewbox="0 0 120 132">
+<defs><radialgradient cx="38%" cy="32%" id="gfw" r="75%"><stop offset="0" stop-color="#c2283a"></stop><stop offset=".55" stop-color="#7d0f1e"></stop><stop offset="1" stop-color="#4a0510"></stop></radialgradient>
+<lineargradient id="gfg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6dc93"></stop><stop offset="1" stop-color="#b88a35"></stop></lineargradient></defs>
+<path d="M60 4c9 0 13 6 21 7s14 3 18 11 9 12 10 20-1 14 2 22-3 15-8 21-9 11-17 13c-4 1-5 6-5 12s-3 9-5 9-4-4-4-9 0-9-4-9c-6 0-10 4-12 9-1 4-3 7-5 6s-2-6-1-10 0-8-5-10c-7-3-12-8-15-15S9 69 10 61 6 47 11 39s6-14 13-19S36 12 43 9 51 4 60 4z" fill="url(#gfw)"></path>
+<circle cx="60" cy="58" fill="none" opacity=".55" r="37" stroke="#3d040c" stroke-width="3"></circle>
+<circle cx="60" cy="58" fill="#8f1424" r="33" stroke="#c1424f" stroke-opacity=".35"></circle>
+<g fill="url(#gfg)"><ellipse cx="53.5" cy="82.1" rx="4.4" ry="1.9" transform="rotate(195 53.5 82.1)"></ellipse><ellipse cx="45.7" cy="78.5" rx="4.4" ry="1.9" transform="rotate(215 45.7 78.5)"></ellipse><ellipse cx="39.5" cy="72.3" rx="4.4" ry="1.9" transform="rotate(235 39.5 72.3)"></ellipse><ellipse cx="35.9" cy="64.5" rx="4.4" ry="1.9" transform="rotate(255 35.9 64.5)"></ellipse><ellipse cx="35.1" cy="55.8" rx="4.4" ry="1.9" transform="rotate(275 35.1 55.8)"></ellipse><ellipse cx="37.3" cy="47.4" rx="4.4" ry="1.9" transform="rotate(295 37.3 47.4)"></ellipse><ellipse cx="42.3" cy="40.3" rx="4.4" ry="1.9" transform="rotate(315 42.3 40.3)"></ellipse> <ellipse cx="66.5" cy="82.1" rx="4.4" ry="1.9" transform="rotate(-15 66.5 82.1)"></ellipse><ellipse cx="74.3" cy="78.5" rx="4.4" ry="1.9" transform="rotate(-35 74.3 78.5)"></ellipse><ellipse cx="80.5" cy="72.3" rx="4.4" ry="1.9" transform="rotate(-55 80.5 72.3)"></ellipse><ellipse cx="84.1" cy="64.5" rx="4.4" ry="1.9" transform="rotate(-75 84.1 64.5)"></ellipse><ellipse cx="84.9" cy="55.8" rx="4.4" ry="1.9" transform="rotate(-95 84.9 55.8)"></ellipse><ellipse cx="82.7" cy="47.4" rx="4.4" ry="1.9" transform="rotate(-115 82.7 47.4)"></ellipse><ellipse cx="77.7" cy="40.3" rx="4.4" ry="1.9" transform="rotate(-135 77.7 40.3)"></ellipse></g>
+<path d="M60 27l2 5 5 0-4 3 2 5-5-3-5 3 2-5-4-3 5 0z" fill="url(#gfg)"></path>
+<text fill="url(#gfg)" font-family="Cinzel, serif" font-size="32" font-weight="700" text-anchor="middle" x="60" y="74">S</text>
+</svg>
+<svg aria-hidden="true" class="gf-crest2" viewbox="0 0 120 120">
+<g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M38 22h44v34c0 20-12 32-22 38-10-6-22-18-22-38z"></path><path d="M43 27h34v29c0 16-9 26-17 31-8-5-17-15-17-31z" stroke-width=".9"></path>
+<path d="M30 34c-12 18-8 44 14 60M90 34c12 18 8 44-14 60"></path><path d="M40 98h40l-4 8H44z"></path></g>
+<g fill="currentColor"><ellipse cx="46.3" cy="97.6" rx="4.4" ry="1.9" transform="rotate(200 46.3 97.6)"></ellipse><ellipse cx="34.3" cy="90.6" rx="4.4" ry="1.9" transform="rotate(220 34.3 90.6)"></ellipse><ellipse cx="25.4" cy="80.0" rx="4.4" ry="1.9" transform="rotate(240 25.4 80.0)"></ellipse><ellipse cx="20.6" cy="66.9" rx="4.4" ry="1.9" transform="rotate(260 20.6 66.9)"></ellipse><ellipse cx="20.6" cy="53.1" rx="4.4" ry="1.9" transform="rotate(280 20.6 53.1)"></ellipse><ellipse cx="73.7" cy="97.6" rx="4.4" ry="1.9" transform="rotate(-20 73.7 97.6)"></ellipse><ellipse cx="85.7" cy="90.6" rx="4.4" ry="1.9" transform="rotate(-40 85.7 90.6)"></ellipse><ellipse cx="94.6" cy="80.0" rx="4.4" ry="1.9" transform="rotate(-60 94.6 80.0)"></ellipse><ellipse cx="99.4" cy="66.9" rx="4.4" ry="1.9" transform="rotate(-80 99.4 66.9)"></ellipse><ellipse cx="99.4" cy="53.1" rx="4.4" ry="1.9" transform="rotate(-100 99.4 53.1)"></ellipse></g>
+<text fill="currentColor" font-family="Cinzel, serif" font-size="26" font-weight="700" text-anchor="middle" x="60" y="68">S</text>
+</svg>
+<div class="gf-scroll-k">✦ Sealed by the hand of ✦</div><div class="gf-sig">Sabastiaz<svg aria-hidden="true" class="gf-swoosh" preserveaspectratio="none" viewbox="0 0 400 30"><path d="M2 22 C 80 30, 160 4, 250 14 S 360 18, 398 6"></path></svg></div>
+<div class="gf-real">Ratthapong Sommanus</div>
+<div class="gf-roles">Red Team Sorcerer · Cybersecurity Assessment Specialist · Founder of Wowza Group</div></div>
+<div class="gf-main">
+<div class="gf-brand"><div aria-hidden="true" class="gf-crest"><span>S</span></div>
+<div><div class="gf-name">Sabastiaz</div><div class="gf-rn">Ratthapong Sommanus</div>
+<p class="gf-quote">“Where curiosity becomes knowledge, and knowledge becomes power.”</p>
+<ul class="gf-roles2"><li>🛡️ Red Team Sorcerer</li><li>📜 Cybersecurity Assessment Specialist</li><li>👥 Founder of Wowza Group</li></ul></div></div>
+<div class="gf-links"><div class="gf-col"><h4><span>🪄</span>The Wizard</h4><ul><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../skills.html">Spells (Certifications)</a></li><li><a href="../honor.html">Honours (Awards)</a></li></ul></div><div class="gf-col"><h4><span>📚</span>The Archives</h4><ul><li><a href="../tools.html">Arsenal (Tools)</a></li><li><a href="../trials.html">Trials (Labs &amp; Challenges)</a></li><li><a href="../writings.html">Tomes (Blog &amp; Research)</a></li><li><a href="../changelog.html">Updates (Changelog)</a></li></ul></div><div class="gf-col"><h4><span>🏰</span>The World</h4><ul><li><a href="../wowza.html">WOWZA (Community)</a></li><li><a href="../event.html">Events</a></li><li><a href="../book-of-light.html">The Book of Light</a></li><li><a href="../cocacola.html">Coca-Cola Shrine 🥤</a></li></ul></div><div class="gf-col"><h4><span>✉️</span>Owl Post</h4><ul><li><a href="../contact.html">Contact</a></li><li><a href="https://www.linkedin.com/in/ratthapong-sommanus-465b661b2/" rel="noopener" target="_blank">LinkedIn ↗</a></li><li><a href="https://github.com/Sabastiaz" rel="noopener" target="_blank">GitHub ↗</a></li><li><a href="https://medium.com/@sabastiaz" rel="noopener" target="_blank">Medium ↗</a></li><li><a href="https://facebook.com/sabastian.fhantomhive" rel="noopener" target="_blank">Facebook ↗</a></li></ul></div></div>
+<div class="gf-socrow"><a aria-label="Email" class="gf-soc" href="mailto:ratthapong_c@hotmail.com">✉️</a><a aria-label="LinkedIn" class="gf-soc" href="https://www.linkedin.com/in/ratthapong-sommanus-465b661b2/" rel="noopener" target="_blank">in</a><a aria-label="GitHub" class="gf-soc" href="https://github.com/Sabastiaz" rel="noopener" target="_blank">🐙</a><a aria-label="Medium" class="gf-soc" href="https://medium.com/@sabastiaz" rel="noopener" target="_blank">M</a><a aria-label="Facebook" class="gf-soc" href="https://facebook.com/sabastian.fhantomhive" rel="noopener" target="_blank">f</a></div>
+<div class="gf-base">© 2026 Sabastiaz. All rights reserved.<b>✦ Mischief Managed ✦</b></div>
+</div></footer>
+<script src="../stars.js"></script>
+<script>
+  const ham=document.getElementById('nav-hamburger');
+  const ul=document.querySelector('.nav-links');
+  if(ham)ham.addEventListener('click',()=>{
+    const open=ham.getAttribute('aria-expanded')==='true';
+    ham.setAttribute('aria-expanded',String(!open));
+    ul.classList.toggle('open',!open);
+  });
+</script>
+<script src="../notif.js"></script>
+<script>
+(function(){
+  var u=encodeURIComponent(location.href);
+  var t=encodeURIComponent(document.title);
+  var x=document.querySelector('.share-x');
+  var li=document.querySelector('.share-li');
+  var fb=document.querySelector('.share-fb');
+  if(x)x.href='https://twitter.com/intent/tweet?url='+u+'&text='+t;
+  if(li)li.href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
+  if(fb)fb.href='https://www.facebook.com/sharer/sharer.php?u='+u;
+})();
+function copyLink(btn){
+  navigator.clipboard.writeText(location.href).then(function(){
+    var span=btn.querySelector('span');
+    span.textContent='✓ Copied!';
+    btn.style.color='var(--gold)';
+    btn.style.borderColor='var(--gold)';
+    setTimeout(function(){span.textContent='Copy Link';btn.style.color='';btn.style.borderColor='';},2000);
+  });
+}
+</script>
+<script>
+(function(){
+  var pill=document.getElementById('lang-pill');
+  if(!pill)return;
+  var m=document.documentElement.className.match(/lang-(\w+)/);
+  var lang=m?m[1]:'th';
+  function set(l){
+    document.documentElement.classList.remove('lang-th','lang-en');
+    document.documentElement.classList.add('lang-'+l);
+    localStorage.setItem('siteLang',l);
+    pill.querySelector('.lang-th').classList.toggle('active',l==='th');
+    pill.querySelector('.lang-en').classList.toggle('active',l==='en');
+  }
+  pill.querySelector('.lang-th').addEventListener('click',function(e){e.preventDefault();set('th');});
+  pill.querySelector('.lang-en').addEventListener('click',function(e){e.preventDefault();set('en');});
+  set(lang);
+})();
+</script>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<script>
+(function(){
+  var btn=document.getElementById('back-to-top');
+  window.addEventListener('scroll',function(){btn.classList.toggle('visible',window.scrollY>300);},{passive:true});
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+<script data-goatcounter="https://sabastiaz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

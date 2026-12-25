@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<script>
+(function(){var s=localStorage.getItem('siteLang');var a=(navigator.language||'').toLowerCase().startsWith('th')?'th':'en';document.documentElement.classList.add('lang-'+(s||a));})();
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Latte Handshake: เฉลยโจทย์ WTCTT2026 หมวด Network Security (Medium) | Sabastiaz</title>
+<meta content="แกะไฟล์จับสัญญาณ Wi-Fi WPA2-PSK ที่ซ่อน SSID: หาชื่อเครือข่ายจาก probe, crack รหัสด้วย MIC ของ 4-way handshake, ถอดรหัส CCMP แล้วอ่าน flag จากภาพใบเสร็จ" name="description"/>
+<meta content="Ratthapong Sommanus (Sabastiaz)" name="author"/>
+<meta content="index, follow" name="robots"/>
+<meta content="#1a1008" name="theme-color"/>
+<meta content="Latte Handshake: เฉลยโจทย์ WTCTT2026 หมวด Network Security (Medium) | Sabastiaz" property="og:title"/>
+<meta content="แกะไฟล์จับสัญญาณ Wi-Fi WPA2-PSK ที่ซ่อน SSID: หาชื่อเครือข่ายจาก probe, crack รหัสด้วย MIC ของ 4-way handshake, ถอดรหัส CCMP แล้วอ่าน flag จากภาพใบเสร็จ" property="og:description"/>
+<meta content="https://sabastiaz.lol/pic/thumb/wtctt-latte-handshake.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../nav.css?v=1797574476" rel="stylesheet"/>
+<link href="../favicon.ico?v=6" rel="icon" type="image/x-icon"/>
+<link href="../favicon-32.png?v=6" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../favicon-16.png?v=6" rel="icon" sizes="16x16" type="image/png"/>
+<link href="https://sabastiaz.lol/blog/latte-handshake-wtctt-2026.html" rel="canonical"/>
+
+<style>
+    .post-cover{margin:0 0 1.6rem;border-radius:8px;overflow:hidden;border:1px solid rgba(201,168,76,.18);aspect-ratio:16/9;background:rgba(0,0,0,.3)}
+    .post-cover img{display:block;width:100%;height:100%;object-fit:cover}
+    .post-cover{margin:0 0 1.6rem;border-radius:8px;overflow:hidden;border:1px solid rgba(201,168,76,.18);background:rgba(0,0,0,.3)}
+    .post-cover img{display:block;width:100%;height:auto}
+    .post-back{display:inline-flex;align-items:center;gap:.4rem;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.12em;color:var(--text-muted);text-decoration:none;margin-bottom:2rem;transition:color .2s}
+    .post-back:hover{color:var(--gold)}
+    .post-header{margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid rgba(201,168,76,.15)}
+    .post-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+    .post-tag{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.08em;padding:.15rem .5rem;border-radius:2px}
+    .tag-en    {color:#6bc5d2;background:rgba(107,197,210,.1);border:1px solid rgba(107,197,210,.22)}
+    .tag-th    {color:#c39bd3;background:rgba(195,155,211,.1);border:1px solid rgba(195,155,211,.22)}
+    .tag-cert  {color:var(--gold2);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.22)}
+    .tag-lab   {color:#5dba6a;background:rgba(93,186,106,.1);border:1px solid rgba(93,186,106,.22)}
+    .tag-pentest{color:#e07b5a;background:rgba(224,123,90,.1);border:1px solid rgba(224,123,90,.22)}
+    .tag-life  {color:#a89bc2;background:rgba(168,155,194,.1);border:1px solid rgba(168,155,194,.22)}
+    .tag-ctf   {color:#63d4af;background:rgba(99,212,175,.1);border:1px solid rgba(99,212,175,.22)}
+    .post-meta-row{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.2rem;font-size:.78rem;color:var(--text-muted)}
+    .post-meta-row .dot{opacity:.3}
+    .post-title{font-family:'Cinzel',serif;font-size:clamp(1.3rem,4vw,2rem);font-weight:700;color:var(--text);line-height:1.35;margin:0}
+    .post-body{max-width:740px;line-height:1.9;color:var(--text-muted);font-size:.97rem}
+    .post-body h2{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:600;color:var(--gold);margin:2.5rem 0 1rem;padding-bottom:.4rem;border-bottom:1px solid rgba(201,168,76,.15)}
+    .post-body h3{font-family:'Cinzel',serif;font-size:.88rem;font-weight:600;color:var(--text);margin:1.8rem 0 .8rem}
+    .post-body h4{font-family:'Cinzel',serif;font-size:.8rem;font-weight:600;color:var(--text-muted);margin:1.4rem 0 .6rem}
+    .post-body p{margin:0 0 1.2rem}
+    .post-body ul,.post-body ol{padding-left:1.5rem;margin:0 0 1.2rem}
+    .post-body li{margin-bottom:.4rem}
+    .post-body strong{color:var(--text)}
+    .post-body em{font-style:italic}
+    .post-body code{font-family:'Courier New',monospace;font-size:.84rem;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.15);padding:.1rem .35rem;border-radius:3px;color:var(--gold2)}
+    .post-body pre{background:rgba(0,0,0,.45);border:1px solid rgba(201,168,76,.15);border-radius:4px;padding:1.2rem 1.4rem;overflow-x:auto;margin:0 0 1.5rem}
+    .post-body pre code{background:none;border:none;padding:0;font-size:.82rem;line-height:1.45;color:#c9c9c9}
+    .post-body table{width:100%;border-collapse:collapse;margin:0 0 1.5rem;font-size:.86rem}
+    .post-body th{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.06em;color:var(--gold);text-align:left;padding:.6rem .8rem;border-bottom:1px solid rgba(201,168,76,.25)}
+    .post-body td{padding:.5rem .8rem;border-bottom:1px solid rgba(201,168,76,.08)}
+    .post-body tr:nth-child(even) td{background:rgba(201,168,76,.02)}
+    .post-body blockquote{border-left:3px solid var(--gold);padding:.8rem 1.4rem;margin:0 0 1.5rem;background:rgba(201,168,76,.04);border-radius:0 4px 4px 0;font-style:italic}
+    .post-body a{color:var(--gold);text-decoration:none}
+    .post-body a:hover{text-decoration:underline}
+    .post-body figure{margin:1.5rem 0 2rem;text-align:center}
+    .post-body figure img{max-width:100%;border-radius:6px;border:1px solid rgba(201,168,76,.12)}
+    .post-body figcaption{font-size:.75rem;color:var(--text-muted);margin-top:.5rem;font-style:italic}
+    .post-body hr{border:none;border-top:1px solid rgba(201,168,76,.15);margin:2rem 0}
+    .source-box{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.2);border-radius:4px;padding:.9rem 1.2rem;margin:0 0 2rem;font-size:.82rem}
+    .source-box p{margin:0 0 .25rem}
+    .source-box p:last-child{margin:0}
+    .post-footer{margin-top:4rem;padding-top:2.5rem;border-top:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+    .author-card{display:flex;align-items:center;gap:1rem}
+    .author-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(201,168,76,.3)}
+    .author-name{font-family:'Cinzel',serif;font-size:.85rem;font-weight:600;color:var(--text)}
+    .author-creds{font-size:.7rem;color:var(--text-muted);margin-top:.2rem}
+  .share-section{margin-top:3rem;padding:1.5rem 0;border-top:1px solid rgba(201,168,76,.1)}
+.share-label{font-family:'Cinzel',serif;font-size:.75rem;color:var(--text-muted);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.9rem}
+.share-buttons{display:flex;gap:.6rem;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .9rem;border-radius:4px;font-size:.75rem;font-family:'Cinzel',serif;text-decoration:none;cursor:pointer;border:1px solid rgba(201,168,76,.25);background:rgba(201,168,76,.04);color:var(--text-muted);transition:border-color .2s,color .2s,background .2s}
+.share-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.08)}
+.share-btn svg{flex-shrink:0}
+.lb[lang="en"]{display:none}
+html.lang-en .lb[lang="th"]{display:none}
+html.lang-en .lb[lang="en"]{display:block}
+.lang-pill{display:inline-flex;border:1px solid rgba(201,168,76,.3);border-radius:20px;overflow:hidden;font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.08em}
+.lang-pill a{padding:.28rem .6rem;text-decoration:none;color:var(--text-muted);transition:color .15s,background .15s;line-height:1}
+.lang-pill a.active{background:rgba(201,168,76,.18);color:var(--gold);pointer-events:none}
+.lang-pill a:not(.active):hover{background:rgba(201,168,76,.08);color:var(--text)}
+
+  .post-navlinks{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+  .post-navlink{flex:1;min-width:200px;background:var(--surface2);border:1px solid rgba(201,168,76,.13);border-radius:4px;padding:1rem 1.2rem;text-decoration:none;transition:all .25s;display:flex;flex-direction:column;gap:.3rem}
+  .post-navlink:hover{border-color:rgba(201,168,76,.4);transform:translateY(-2px)}
+  .post-navlink.next{text-align:right;align-items:flex-end}
+  .post-navlink-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+  .post-navlink-title{font-size:.85rem;color:var(--gold2);line-height:1.4}
+
+  .toc-toggle{position:fixed;top:6rem;left:1.25rem;z-index:850;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(12,10,8,.85);border:1px solid rgba(201,168,76,.3);color:var(--gold);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:border-color .2s}
+  .toc-toggle:hover{border-color:var(--gold)}
+  .toc-panel{position:fixed;top:9.5rem;left:1.25rem;z-index:849;width:240px;max-height:60vh;overflow-y:auto;background:rgba(12,10,8,.95);border:1px solid rgba(201,168,76,.25);border-radius:6px;padding:1rem;display:none;backdrop-filter:blur(6px)}
+  .toc-panel.open{display:block}
+  .toc-panel-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:.6rem}
+  .toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+  .toc-list a{font-size:.78rem;color:var(--text-muted);text-decoration:none;line-height:1.4;display:block}
+  .toc-list a:hover{color:var(--gold)}
+  @media (max-width:1100px){.toc-toggle,.toc-panel{display:none}}
+  /* Page backdrop: this post's cover art, dimmed so the text stays readable */
+  body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(10,9,14,.55),rgba(10,9,14,.92) 70%),
+               linear-gradient(180deg,rgba(10,9,14,.35) 0%,rgba(10,9,14,.9) 55%,#0a090e 100%),
+               url('../pic/thumb/hogweird.jpg') center top/cover no-repeat;
+    filter:saturate(.9)}
+  /* Readability over the backdrop: larger, brighter text on a soft reading panel */
+  .page .content{max-width:880px;margin:0 auto;padding:2.4rem clamp(1.2rem,4vw,3.2rem) 3rem;
+    background:linear-gradient(180deg,rgba(12,10,16,.78),rgba(12,10,16,.9));border:1px solid rgba(201,168,76,.14);border-radius:14px;
+    box-shadow:0 30px 80px rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .post-body{position:relative;max-width:none;font-size:1.12rem;line-height:1.85;color:#ddd3bd}
+  .post-body strong,.post-body b{color:#f3e7c8}
+  .post-body h2{font-size:1.3rem}
+  .post-body h3{font-size:1.08rem}
+  .post-body code{font-size:.95rem}
+  .post-body pre code{font-size:.92rem}
+  .post-body img{display:block;max-width:100%;height:auto;margin:1.4rem auto;border-radius:8px}
+  .post-title{font-size:clamp(1.5rem,3.6vw,2.4rem)}
+  .post-meta-row{font-size:.88rem}
+  @media (max-width:640px){.page .content{border-radius:0;border-left:0;border-right:0}.post-body{font-size:1.04rem}}
+  .post-body table{display:block;max-width:100%;overflow-x:auto}
+  .post-body a,.post-body code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<canvas id="stars-canvas"></canvas>
+<nav>
+<a class="nav-logo" href="../index.html">Sabastiaz 🪄</a>
+<ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li class="nav-group"><span class="nav-group-btn" tabindex="0">Mastery ▾</span><ul class="nav-drop"><li><a href="../skills.html"><b>Spells</b><small>Certifications</small></a></li><li><a href="../tools.html"><b>Arsenal</b><small>Tools &amp; projects</small></a></li><li><a href="../honor.html"><b>Honours</b><small>Awards &amp; recognition</small></a></li></ul></li><li class="nav-group is-active"><span class="nav-group-btn" tabindex="0">Archives ▾</span><ul class="nav-drop"><li><a href="../writings.html"><b>Tomes</b><small>Blog &amp; research</small></a></li><li><a class="active" href="../trials.html"><b>Trials</b><small>Labs &amp; challenges</small></a></li></ul></li><li><a href="../wowza.html">Wowza</a></li><li><a href="../event.html">Events</a></li><li><a href="../changelog.html">Updates</a></li><li><a href="../contact.html">Owl Post</a></li><li><a href="../book-of-light.html">📖</a></li><li><a href="../cocacola.html">🥤</a></li></ul>
+
+<div class="lang-pill" id="lang-pill">
+<a class="lang-th" href="#">TH</a>
+<a class="lang-en" href="#">EN</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<button class="toc-toggle" id="toc-toggle" aria-label="Table of contents">📜</button>
+<div class="toc-panel" id="toc-panel">
+  <div class="toc-panel-label">✦ Table of Contents ✦</div>
+  <ul class="toc-list" id="toc-list"></ul>
+</div>
+
+<div class="page">
+<div class="content">
+<a class="post-back" href="../trials.html">← Back to Trials</a>
+<div class="post-header">
+<div class="post-cover"><img alt="Latte Handshake" src="../pic/thumb/wtctt-latte-handshake.jpg"/></div>
+<div class="post-tags">
+<span class="post-tag tag-th">TH</span>
+<span class="post-tag tag-ctf">CTF</span>
+<span class="post-tag tag-lab">Network Security</span>
+</div>
+<div class="post-meta-row">
+<span>December 25, 2026</span><span class="dot">✦</span><span>14 min read</span>
+</div>
+<h1 class="post-title">Latte Handshake: เฉลยโจทย์ WTCTT2026 หมวด Network Security (Medium)</h1>
+</div>
+
+<div class="post-body">
+<p>เจ้าของร้านกาแฟเปิด monitor mode จับสัญญาณไว้เพราะสงสัยว่ามีคนเห็นใบเสร็จของลูกค้าคนอื่น แต่พอเปิดไฟล์ดูกลับเจอแต่เฟรม <code>Data</code> ที่อ่านไม่ออกเลยสักเฟรม พนักงานยังยืนยันอีกว่า Wi-Fi ร้าน "ปลอดภัย" เพราะตั้งซ่อนชื่อไว้ ข้อนี้เลยเป็นเรื่องของการลบความเชื่อว่า hidden SSID คือการป้องกัน แล้วไล่ทีละชั้นตั้งแต่ชื่อเครือข่าย, รหัสผ่าน, การถอดรหัสทราฟฟิก ไปจนถึงภาพใบเสร็จที่มี flag ซ่อนอยู่</p>
+<blockquote><p><strong>ข้อมูลโจทย์</strong></p>
+<table><thead><tr><th>รายการ</th><th>รายละเอียด</th></tr></thead><tbody><tr><td>งาน</td><td>Women Thailand Cyber Top Talent 2026 (WTCTT2026)</td></tr><tr><td>โจทย์ข้อที่</td><td>11</td></tr><tr><td>หมวด</td><td>Network Security</td></tr><tr><td>ระดับ</td><td>Medium</td></tr><tr><td>คะแนน</td><td>200</td></tr><tr><td>ไฟล์ที่ให้</td><td><code>cafe.pcap</code>, <code>menu_words.txt</code></td></tr><tr><td>รูปแบบ flag</td><td><code>WTCTT2026{...}</code> (ส่งเฉพาะข้อความภายใน <code>{ }</code>)</td></tr></tbody></table>
+<p>ร้านและข้อมูลทั้งหมดในโจทย์เป็นเรื่องสมมติ (domain <code>.example</code>, IP ช่วง TEST-NET) งานจบแล้วจึงเปิดเผย flag ในบทความนี้ได้</p></blockquote>
+<h2>โจทย์</h2>
+<blockquote><p>ร้านกาแฟ <strong>Latte Lab Cafe</strong> (ร้านสมมติ) มี Wi-Fi สำหรับลูกค้าที่ตั้งเป็น "ซ่อนชื่อ" พนักงานบอกว่าปลอดภัยแล้วเพราะมองไม่เห็นในรายการ คืนวันที่ 14 พฤศจิกายน เจ้าของร้านเปิด monitor mode จับสัญญาณไว้ช่วงที่ลูกค้า 2 คนเพิ่งเชื่อมต่อ เพราะสงสัยว่ามีคนเห็นใบเสร็จของคนอื่น แต่ตอนเปิดไฟล์ดู ข้อมูลทุกเฟรมเป็นแค่ <code>Data</code> ที่อ่านไม่ออก</p>
+<p>ใบเสร็จของร้านมี <strong>Wi-Fi voucher (staff only)</strong> พิมพ์อยู่ ลูกค้าคนหนึ่งในคืนนั้นโหลดใบเสร็จของตัวเองผ่านระบบ POS คุณมีแค่ไฟล์จับสัญญาณกับรายชื่อเมนูที่ร้านมี หา voucher นั้นให้เจอ</p>
+<p><strong>Hint:</strong> รหัส Wi-Fi ของร้านคือ <strong>ชื่อเมนูหนึ่งอย่าง ต่อด้วยปีที่เปิดร้าน</strong> (เปิดระหว่างปี 2018-2024) ส่วนชื่อ Wi-Fi นั้น "ซ่อน" ได้แค่ในบางเฟรมเท่านั้น</p></blockquote>
+<p>คำใบ้ในโจทย์บอกมาเกือบหมดแล้ว: รหัส = <code>คำในเมนู</code> + <code>ปี 2018-2024</code> และชื่อเครือข่ายรั่วอยู่ "ในบางเฟรม" (ไม่ใช่ทุกเฟรม) งานของเราคือเอาสองอย่างนี้มาต่อกันให้ครบสายโซ่</p>
+<h2>ภาพรวมการแก้ (Flow)</h2>
+<figure><img alt="flow ภาพรวมการแก้โจทย์" loading="lazy" src="../pic/blog/wtctt2026/latte-handshake/00_flow.webp"/><figcaption>flow ภาพรวมการแก้โจทย์</figcaption></figure>
+<p>สรุป flow:</p>
+<ol><li>Beacon ซ่อน SSID (ความยาว 0) แต่ Probe Request/Response และ Association Request ของลูกค้าบอกชื่อจริงเสมอ จึงได้ <code>LatteLab_Guest</code></li><li>มีลูกค้า 2 เครื่อง แต่ละเครื่องมี 4-way handshake ของตัวเอง เก็บ ANonce, SNonce, MAC ทั้งสองฝั่ง และ MIC จาก EAPOL message 1 กับ 2</li><li>เดารหัสแบบ offline: <code>PBKDF2(รหัส, SSID)</code> → PTK → ตรวจ MIC ได้รหัส <code>cappuccino2021</code> โดยไม่ต้องคุยกับ AP เลย</li><li>คำนวณ PTK ของแต่ละสถานีแล้วถอดรหัสเฟรม CCMP จะได้ IP/TCP/HTTP ของจริง</li><li>ประกอบ TCP stream ดึง <code>/receipt/4471.png</code> ของสถานีที่ 2 (ไม่ใช่ <code>/promo.png</code> ของสถานีที่ 1) แล้วอ่าน voucher ในภาพ</li></ol>
+<table><thead><tr><th>artifact ที่ได้</th><th>ได้จากขั้นไหน</th><th>เอาไปใช้ต่อที่ไหน</th></tr></thead><tbody><tr><td>SSID <code>LatteLab_Guest</code></td><td>ขั้นที่ 1</td><td>เป็น salt ของ PBKDF2 ในขั้นที่ 3 และเป็นชื่อในการตั้งค่า Wireshark ขั้นที่ 4</td></tr><tr><td>AP/STA MAC, ANonce, SNonce, MIC, เนื้อ EAPOL msg 2</td><td>ขั้นที่ 2</td><td>เป็นข้อมูลสำหรับ "ตรวจคำตอบ" ของรหัสแต่ละตัวในขั้นที่ 3</td></tr><tr><td>PSK <code>cappuccino2021</code></td><td>ขั้นที่ 3</td><td>คำนวณ PMK/PTK แล้วถอดรหัสข้อมูลในขั้นที่ 4</td></tr><tr><td>IP packets, HTTP request/response</td><td>ขั้นที่ 4</td><td>แยกว่าสถานีไหนโหลดอะไร แล้วดึงไฟล์ภาพในขั้นที่ 5</td></tr><tr><td><code>4471.png</code> (90,512 ไบต์)</td><td>ขั้นที่ 5</td><td>อ่าน flag ด้วยตา</td></tr></tbody></table>
+<h2>ขั้นที่ 1: หา SSID ที่ "ซ่อน"</h2>
+<h3>เป้าหมายของขั้นนี้</h3>
+<p>ได้ชื่อเครือข่าย (SSID) ที่ถูกต้องแบบไบต์ต่อไบต์ เพราะใน WPA2-PSK ชื่อนี้ถูกใช้เป็น salt ของ PBKDF2 ถ้าผิดแม้ตัวเดียว PMK ที่คำนวณทุกตัวจะผิดหมดและ crack ไม่เจอ</p>
+<h3>ทำไมต้องทำ / มองหาอะไร</h3>
+<p>เปิดไฟล์ใน Wireshark/tshark แล้ว Beacon ทุกเฟรมแสดง <code>SSID=Wildcard</code> เฉยๆ นี่คือ hidden SSID: AP ส่ง SSID element (tag 0) ความยาว 0 แต่ AP กับลูกค้ายังต้องใช้ชื่อจริงตอนเชื่อมต่อ จึงมีเฟรมอีก 3 ชนิดที่พกชื่อไว้เสมอ คือ Probe Request (ลูกค้าถามหา AP ด้วยชื่อ), Probe Response (AP ตอบ) และ Association Request คำใบ้ "ซ่อนได้แค่ในบางเฟรม" ในโจทย์ชี้มาตรงนี้พอดี</p>
+<h3>วิธีทำ</h3>
+<p>ก่อนอื่นดูภาพรวมของไฟล์ว่ามีอะไรบ้าง:</p>
+<pre><code>capinfos cafe.pcap
+tshark -r cafe.pcap -q -z io,phs</code></pre>
+<p>จากนั้นดู Beacon, Probe และ Association ทั้งหมด:</p>
+<pre><code>tshark -r cafe.pcap -Y "wlan.fc.type_subtype==4 || wlan.fc.type_subtype==5 || wlan.fc.type_subtype==0" \
+  -T fields -e frame.number -e wlan.fc.type_subtype -e wlan.sa -e wlan.da -e wlan.ssid</code></pre>
+<h3>ผลลัพธ์</h3>
+<p><code>capinfos</code> และ protocol hierarchy บอกว่าไฟล์เป็น pcap ล้วน 291 เฟรม ยาว 4.28 วินาที เป็น 802.11 ทั้งหมด:</p>
+<pre><code>Number of packets:   291
+File size:           204 kB
+Capture duration:    4.280310 seconds
+
+frame                                    frames:291 bytes:199448
+  wlan                                   frames:291 bytes:199448
+    llc                                  frames:8 bytes:1136
+      eapol                              frames:8 bytes:1136
+    data                                 frames:264 bytes:197175</code></pre>
+<p>คำสั่งที่สอง (ฟิลด์ <code>wlan.ssid</code> แสดงเป็นเลขฐานสิบหกของ ASCII):</p>
+<pre><code>4	0x0004	f0:18:98:5d:21:a7	ff:ff:ff:ff:ff:ff	4c617474654c61625f4775657374
+5	0x0005	a4:2b:b0:c1:7e:10	f0:18:98:5d:21:a7	4c617474654c61625f4775657374
+8	0x0000	f0:18:98:5d:21:a7	a4:2b:b0:c1:7e:10	4c617474654c61625f4775657374
+18	0x0004	3c:22:fb:9a:60:4e	ff:ff:ff:ff:ff:ff	4c617474654c61625f4775657374
+19	0x0005	a4:2b:b0:c1:7e:10	3c:22:fb:9a:60:4e	4c617474654c61625f4775657374
+22	0x0000	3c:22:fb:9a:60:4e	a4:2b:b0:c1:7e:10	4c617474654c61625f4775657374</code></pre>
+<p>ถอดฐานสิบหก <code>4c617474654c61625f4775657374</code> ได้ <code>LatteLab_Guest</code> ภาพนี้เทียบ Beacon (ซ่อน) กับ Probe/Assoc (เห็นชื่อ):</p>
+<figure><img alt="hidden SSID" loading="lazy" src="../pic/blog/wtctt2026/latte-handshake/01_hidden_ssid.webp"/><figcaption>hidden SSID</figcaption></figure>
+<p>ถ้าอยากเห็นระดับไบต์: ใน Beacon เฟรมที่ 1 ตัว SSID element คือ <code>00 00</code> (tag 0, length 0) ส่วน Probe Response เฟรมที่ 5 เป็น <code>00 0e</code> ตามด้วยตัวอักษร 14 ตัว</p>
+<figure><img alt="beacon ที่ SSID ยาว 0" loading="lazy" src="../pic/blog/wtctt2026/latte-handshake/08_beacon_hex.webp"/><figcaption>beacon ที่ SSID ยาว 0</figcaption></figure>
+<figure><img alt="probe response ที่มีชื่อ" loading="lazy" src="../pic/blog/wtctt2026/latte-handshake/09_proberesp_hex.webp"/><figcaption>probe response ที่มีชื่อ</figcaption></figure>
+<p>ใน Beacon ยังมี RSN Information element ที่บอกว่าเครือข่ายนี้ใช้ cipher แบบ AES (CCM) และ AKM แบบ PSK ซึ่งยืนยันว่าเป็น WPA2-Personal ที่ crack ด้วยวิธี offline ได้:</p>
+<pre><code>Pairwise Cipher Suite: 00:0f:ac (Ieee 802.11) AES (CCM)
+Auth Key Management (AKM) Suite: 00:0f:ac (Ieee 802.11) PSK</code></pre>
+<h3>อ่านผลอย่างไร และเอาอะไรไปใช้ขั้นต่อไป</h3>
+<p>ได้ SSID = <code>LatteLab_Guest</code> (14 ไบต์ ตัวพิมพ์เล็กใหญ่ต้องตรง) และรู้ชนิดความปลอดภัย: WPA2-PSK/CCMP จดค่าไว้ใช้เป็น salt ในขั้นที่ 3</p>
+<h3>ทางตัน/ตัวหลอกที่ผู้เล่นมักเจอ</h3>
+<ul><li><strong>ไล่ดูแต่ Beacon</strong>: เจอ Wildcard หมดแล้วสรุปว่า "ไม่มีชื่อ" ให้กรองเฉพาะ <code>wlan.fc.type_subtype</code> ของ Probe/Assoc ด้วย</li><li><strong>เดาชื่อเอง</strong> เช่น <code>LatteLab</code>, <code>Latte Lab Cafe</code>, <code>LatteLab-Guest</code>: ผิดไบต์เดียวก็ crack ไม่เจอ ทั้งที่รหัสถูก ดังที่แสดงในการทดลองขั้นที่ 3</li><li><strong>ตัวหลอกอีกจุด</strong>: เฟรมที่ 29 มี DNS ไปที่ <code>promo.latte-lab.example</code> และชื่อโดเมนอื่นๆ ไม่เกี่ยวกับ SSID ต้องใช้ชื่อจาก 802.11 management frame เท่านั้น</li></ul>
+<h2>ขั้นที่ 2: เก็บข้อมูลจาก 4-way handshake ของ 2 สถานี</h2>
+<h3>เป้าหมายของขั้นนี้</h3>
+<p>ดึงค่าที่ต้องใช้ตรวจรหัสผ่าน ได้แก่ AP MAC, STA MAC, ANonce (จาก msg 1), SNonce และ MIC (จาก msg 2) และเนื้อ EAPOL ของ msg 2 ทั้งก้อน</p>
+<h3>ทำไมต้องทำ / มองหาอะไร</h3>
+<p>ข้อมูลทุกเฟรมเข้ารหัสด้วย CCMP คีย์ที่ใช้คือ PTK ซึ่งไม่ได้ส่งผ่านอากาศ แต่คำนวณได้จาก PMK + MAC + nonce ทั้งสองฝั่ง และ PMK มาจากรหัสผ่านกับ SSID ส่วน EAPOL msg 2 มี MIC ที่คำนวณจาก KCK (ส่วนหนึ่งของ PTK) จึงใช้เป็น "ตัวตรวจคำตอบ" ว่ารหัสที่เดาถูกหรือไม่ โดยไม่ต้องคุยกับ AP เลย ดังนั้นสิ่งที่ต้องมองหาคือเฟรม EAPOL (ethertype 0x888e) ซึ่งมีความยาวสั้นผิดปกติและเป็นสี่เฟรมเรียงกัน</p>
+<h3>วิธีทำ</h3>
+<pre><code>tshark -r cafe.pcap -Y eapol \
+  -T fields -e frame.number -e wlan.sa -e wlan.da \
+  -e wlan_rsna_eapol.keydes.msgnr -e wlan_rsna_eapol.keydes.nonce</code></pre>
+<h3>ผลลัพธ์</h3>
+<pre><code>10	a4:2b:b0:c1:7e:10	f0:18:98:5d:21:a7	1	588ee102242cde4002db64bf68034ce4cfc3ec3da536dc97c6f6683a5760ca6f
+11	f0:18:98:5d:21:a7	a4:2b:b0:c1:7e:10	2	83a1ce291b943552af84f15e5fa7f8a98e4b10d84453ba2ee6342d882e413af4
+12	a4:2b:b0:c1:7e:10	f0:18:98:5d:21:a7	3	588ee102242cde4002db64bf68034ce4cfc3ec3da536dc97c6f6683a5760ca6f
+13	f0:18:98:5d:21:a7	a4:2b:b0:c1:7e:10	4	0000000000000000000000000000000000000000000000000000000000000000
+24	a4:2b:b0:c1:7e:10	3c:22:fb:9a:60:4e	1	536c8389706705984dc079258e196aa1dee1daaf9baf8d8060e13d50bd8181b0
+25	3c:22:fb:9a:60:4e	a4:2b:b0:c1:7e:10	2	92d796b17a901af8f085a09b3a1a9ef9ddb905cfe7390cf9008107080f6fb399
+26	a4:2b:b0:c1:7e:10	3c:22:fb:9a:60:4e	3	536c8389706705984dc079258e196aa1dee1daaf9baf8d8060e13d50bd8181b0
+27	3c:22:fb:9a:60:4e	a4:2b:b0:c1:7e:10	4	0000000000000000000000000000000000000000000000000000000000000000</code></pre>
+<figure><img alt="EAPOL 2 handshakes" loading="lazy" src="../pic/blog/wtctt2026/latte-handshake/02_handshake.webp"/><figcaption>EAPOL 2 handshakes</figcaption></figure>
+<h3>อ่านผลอย่างไร และเอาอะไรไปใช้ขั้นต่อไป</h3>
+<ul><li>AP คือ <code>a42bb0c17e10</code> และมีสถานี 2 เครื่อง: <strong>STA1 = <code>f0:18:98:5d:21:a7</code></strong> (เฟรม 10-13) และ <strong>STA2 = <code>3c:22:fb:9a:60:4e</code></strong> (เฟรม 24-27)</li><li>Msg 1 และ msg 3 ของแต่ละสถานีมี nonce ตัวเดียวกัน (ANonce) ส่วน msg 2 คือ SNonce ของสถานีนั้น (ค่า nonce ที่ tshark แสดงคือ ANonce/SNonce ตามลำดับ) ส่วน msg 4 เป็นศูนย์ทั้งหมด</li><li>ในการ crack ใช้แค่ msg 1 + msg 2 ก็พอ ค่าที่ต้องเก็บคือ ANonce (msg 1), SNonce และ MIC (msg 2) กับเนื้อ EAPOL ของ msg 2 ที่เปลี่ยนฟิลด์ MIC เป็นศูนย์</li></ul>
+<p>หลักการคำนวณที่จะใช้ในขั้นที่ 3:</p>
+<pre><code>PMK = PBKDF2-HMAC-SHA1(รหัส, SSID, 4096 รอบ, 32 ไบต์)
+PTK = PRF-512(PMK, "Pairwise key expansion",
+              min(AA,SPA) | max(AA,SPA) | min(ANonce,SNonce) | max(ANonce,SNonce))
+KCK = PTK[0:16]    TK = PTK[32:48]
+MIC = HMAC-SHA1(KCK, EAPOL msg2 ที่ MIC=0)[0:16]</code></pre>
+<h3>ทางตัน/ตัวหลอกที่ผู้เล่นมักเจอ</h3>
+<ul><li><strong>จับคู่ผิดสถานี</strong>: ANonce ของ STA1 ใช้ตรวจ MIC ของ STA2 ไม่ได้ ต้องจับคู่ nonce/MAC ให้ตรงกันต่อสถานี (ทดลองยืนยันในขั้นที่ 3)</li><li><strong>ใช้ msg 4 หรือ msg 3 อย่างเดียว</strong>: msg 4 ไม่มี nonce ให้ใช้ ส่วน msg 3 มี ANonce ซ้ำ แต่ไม่มี SNonce</li><li><strong>หา handshake ไม่เจอเพราะไม่ได้กรอง</strong>: ถ้ากรองด้วย <code>tcp</code> หรือ <code>http</code> จะเห็น 0 เฟรม เพราะทุกอย่างยังเข้ารหัสอยู่ ต้องใช้ <code>eapol</code></li><li><strong>ลืมว่าต้องมี handshake ครบ</strong>: ถ้าไฟล์ขาด msg 1 หรือ msg 2 จะ crack/ถอดรหัสไม่ได้ ไฟล์นี้ครบทั้งสองสถานีจึงทำได้</li></ul>
+<h2>ขั้นที่ 3: crack PSK ด้วย wordlist + ปี</h2>
+<h3>เป้าหมายของขั้นนี้</h3>
+<p>หารหัสผ่าน Wi-Fi ที่ทำให้ MIC ที่คำนวณได้ตรงกับ MIC ในไฟล์</p>
+<h3>ทำไมต้องทำ / มองหาอะไร</h3>
+<p>คำใบ้บอกว่ารหัสคือ "ชื่อเมนู + ปี 2018-2024" <code>menu_words.txt</code> มี 120 คำ คูณ 7 ปี = 840 ตัวเลือก ซึ่งเล็กมาก PBKDF2 4096 รอบทำให้ต่อตัวช้าพอสมควร แต่ 840 ตัวก็ยังเสร็จในเสี้ยววินาทีถึงไม่กี่วินาที</p>
+<h3>วิธีทำ</h3>
+<p><strong>วิธี A: สคริปต์ Python (ใช้ไลบรารีมาตรฐาน)</strong> เขียนฟังก์ชันตรวจ MIC ตามสูตรข้างบน แล้ววนทุกคำ x ทุกปี โค้ดเต็มอยู่ในหัวข้อ "สคริปต์เต็ม" ส่วนที่เป็นแก่นคือ:</p>
+<pre><code>for w in words:
+    for y in range(2018, 2025):
+        pw = f"{w}{y}"
+        pmk = hashlib.pbkdf2_hmac("sha1", pw.encode(), ssid, 4096, 32)
+        kck = ptk(pmk, h["ap"], sta0, h["anonce"], h["snonce"])[:16]
+        m2 = h["m2"][:81] + b"\0" * 16 + h["m2"][97:]      # ล้างฟิลด์ MIC เป็นศูนย์
+        if hmac.new(kck, m2, hashlib.sha1).digest()[:16] == h["mic"]:
+            print("found", pw)</code></pre>
+<p>ผลที่ได้จากการรันจริง:</p>
+<pre><code>[4] tried 95 candidates -&gt; passphrase = cappuccino2021</code></pre>
+<p>95 ตัว คือ <code>cappuccino</code> อยู่ลำดับที่ 14 ในรายการ (index 13) x 7 ปี + 4 (2021 เป็นปีลำดับที่ 4) ตรงกับที่คำนวณ</p>
+<p><strong>วิธี B: hashcat โหมด 22000</strong> (เหมาะกับ wordlist ใหญ่ หรือถ้าอยากใช้ GPU) ปกติใช้ <code>hcxpcapngtool -o cafe.hc22000 cafe.pcap</code> แปลงไฟล์ เครื่องที่ใช้เขียนบทความนี้ไม่มี hcxpcapngtool จึงสร้างบรรทัดรูปแบบ <code>WPA*02*MIC*AP*STA*ESSID*ANONCE*EAPOL*MESSAGEPAIR</code> เองด้วยสคริปต์สั้นๆ (ข้อมูลชุดเดียวกับขั้นที่ 2):</p>
+<pre><code>import struct
+d=open("cafe.pcap","rb").read();p=24;fr=[]
+while p&lt;len(d):
+    _,_,il,_=struct.unpack("&lt;IIII",d[p:p+16]);fr.append(d[p+16:p+16+il]);p+=16+il
+ssid=b"LatteLab_Guest"
+L=b"\xaa\xaa\x03\x00\x00\x00\x88\x8e"
+hs={}
+for f in fr:
+    if f[0]==0x08 and len(f)&gt;32 and f[24:32]==L:
+        e=f[32:];ki=struct.unpack("&gt;H",e[5:7])[0]
+        sta=f[4:10] if f[1]&amp;2 else f[10:16];ap=f[10:16] if f[1]&amp;2 else f[4:10]
+        h=hs.setdefault(sta,{"ap":ap})
+        if ki==0x008A:h["an"]=e[17:49]
+        elif ki==0x010A:h["mic"]=e[81:97];h["m2"]=e
+for sta,h in hs.items():
+    m2=h["m2"][:81]+b"\0"*16+h["m2"][97:]
+    print("WPA*02*%s*%s*%s*%s*%s*%s*00"%(h["mic"].hex(),h["ap"].hex(),sta.hex(),ssid.hex(),h["an"].hex(),m2.hex()))</code></pre>
+<pre><code>python3 mk22000.py &gt; cafe.hc22000
+for w in $(cat menu_words.txt); do for y in 2018 2019 2020 2021 2022 2023 2024; do echo $w$y; done; done &gt; cand.txt
+hashcat -m 22000 -a 0 cafe.hc22000 cand.txt</code></pre>
+<p>ผลจริง (ตัดบรรทัดที่ไม่สำคัญ):</p>
+<pre><code>9d346c5482f1a14e509bd89f00fa1b85:a42bb0c17e10:3c22fb9a604e:LatteLab_Guest:cappuccino2021
+65c9a0a870a36d995b94740d1bbbfa71:a42bb0c17e10:f018985d21a7:LatteLab_Guest:cappuccino2021
+Status...........: Cracked
+Hash.Mode........: 22000 (WPA-PBKDF2-PMKID+EAPOL)
+Recovered........: 2/2 (100.00%) Digests (total), 2/2 (100.00%) Digests (new)
+Progress.........: 840/840 (100.00%)
+Rejected.........: 35/840 (4.17%)</code></pre>
+<figure><img alt="hashcat cracked" loading="lazy" src="../pic/blog/wtctt2026/latte-handshake/11_hashcat.webp"/><figcaption>hashcat cracked</figcaption></figure>
+<p>เห็นได้ว่า hashcat ได้รหัสเดียวกันของทั้งสองสถานี และ <code>Rejected 35/840</code> คือรหัสที่สั้นกว่า 8 ตัวอักษร (WPA บังคับขั้นต่ำ 8) ได้แก่คำ <code>hot</code>, <code>oat</code>, <code>red</code>, <code>soy</code>, <code>tea</code> x 7 ปี = 35 ตัว ซึ่งไม่มีผลต่อคำตอบ</p>
+<p>ภาพผลลัพธ์ของสคริปต์ Python:</p>
+<figure><img alt="crack" loading="lazy" src="../pic/blog/wtctt2026/latte-handshake/03_crack.webp"/><figcaption>crack</figcaption></figure>
+<p><strong>ตรวจซ้ำด้วย positive/negative control</strong> เพื่อให้มั่นใจว่ารหัสที่ได้ถูกจริง และเข้าใจว่าอะไรทำให้พัง:</p>
+<pre><code>import hashlib,hmac,struct
+d=open("cafe.pcap","rb").read();p=24;fr=[]
+while p&lt;len(d):
+    _,_,il,_=struct.unpack("&lt;IIII",d[p:p+16]);fr.append(d[p+16:p+16+il]);p+=16+il
+L=b"\xaa\xaa\x03\x00\x00\x00\x88\x8e";hs={}
+for f in fr:
+    if f[0]==0x08 and len(f)&gt;32 and f[24:32]==L:
+        e=f[32:];ki=struct.unpack("&gt;H",e[5:7])[0]
+        sta=f[4:10] if f[1]&amp;2 else f[10:16];ap=f[10:16] if f[1]&amp;2 else f[4:10]
+        h=hs.setdefault(sta,{"ap":ap})
+        if ki==0x008A:h["an"]=e[17:49]
+        elif ki==0x010A:h["sn"]=e[17:49];h["mic"]=e[81:97];h["m2"]=e
+def prf(k,l,x):
+    r=b"";i=0
+    while len(r)&lt;64:r+=hmac.new(k,l+b"\0"+x+bytes([i]),hashlib.sha1).digest();i+=1
+    return r[:64]
+def check(pw,ssid,sta,an_from=None):
+    h=hs[sta];a=hs[an_from or sta]
+    pmk=hashlib.pbkdf2_hmac("sha1",pw.encode(),ssid,4096,32)
+    an,sn=a["an"],h["sn"];aa,sp=h["ap"],sta
+    kck=prf(pmk,b"Pairwise key expansion",min(aa,sp)+max(aa,sp)+min(an,sn)+max(an,sn))[:16]
+    m2=h["m2"][:81]+b"\0"*16+h["m2"][97:]
+    return hmac.new(kck,m2,hashlib.sha1).digest()[:16]==h["mic"]
+s1,s2=list(hs)
+print("correct pw+SSID, sta1:",check("cappuccino2021",b"LatteLab_Guest",s1))
+print("correct pw+SSID, sta2:",check("cappuccino2021",b"LatteLab_Guest",s2))
+print("wrong year 2020      :",check("cappuccino2020",b"LatteLab_Guest",s1))
+print("wrong SSID (empty)   :",check("cappuccino2021",b"",s1))
+print("wrong SSID (Guezt)   :",check("cappuccino2021",b"LatteLab_Guezt",s1))
+print("ANonce from other sta:",check("cappuccino2021",b"LatteLab_Guest",s1,an_from=s2))</code></pre>
+<pre><code>correct pw+SSID, sta1: True
+correct pw+SSID, sta2: True
+wrong year 2020      : False
+wrong SSID (empty)   : False
+wrong SSID (Guezt)   : False
+ANonce from other sta: False</code></pre>
+<figure><img alt="MIC controls" loading="lazy" src="../pic/blog/wtctt2026/latte-handshake/10_mic_controls.webp"/><figcaption>MIC controls</figcaption></figure>
+<h3>อ่านผลอย่างไร และเอาอะไรไปใช้ขั้นต่อไป</h3>
+<p><strong>PSK = <code>cappuccino2021</code></strong> ใช้ได้กับทั้งสองสถานีเพราะ PSK เดียวกัน (PMK เดียวกัน) แต่ PTK ของแต่ละสถานีต่างกัน เพราะ MAC และ nonce ต่างกัน ในขั้นที่ 4 ต้องคำนวณ PTK แยกต่อสถานี การทดลองข้างบนยืนยันว่า SSID ผิดไบต์เดียว ปีผิด หรือใช้ ANonce ข้ามสถานี ก็ได้ MIC ไม่ตรงทั้งหมด</p>
+<h3>ทางตัน/ตัวหลอกที่ผู้เล่นมักเจอ</h3>
+<ul><li><strong>ใช้ SSID ผิดหรือว่าง</strong>: crack ไม่เจอทั้งที่ wordlist ถูก (ดูผลควบคุมข้างบน)</li><li><strong>ลืมต่อปี</strong> หรือใส่ปีผิดช่วง: ลอง <code>cappuccino</code> เฉยๆ ไม่เจอ ต้องตามคำใบ้ 2018-2024</li><li><strong>เปลี่ยนตัวพิมพ์เล็ก/ใหญ่เป็น <code>Cappuccino2021</code></strong>: ผิด รหัสเป็นตัวพิมพ์เล็กล้วนตามรูปแบบใน <code>menu_words.txt</code></li><li><strong>เอารหัสไปลองต่อ AP จริง</strong>: ไม่จำเป็นและไม่ควรทำ การตรวจด้วย MIC เป็น offline ล้วน</li><li><strong>hashcat ขึ้น Rejected หรือ "No devices found"</strong>: รหัสสั้นกว่า 8 ตัวถูกปฏิเสธเป็นปกติ ส่วนปัญหาอุปกรณ์ให้ตรวจ <code>hashcat -I</code> และเลือก backend ที่ใช้งานได้ ถ้าใช้ <code>--force</code> กับ OpenCL แล้วไม่เจออุปกรณ์ก็ต้องแก้ที่ไดรเวอร์ ไม่ใช่ที่ไฟล์</li></ul>
+<h2>ขั้นที่ 4: ถอดรหัส CCMP</h2>
+<h3>เป้าหมายของขั้นนี้</h3>
+<p>เปลี่ยนเฟรม <code>Data</code> ที่เข้ารหัสทั้ง 264 เฟรม ให้กลายเป็นแพ็กเก็ต IP/TCP/HTTP ที่อ่านได้</p>
+<h3>ทำไมต้องทำ / มองหาอะไร</h3>
+<p>เฟรมข้อมูลมีบิต Protected (<code>wlan.fc.protected==1</code>) และมี CCMP header 8 ไบต์ที่ต้นเฟรม ซึ่งเก็บ packet number (PN) และ key ID:</p>
+<pre><code>0000  08 41 00 00 a4 2b b0 c1 7e 10 f0 18 98 5d 21 a7   .A...+..~....]!.
+0010  a4 2b b0 c1 7e 11 50 00 01 00 00 20 00 00 00 00   .+..~.P.... ....
+0020  ef 7e 8b 69 ce 0b 34 76 fb 91 a4 0a 30 3d 35 fc   .~.i..4v....0=5.</code></pre>
+<p>ไบต์ <code>08 41</code> คือ Frame Control (data, To DS, protected) ส่วน <code>01 00 00 20 00 00 00 00</code> ที่ offset 0x18 คือ CCMP header: PN0=01, PN1=00, ExtIV=0x20 ถัดจากนั้นเป็น ciphertext + MIC 8 ไบต์ เมื่อมีรหัสแล้ว ก็คำนวณ PTK แล้วใช้ TK (PTK[32:48]) ถอดด้วย AES-CCM ได้เลย</p>
+<h3>วิธีทำ</h3>
+<p><strong>วิธี A: Wireshark/tshark</strong> ใส่ <code>wpa-pwd</code> เป็น <code>รหัส:SSID</code> (ใน GUI: Edit &gt; Preferences &gt; Protocols &gt; IEEE 802.11 &gt; Decryption keys &gt; Add &gt; Key type <code>wpa-pwd</code>):</p>
+<pre><code>tshark -r cafe.pcap -o wlan.enable_decryption:TRUE \
+  -o 'uat:80211_keys:"wpa-pwd","cappuccino2021:LatteLab_Guest"' -Y http \
+  -T fields -e frame.number -e wlan.ta -e ip.src -e ip.dst \
+  -e http.request.method -e http.request.uri -e http.response.code -e http.content_type</code></pre>
+<p><strong>วิธี B: สคริปต์ Python</strong> ที่ทำเอง: คำนวณ PTK ของแต่ละสถานี สร้าง nonce = <code>0 | A2 | PN</code> และ AAD จาก header ตามมาตรฐาน แล้วเรียก <code>AESCCM(tk, tag_length=8).decrypt(...)</code> (อยู่ในสคริปต์เต็ม) ผลจากการรันจริง:</p>
+<pre><code>[5] decrypted 264 IP packets</code></pre>
+<h3>ผลลัพธ์</h3>
+<pre><code>34	f0:18:98:5d:21:a7	192.168.50.21	203.0.113.50	GET	/promo.png		
+139	a4:2b:b0:c1:7e:10	203.0.113.50	192.168.50.21		/promo.png	200	image/png
+150	3c:22:fb:9a:60:4e	192.168.50.34	203.0.113.50	GET	/menu.json		
+152	a4:2b:b0:c1:7e:10	203.0.113.50	192.168.50.34		/menu.json	200	application/json
+161	3c:22:fb:9a:60:4e	192.168.50.34	203.0.113.50	GET	/receipt/4471.png		
+277	a4:2b:b0:c1:7e:10	203.0.113.50	192.168.50.34		/receipt/4471.png	200	image/png
+286	3c:22:fb:9a:60:4e	192.168.50.34	203.0.113.50	GET	/favicon.ico		
+288	a4:2b:b0:c1:7e:10	203.0.113.50	192.168.50.34		/favicon.ico	404	text/html</code></pre>
+<figure><img alt="HTTP หลังถอดรหัส" loading="lazy" src="../pic/blog/wtctt2026/latte-handshake/04_decrypted_http.webp"/><figcaption>HTTP หลังถอดรหัส</figcaption></figure>
+<p>ลำดับชั้นโปรโตคอลหลังถอดรหัส (จาก <code>tshark -z io,phs</code>): <code>ip</code> 264 เฟรม ประกอบด้วย <code>udp/dns</code> 10 เฟรม และ <code>tcp</code> 254 เฟรม โดย <code>http</code> มี 8 เฟรม (รูป PNG 2 ไฟล์ และ JSON 1 ไฟล์) DNS ที่ถอดได้เป็นชื่อสมมติทั้งหมด: <code>time.example</code>, <code>promo.latte-lab.example</code> (STA1) และ <code>pos.latte-lab.example</code> (STA2) และ User-Agent เป็น <code>Mozilla/5.0 (Linux; Android 14)</code></p>
+<p>เนื้อของ <code>/menu.json</code> ที่ STA2 ได้รับ (157 ไบต์):</p>
+<pre><code>{"shop":"Latte Lab Cafe","items":[{"name":"Cappuccino","price":95},{"name":"Cold brew","price":110}],"note":"staff voucher codes are printed on the receipt"}</code></pre>
+<h3>อ่านผลอย่างไร และเอาอะไรไปใช้ขั้นต่อไป</h3>
+<ul><li><strong>STA1 (192.168.50.21)</strong> เรียก <code>/promo.png</code> ขนาด 81,924 ไบต์</li><li><strong>STA2 (192.168.50.34)</strong> เรียก <code>/menu.json</code> ซึ่งมี note บอกตรงๆ ว่า "staff voucher codes are printed on the receipt" แล้วเรียก <code>/receipt/4471.png</code> (ใหญ่ที่สุด ~90 KB) และ <code>/favicon.ico</code> ที่ได้ 404</li><li>ดังนั้นเป้าหมายคือ <code>/receipt/4471.png</code> ของ STA2</li></ul>
+<h3>ทางตัน/ตัวหลอกที่ผู้เล่นมักเจอ</h3>
+<ul><li><strong>ถอดรหัสไม่ออกเพราะรหัสถูกแต่ SSID ผิด</strong> (หรือกลับกัน): <code>wpa-pwd</code> ต้องเป็นรูป <code>รหัส:SSID</code> ผิดแล้ว tshark จะเงียบ ไม่ขึ้น error ผลคือ 0 เฟรมของ HTTP ตัวอย่างที่ลองจริง: ใช้ <code>cappuccino2020:LatteLab_Guest</code> และ <code>cappuccino2021:LatteLab_Guezt</code> ได้ผล <code>http</code> 0 เฟรมทั้งคู่</li><li><strong>Wireshark ต้องเห็น 4-way handshake ครบ</strong> ในไฟล์ จึงจะคำนวณ PTK ต่อสถานีได้ ถ้าตัดไฟล์ให้ขาด handshake ก็ถอดไม่ได้</li><li><strong>เปิดภาพผิดไฟล์</strong>: <code>/promo.png</code> ของ STA1 เป็นตัวหลอก (ดูขั้นที่ 5)</li><li><strong>ลืมว่า PSK เดียว PTK ต่างกัน</strong>: สคริปต์ที่ใช้คีย์เดียวถอดทุกเฟรมจะล้มเหลวในครึ่งหนึ่งของเฟรม</li></ul>
+<h2>ขั้นที่ 5: ดึงภาพจาก HTTP และอ่าน flag</h2>
+<h3>เป้าหมายของขั้นนี้</h3>
+<p>ได้ไฟล์ <code>4471.png</code> สมบูรณ์ แล้วอ่าน voucher บนใบเสร็จ</p>
+<h3>ทำไมต้องทำ / มองหาอะไร</h3>
+<p>ใบเสร็จขนาด ~90 KB ถูกส่งหลาย TCP segment (ไฟล์ใหญ่กว่า MTU) ดังนั้น "Follow stream" หรือ "Export Objects" ต้องประกอบ segment ให้ครบ ถ้าเอาแค่เฟรมเดียวจะได้ภาพขาด เราเลือกตามเงื่อนไขในข้อ 4: ไฟล์ที่ STA2 โหลดจาก <code>/receipt/...</code></p>
+<h3>วิธีทำ</h3>
+<p><strong>วิธี A: tshark export objects</strong></p>
+<pre><code>mkdir -p exp
+tshark -r cafe.pcap -o wlan.enable_decryption:TRUE \
+  -o 'uat:80211_keys:"wpa-pwd","cappuccino2021:LatteLab_Guest"' --export-objects http,exp
+ls -l exp
+file exp/*
+shasum -a 256 exp/*</code></pre>
+<p>(ใน GUI: File &gt; Export Objects &gt; HTTP &gt; เลือก <code>4471.png</code> &gt; Save)</p>
+<p><strong>วิธี B: สคริปต์ Python</strong> ประกอบ TCP ฝั่ง server→client เรียงตาม sequence number แล้วตัด header (อยู่ในสคริปต์เต็ม)</p>
+<h3>ผลลัพธ์</h3>
+<pre><code>-rw-r--r--  1 user  wheel  90512 4471.png
+-rw-r--r--  1 user  wheel     38 favicon.ico
+-rw-r--r--  1 user  wheel    157 menu.json
+-rw-r--r--  1 user  wheel  81924 promo.png
+
+exp/4471.png:    PNG image data, 702 x 492, 8-bit/color RGB, non-interlaced
+exp/promo.png:   PNG image data, 706 x 294, 8-bit/color RGB, non-interlaced
+exp/favicon.ico: HTML document text, ASCII text, with no line terminators
+exp/menu.json:   JSON data</code></pre>
+<p>ตรวจความตรงกันของ 2 วิธี: SHA-256 ของไฟล์จาก tshark และจากสคริปต์ Python เหมือนกันทุกไบต์</p>
+<pre><code>9f66dea36e86d5c59f94a8545bfd22e4ea39b6a3435bd045838cf9c8e4533310  4471.png (tshark) = 3c22fb9a604e_52001.png (python)
+4427e3e16954f62c0fc044bea6e7256f8126d26bb35b681a001016d2607ecf84  promo.png (tshark) = f018985d21a7_51000.png (python)</code></pre>
+<p>สังเกตว่า <code>favicon.ico</code> เป็นแค่ข้อความ HTML 38 ไบต์ (404 page) ไม่ใช่ไอคอนจริง</p>
+<p>ภาพใบเสร็จ <code>4471.png</code>:</p>
+<figure><img alt="ใบเสร็จที่ดึงออกมา" loading="lazy" src="../pic/blog/wtctt2026/latte-handshake/06_receipt_extracted.webp"/><figcaption>ใบเสร็จที่ดึงออกมา</figcaption></figure>
+<p>บรรทัด "Wi-Fi voucher (staff only)" คือ flag ซึ่งถูกตัดเป็น 2 บรรทัด ต้องต่อกันเอง:</p>
+<pre><code>WTCTT2026{h1dd3n_ssid_4nd
+_pbkdf2_cr4ck3d_l4tt3}</code></pre>
+<figure><img alt="flag ในใบเสร็จ" loading="lazy" src="../pic/blog/wtctt2026/latte-handshake/05_receipt_flag.webp"/><figcaption>flag ในใบเสร็จ</figcaption></figure>
+<h3>อ่านผลอย่างไร และเอาอะไรไปใช้ขั้นต่อไป</h3>
+<p>ใบเสร็จเป็นออเดอร์ 4471 วันที่ 14 Nov 2026 เวลา 21:07 (Cappuccino 95 + Mango Sticky Rice 120 = 215 บาท) ซึ่งตรงกับ <code>Cappuccino</code> ใน <code>menu.json</code> และไฟล์นี้ปะติดปะต่อกับเรื่องราวของโจทย์ flag ถูกพิมพ์เป็นภาพ ไม่ใช่ข้อความ จึงต้องอ่านด้วยตาหรือ OCR และระวังเวลาต่อสองบรรทัด: ไม่มีช่องว่างระหว่าง <code>4nd</code> กับ <code>_pbkdf2</code></p>
+<h3>ทางตัน/ตัวหลอกที่ผู้เล่นมักเจอ</h3>
+<ul><li><strong><code>/promo.png</code> ของ STA1 เป็นตัวหลอก</strong>: เป็นป้ายโปรโมชันที่มีโค้ดคูปอง <code>TUESDAY20</code> (20% OFF cold brew) ไม่ใช่ flag ถ้าส่งอันนี้จะไม่ผ่าน</li></ul>
+<figure><img alt="promo ตัวหลอก" loading="lazy" src="../pic/blog/wtctt2026/latte-handshake/07_promo_decoy.webp"/><figcaption>promo ตัวหลอก</figcaption></figure>
+<ul><li><strong>ส่ง flag ในรูปแบบผิด</strong>: ส่งเฉพาะข้างใน <code>{ }</code> ตามที่โจทย์บอก คือ <code>h1dd3n_ssid_4nd_pbkdf2_cr4ck3d_l4tt3</code></li><li><strong>อ่านผิดตัวอักษร</strong>: ใน flag แบบ leetspeak มี <code>1</code>/<code>l</code>, <code>3</code>/<code>e</code>, <code>4</code>/<code>a</code> และ <code>0</code>/<code>O</code> ปนกัน ถ้า OCR ผิดให้เทียบกับความหมาย: <code>hidden ssid and pbkdf2 cracked latte</code></li><li><strong>เอาแค่เฟรมแรกของ TCP</strong>: ภาพจะขาด ต้องใช้ reassembly</li></ul>
+<h2>สคริปต์เต็ม (solve.py)</h2>
+<p>สคริปต์นี้ใช้เพียง Python 3 กับไลบรารี <code>cryptography</code> (ไม่ต้องใช้ tshark หรือ aircrack-ng) อ่านไฟล์ <code>cafe.pcap</code> และ <code>menu_words.txt</code> จากโฟลเดอร์ที่ระบุ แล้วเขียนภาพไปที่ <code>&lt;โฟลเดอร์&gt;/recovered/</code></p>
+<pre><code>#!/usr/bin/env python3
+"""Reference solver for Latte Handshake (pure python + cryptography; no tshark/aircrack).
+usage: python3 solve.py [dir_with_cafe.pcap_and_menu_words.txt]   -&gt; writes &lt;dir&gt;/recovered/*.png (read the flag from the image)"""
+import hashlib
+import hmac
+import os
+import re
+import struct
+import sys
+from collections import defaultdict
+
+from cryptography.hazmat.primitives.ciphers.aead import AESCCM
+
+D = sys.argv[1] if len(sys.argv) &gt; 1 else "dist"
+data = open(f"{D}/cafe.pcap", "rb").read()
+frames, p = [], 24
+while p &lt; len(data):
+    _, _, il, _ = struct.unpack("&lt;IIII", data[p:p + 16])
+    frames.append(data[p + 16:p + 16 + il]); p += 16 + il
+print(f"[1] {len(frames)} 802.11 frames (DLT 105)")
+
+# 1. hidden SSID: beacons carry an empty SSID, probe response / assoc request reveal it
+ssid = None
+for f in frames:
+    if f[0] == 0x50:                                   # probe response
+        ssid = f[24 + 12 + 2:24 + 12 + 2 + f[24 + 12 + 1]]
+        break
+print(f"[2] beacons: SSID length 0 (hidden). probe response reveals SSID = {ssid.decode()}")
+
+# 2. handshake per station
+LLC_EAPOL = b"\xaa\xaa\x03\x00\x00\x00\x88\x8e"
+hs = defaultdict(dict)
+for f in frames:
+    if f[0] == 0x08 and len(f) &gt; 32 and f[24:32] == LLC_EAPOL:
+        e = f[32:]
+        ki = struct.unpack("&gt;H", e[5:7])[0]
+        sta = f[4:10] if f[1] &amp; 0x02 else f[10:16]
+        ap = f[10:16] if f[1] &amp; 0x02 else f[4:10]
+        if ki == 0x008A:
+            hs[sta]["anonce"], hs[sta]["ap"] = e[17:49], ap
+        elif ki == 0x010A:
+            hs[sta]["snonce"], hs[sta]["mic"], hs[sta]["m2"] = e[17:49], e[81:97], e
+print(f"[3] stations with a full handshake: {[m.hex(':') for m in hs]}")
+
+
+def prf(key, label, d):
+    r, i = b"", 0
+    while len(r) &lt; 64:
+        r += hmac.new(key, label + b"\0" + d + bytes([i]), hashlib.sha1).digest(); i += 1
+    return r[:64]
+
+
+def ptk(pmk, aa, spa, an, sn):
+    return prf(pmk, b"Pairwise key expansion", min(aa, spa) + max(aa, spa) + min(an, sn) + max(an, sn))
+
+
+# 3. crack: wordlist x opening year (2018-2024), verified with the MIC of message 2
+words = open(f"{D}/menu_words.txt").read().split()
+sta0 = next(iter(hs))
+h = hs[sta0]
+found = None
+n = 0
+for w in words:
+    for y in range(2018, 2025):
+        pw = f"{w}{y}"
+        pmk = hashlib.pbkdf2_hmac("sha1", pw.encode(), ssid, 4096, 32)
+        kck = ptk(pmk, h["ap"], sta0, h["anonce"], h["snonce"])[:16]
+        m2 = h["m2"][:81] + b"\0" * 16 + h["m2"][97:]
+        n += 1
+        if hmac.new(kck, m2, hashlib.sha1).digest()[:16] == h["mic"]:
+            found = (pw, pmk); break
+    if found:
+        break
+print(f"[4] tried {n} candidates -&gt; passphrase = {found[0]}")
+pmk = found[1]
+tks = {s: ptk(pmk, v["ap"], s, v["anonce"], v["snonce"])[32:48] for s, v in hs.items()}
+
+# 4. decrypt CCMP data frames
+packets = []                                          # (client_mac, direction, ip bytes)
+for f in frames:
+    if f[0] == 0x08 and f[1] &amp; 0x40:
+        flags = f[1] &amp; 3
+        a1, a2, a3 = f[4:10], f[10:16], f[16:22]
+        sta = a2 if flags == 1 else a1
+        c = f[24:32]
+        pn = bytes([c[7], c[6], c[5], c[4], c[1], c[0]])
+        aad = bytes([f[0], f[1]]) + a1 + a2 + a3 + struct.pack("&lt;H", struct.unpack("&lt;H", f[22:24])[0] &amp; 0x000F)
+        pt = AESCCM(tks[sta], tag_length=8).decrypt(b"\0" + a2 + pn, f[32:], aad)
+        if pt[6:8] == b"\x08\x00":
+            packets.append((sta, flags, pt[8:]))
+print(f"[5] decrypted {len(packets)} IP packets")
+
+# 5. TCP reassembly of server-&gt;client HTTP responses, extract bodies
+streams = defaultdict(dict)
+for sta, flags, ip in packets:
+    if ip[9] != 6 or flags != 2:
+        continue
+    ihl = (ip[0] &amp; 15) * 4
+    sp, dp, seq = struct.unpack("&gt;HHI", ip[ihl:ihl + 8])
+    off = (ip[ihl + 12] &gt;&gt; 4) * 4
+    pl = ip[ihl + off:]
+    if pl:
+        streams[(sta, dp)][seq] = pl
+os.makedirs(f"{D}/recovered", exist_ok=True)
+for (sta, port), segs in sorted(streams.items()):
+    blob = b"".join(segs[k] for k in sorted(segs))
+    head, _, body = blob.partition(b"\r\n\r\n")
+    ctype = re.search(rb"Content-Type: (\S+)", head).group(1).decode()
+    print(f"[6] station {sta.hex(':')} port {port}: {head.split(chr(13).encode())[0].decode()}  {ctype}  {len(body)} bytes")
+    if ctype == "image/png":
+        fn = f"{D}/recovered/{sta.hex()}_{port}.png"
+        open(fn, "wb").write(body)
+        print("    saved", fn)
+print("-&gt; open the PNG from the station that downloaded /receipt/... and read the voucher line")</code></pre>
+<p>วิธีรัน:</p>
+<pre><code>pip install cryptography      # ถ้ายังไม่มี (แนะนำใช้ venv)
+python3 solve.py .            # โฟลเดอร์ที่มี cafe.pcap และ menu_words.txt</code></pre>
+<p>ผลลัพธ์จริงจากการรัน (ใช้เวลาประมาณ 0.1 วินาที):</p>
+<pre><code>[1] 291 802.11 frames (DLT 105)
+[2] beacons: SSID length 0 (hidden). probe response reveals SSID = LatteLab_Guest
+[3] stations with a full handshake: ['f0:18:98:5d:21:a7', '3c:22:fb:9a:60:4e']
+[4] tried 95 candidates -&gt; passphrase = cappuccino2021
+[5] decrypted 264 IP packets
+[6] station 3c:22:fb:9a:60:4e port 52000: HTTP/1.1 200 OK  application/json  157 bytes
+[6] station 3c:22:fb:9a:60:4e port 52001: HTTP/1.1 200 OK  image/png  90512 bytes
+    saved ./recovered/3c22fb9a604e_52001.png
+[6] station 3c:22:fb:9a:60:4e port 52002: HTTP/1.1 404 Not Found  text/html  38 bytes
+[6] station f0:18:98:5d:21:a7 port 51000: HTTP/1.1 200 OK  image/png  81924 bytes
+    saved ./recovered/f018985d21a7_51000.png</code></pre>
+<p>เปิด <code>recovered/3c22fb9a604e_52001.png</code> (ภาพของสถานีที่โหลด <code>/receipt/...</code>) แล้วอ่านบรรทัด voucher</p>
+<h3>Flag</h3>
+<pre><code>WTCTT2026{h1dd3n_ssid_4nd_pbkdf2_cr4ck3d_l4tt3}</code></pre>
+<h2>วิธีอื่น/เครื่องมืออื่นที่ใช้ได้</h2>
+<table><thead><tr><th>แนวทาง</th><th>ใช้ทำอะไร</th><th>หมายเหตุ</th></tr></thead><tbody><tr><td>Wireshark GUI</td><td>ดู SSID, เพิ่ม <code>wpa-pwd</code>, Export Objects &gt; HTTP</td><td>ง่ายที่สุดสำหรับผู้เริ่มต้น (ขั้นที่ 4-5)</td></tr><tr><td><code>hcxpcapngtool</code> + <code>hashcat -m 22000</code></td><td>แปลง pcap เป็นรูปแบบ hashcat แล้ว crack ด้วย GPU</td><td>เหมาะกับ wordlist ใหญ่ (ใช้ <code>hashcat</code> จริงในขั้นที่ 3 ด้วยไฟล์ที่สร้างเอง)</td></tr><tr><td><code>aircrack-ng -w wordlist cafe.pcap</code></td><td>crack และตรวจ handshake ในคำสั่งเดียว</td><td>ต้องรู้ BSSID/ESSID ให้ตรง; ไม่ได้รันในบทความนี้</td></tr><tr><td><code>airdecap-ng -e LatteLab_Guest -p cappuccino2021 cafe.pcap</code></td><td>ถอดรหัสเป็น pcap ใหม่ไว้เปิดด้วยเครื่องมืออื่น</td><td>ไม่ได้รันในบทความนี้ (ไม่มี aircrack-ng บนเครื่อง)</td></tr><tr><td>John the Ripper (<code>wpapcap2john</code>)</td><td>crack ด้วย CPU</td><td>เป็นทางเลือกแทน hashcat</td></tr><tr><td>Scapy/Python</td><td>อ่านเฟรมเอง ทำ PBKDF2/PRF/CCMP เอง</td><td>วิธีของ <code>solve.py</code> ช่วยให้เข้าใจกลไกจริง</td></tr><tr><td>ผู้ที่ใช้ AI/LLM ช่วย</td><td>ให้ช่วยเขียนสคริปต์ crack และ decrypt</td><td>ต้องมี shell + เครื่องมือ ไม่สามารถ "อ่าน" pcap ตรงๆ ได้</td></tr></tbody></table>
+<h2>บทเรียน/วิธีป้องกัน</h2>
+<ul><li><strong>Hidden SSID ไม่ใช่การป้องกัน</strong>: ชื่อรั่วในทุก Probe Request/Association Request ของลูกค้า และเครื่องมือ passive อย่าง Wireshark ก็เห็นได้ทันที กลับเป็นข้อเสียเพราะลูกค้าต้องส่ง probe ถามหาชื่อ (ทำให้ตามรอยอุปกรณ์ได้)</li><li><strong>WPA2-PSK ที่รหัสมาจาก "คำ + ปี" ถูก crack แบบ offline ได้</strong> จาก handshake ที่ดักได้เพียงครั้งเดียว ไม่ต้องคุยกับ AP จึงไม่มี lockout/rate limit ใดๆ ช่วย</li><li><strong>แก้ที่รหัส</strong>: ใช้รหัสสุ่มยาว (passphrase 20 ตัวขึ้นไป) หรือใช้ WPA3-SAE ที่ไม่ยอมให้ crack offline จาก handshake หรือใช้ 802.1X/EAP สำหรับพนักงาน</li><li><strong>แยกเครือข่าย</strong>: แยก VLAN/SSID ลูกค้ากับระบบ POS และเปิด client isolation เพราะในโจทย์ลูกค้าเข้าถึง <code>pos.latte-lab.example</code> ได้โดยตรง</li><li><strong>ไม่พิมพ์/ส่งข้อมูลภายในบนช่องทางที่ไม่เข้ารหัส</strong>: ใบเสร็จที่มี voucher ของพนักงานถูกส่งผ่าน HTTP ธรรมดา ควรใช้ HTTPS เพื่อให้แม้ถอด Wi-Fi ได้ ก็ยังอ่านเนื้อหาไม่ออก</li><li><strong>ข้อมูลที่ไม่ควรอยู่ในใบเสร็จของลูกค้า</strong>: voucher "staff only" ไม่ควรถูกพิมพ์บนเอกสารที่ลูกค้าเห็น</li><li><strong>ฝั่งตรวจจับ (detection)</strong>: เฝ้าดู deauthentication frame จำนวนมากที่บีบให้ลูกค้าต่อใหม่เพื่อดัก handshake, ใช้ WIPS ตรวจ rogue AP/evil twin และตรวจว่าตั้ง Protected Management Frames (802.11w) หรือไม่</li></ul>
+<h2>หมายเหตุการออกแบบโจทย์</h2>
+<ul><li>ไฟล์ <code>cafe.pcap</code> สร้างด้วยสคริปต์ Python ล้วน (DLT 105, ไม่มี radiotap): เฟรม Beacon ซ่อน SSID, Probe/Auth/Assoc, 4-way handshake เต็มของ 2 สถานี แล้วเป็นทราฟฟิก CCMP จริง (AES-CCM) ที่ PTK ต่อสถานีไม่เหมือนกัน</li><li>รหัสผ่านคือ <code>เมนู + ปีเปิดร้าน</code> เพื่อให้แก้ได้ด้วย wordlist เล็ก (120 คำ x 7 ปี = 840 ตัว) ผู้เล่นไม่ต้องเดาแบบ brute force จริงๆ</li><li>ตัวหลอกที่ใส่ไว้: สถานีที่ 2 (มี 2 handshake ให้เลือกคู่ nonce ให้ถูก), <code>/promo.png</code> ของสถานีที่ 1, และ <code>/favicon.ico</code> ที่ตอบ 404</li><li>ตรวจความถูกต้องซ้ำกับ tshark: ถอดรหัสด้วย <code>wpa-pwd</code> ได้ HTTP ครบ, รหัสผิดได้ 0 แพ็กเก็ต, และไฟล์ที่ export ตรงกับ solver ทุกไบต์</li><li><strong>ทำไมยากสำหรับ AI/ระบบอัตโนมัติ</strong>: pcap เป็นไบนารีและทุกเฟรมเข้ารหัส การวางไฟล์ให้ LLM อ่านตรงๆ ไม่ได้ผล ต้องผ่านการ crack และ decrypt ก่อน flag ยังอยู่ในภาพ ไม่ใช่ข้อความ จึงมีขั้นอ่านภาพด้วย อย่างไรก็ตามตรงไปตรงมาว่า AI ที่มี shell + tshark/hashcat และ vision ก็ทำได้ในเวลาไม่กี่นาที ซึ่งสอดคล้องกับระดับ Medium ของโจทย์</li></ul>
+<h2>ปิดท้าย</h2>
+<p>โจทย์นี้สอนว่า "ซ่อนชื่อ" กับ "ตั้งรหัสจากคำ+ปี" ไม่ใช่ความปลอดภัย: ชื่อรั่วในทุก probe, รหัสโดน crack แบบ offline ได้ในเสี้ยววินาที แล้วทุกอย่างที่คิดว่าเข้ารหัสก็เปิดอ่านได้ทั้งหมด ถ้าได้ลองทำตามขั้นตอนนี้กับ <code>cafe.pcap</code> ของคุณเอง จะเห็นภาพทั้ง stack ของ WPA2 ตั้งแต่ PBKDF2 จนถึง CCMP ชัดขึ้นมาก ขอบคุณที่อ่านจนจบครับ</p>
+</div>
+
+<div class="share-section">
+<span class="share-label">แชร์บทความนี้</span>
+<div class="share-buttons">
+<a class="share-btn share-x" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.733-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          X / Twitter
+        </a>
+<a class="share-btn share-li" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
+          LinkedIn
+        </a>
+<a class="share-btn share-fb" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
+          Facebook
+        </a>
+<button class="share-btn share-copy" onclick="copyLink(this)">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><rect height="13" rx="2" ry="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+<span>Copy Link</span>
+</button>
+</div>
+</div>
+<div class="post-footer">
+<div class="author-card">
+<img alt="Sabastiaz" class="author-avatar" src="../pic/Sabastiaz_Sly.png"/>
+<div>
+<div class="author-name">Sabastiaz</div>
+<div class="author-creds">Red Team Sorcerer | OSEP | OSCP | CAPE | CPTS | CRTO | C-ADPenX | Tenable.VM Specialist | Tenable Guardian Thailand</div>
+</div>
+</div>
+<div class="post-navlinks">
+<a class="post-navlink prev" href="kedmanee-confession-wtctt-2026.html"><span class="post-navlink-label">← Previous</span><span class="post-navlink-title">Kedmanee Confession</span></a>
+<a class="post-navlink next" href="inkwell-v1-wtctt-2026.html"><span class="post-navlink-label">Next →</span><span class="post-navlink-title">inkwell</span></a>
+</div>
+<a class="post-back" href="../trials.html">← Back to Trials</a>
+</div>
+</div>
+</div>
+<footer class="gfoot">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap" rel="stylesheet"/>
+<div class="gf-scroll">
+<svg aria-hidden="true" class="gf-rope" viewbox="0 0 200 120"><path d="M70 60 C 40 20, 10 30, 0 10"></path><path d="M70 64 C 45 70, 20 100, 0 112"></path><path d="M78 56 C 100 10, 130 4, 150 0"></path></svg>
+<svg aria-hidden="true" class="gf-wax" viewbox="0 0 120 132">
+<defs><radialgradient cx="38%" cy="32%" id="gfw" r="75%"><stop offset="0" stop-color="#c2283a"></stop><stop offset=".55" stop-color="#7d0f1e"></stop><stop offset="1" stop-color="#4a0510"></stop></radialgradient>
+<lineargradient id="gfg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6dc93"></stop><stop offset="1" stop-color="#b88a35"></stop></lineargradient></defs>
+<path d="M60 4c9 0 13 6 21 7s14 3 18 11 9 12 10 20-1 14 2 22-3 15-8 21-9 11-17 13c-4 1-5 6-5 12s-3 9-5 9-4-4-4-9 0-9-4-9c-6 0-10 4-12 9-1 4-3 7-5 6s-2-6-1-10 0-8-5-10c-7-3-12-8-15-15S9 69 10 61 6 47 11 39s6-14 13-19S36 12 43 9 51 4 60 4z" fill="url(#gfw)"></path>
+<circle cx="60" cy="58" fill="none" opacity=".55" r="37" stroke="#3d040c" stroke-width="3"></circle>
+<circle cx="60" cy="58" fill="#8f1424" r="33" stroke="#c1424f" stroke-opacity=".35"></circle>
+<g fill="url(#gfg)"><ellipse cx="53.5" cy="82.1" rx="4.4" ry="1.9" transform="rotate(195 53.5 82.1)"></ellipse><ellipse cx="45.7" cy="78.5" rx="4.4" ry="1.9" transform="rotate(215 45.7 78.5)"></ellipse><ellipse cx="39.5" cy="72.3" rx="4.4" ry="1.9" transform="rotate(235 39.5 72.3)"></ellipse><ellipse cx="35.9" cy="64.5" rx="4.4" ry="1.9" transform="rotate(255 35.9 64.5)"></ellipse><ellipse cx="35.1" cy="55.8" rx="4.4" ry="1.9" transform="rotate(275 35.1 55.8)"></ellipse><ellipse cx="37.3" cy="47.4" rx="4.4" ry="1.9" transform="rotate(295 37.3 47.4)"></ellipse><ellipse cx="42.3" cy="40.3" rx="4.4" ry="1.9" transform="rotate(315 42.3 40.3)"></ellipse> <ellipse cx="66.5" cy="82.1" rx="4.4" ry="1.9" transform="rotate(-15 66.5 82.1)"></ellipse><ellipse cx="74.3" cy="78.5" rx="4.4" ry="1.9" transform="rotate(-35 74.3 78.5)"></ellipse><ellipse cx="80.5" cy="72.3" rx="4.4" ry="1.9" transform="rotate(-55 80.5 72.3)"></ellipse><ellipse cx="84.1" cy="64.5" rx="4.4" ry="1.9" transform="rotate(-75 84.1 64.5)"></ellipse><ellipse cx="84.9" cy="55.8" rx="4.4" ry="1.9" transform="rotate(-95 84.9 55.8)"></ellipse><ellipse cx="82.7" cy="47.4" rx="4.4" ry="1.9" transform="rotate(-115 82.7 47.4)"></ellipse><ellipse cx="77.7" cy="40.3" rx="4.4" ry="1.9" transform="rotate(-135 77.7 40.3)"></ellipse></g>
+<path d="M60 27l2 5 5 0-4 3 2 5-5-3-5 3 2-5-4-3 5 0z" fill="url(#gfg)"></path>
+<text fill="url(#gfg)" font-family="Cinzel, serif" font-size="32" font-weight="700" text-anchor="middle" x="60" y="74">S</text>
+</svg>
+<svg aria-hidden="true" class="gf-crest2" viewbox="0 0 120 120">
+<g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M38 22h44v34c0 20-12 32-22 38-10-6-22-18-22-38z"></path><path d="M43 27h34v29c0 16-9 26-17 31-8-5-17-15-17-31z" stroke-width=".9"></path>
+<path d="M30 34c-12 18-8 44 14 60M90 34c12 18 8 44-14 60"></path><path d="M40 98h40l-4 8H44z"></path></g>
+<g fill="currentColor"><ellipse cx="46.3" cy="97.6" rx="4.4" ry="1.9" transform="rotate(200 46.3 97.6)"></ellipse><ellipse cx="34.3" cy="90.6" rx="4.4" ry="1.9" transform="rotate(220 34.3 90.6)"></ellipse><ellipse cx="25.4" cy="80.0" rx="4.4" ry="1.9" transform="rotate(240 25.4 80.0)"></ellipse><ellipse cx="20.6" cy="66.9" rx="4.4" ry="1.9" transform="rotate(260 20.6 66.9)"></ellipse><ellipse cx="20.6" cy="53.1" rx="4.4" ry="1.9" transform="rotate(280 20.6 53.1)"></ellipse><ellipse cx="73.7" cy="97.6" rx="4.4" ry="1.9" transform="rotate(-20 73.7 97.6)"></ellipse><ellipse cx="85.7" cy="90.6" rx="4.4" ry="1.9" transform="rotate(-40 85.7 90.6)"></ellipse><ellipse cx="94.6" cy="80.0" rx="4.4" ry="1.9" transform="rotate(-60 94.6 80.0)"></ellipse><ellipse cx="99.4" cy="66.9" rx="4.4" ry="1.9" transform="rotate(-80 99.4 66.9)"></ellipse><ellipse cx="99.4" cy="53.1" rx="4.4" ry="1.9" transform="rotate(-100 99.4 53.1)"></ellipse></g>
+<text fill="currentColor" font-family="Cinzel, serif" font-size="26" font-weight="700" text-anchor="middle" x="60" y="68">S</text>
+</svg>
+<div class="gf-scroll-k">✦ Sealed by the hand of ✦</div><div class="gf-sig">Sabastiaz<svg aria-hidden="true" class="gf-swoosh" preserveaspectratio="none" viewbox="0 0 400 30"><path d="M2 22 C 80 30, 160 4, 250 14 S 360 18, 398 6"></path></svg></div>
+<div class="gf-real">Ratthapong Sommanus</div>
+<div class="gf-roles">Red Team Sorcerer · Cybersecurity Assessment Specialist · Founder of Wowza Group</div></div>
+<div class="gf-main">
+<div class="gf-brand"><div aria-hidden="true" class="gf-crest"><span>S</span></div>
+<div><div class="gf-name">Sabastiaz</div><div class="gf-rn">Ratthapong Sommanus</div>
+<p class="gf-quote">“Where curiosity becomes knowledge, and knowledge becomes power.”</p>
+<ul class="gf-roles2"><li>🛡️ Red Team Sorcerer</li><li>📜 Cybersecurity Assessment Specialist</li><li>👥 Founder of Wowza Group</li></ul></div></div>
+<div class="gf-links"><div class="gf-col"><h4><span>🪄</span>The Wizard</h4><ul><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../skills.html">Spells (Certifications)</a></li><li><a href="../honor.html">Honours (Awards)</a></li></ul></div><div class="gf-col"><h4><span>📚</span>The Archives</h4><ul><li><a href="../tools.html">Arsenal (Tools)</a></li><li><a href="../trials.html">Trials (Labs &amp; Challenges)</a></li><li><a href="../writings.html">Tomes (Blog &amp; Research)</a></li><li><a href="../changelog.html">Updates (Changelog)</a></li></ul></div><div class="gf-col"><h4><span>🏰</span>The World</h4><ul><li><a href="../wowza.html">WOWZA (Community)</a></li><li><a href="../event.html">Events</a></li><li><a href="../book-of-light.html">The Book of Light</a></li><li><a href="../cocacola.html">Coca-Cola Shrine 🥤</a></li></ul></div><div class="gf-col"><h4><span>✉️</span>Owl Post</h4><ul><li><a href="../contact.html">Contact</a></li><li><a href="https://www.linkedin.com/in/ratthapong-sommanus-465b661b2/" rel="noopener" target="_blank">LinkedIn ↗</a></li><li><a href="https://github.com/Sabastiaz" rel="noopener" target="_blank">GitHub ↗</a></li><li><a href="https://medium.com/@sabastiaz" rel="noopener" target="_blank">Medium ↗</a></li><li><a href="https://facebook.com/sabastian.fhantomhive" rel="noopener" target="_blank">Facebook ↗</a></li></ul></div></div>
+<div class="gf-socrow"><a aria-label="Email" class="gf-soc" href="mailto:ratthapong_c@hotmail.com">✉️</a><a aria-label="LinkedIn" class="gf-soc" href="https://www.linkedin.com/in/ratthapong-sommanus-465b661b2/" rel="noopener" target="_blank">in</a><a aria-label="GitHub" class="gf-soc" href="https://github.com/Sabastiaz" rel="noopener" target="_blank">🐙</a><a aria-label="Medium" class="gf-soc" href="https://medium.com/@sabastiaz" rel="noopener" target="_blank">M</a><a aria-label="Facebook" class="gf-soc" href="https://facebook.com/sabastian.fhantomhive" rel="noopener" target="_blank">f</a></div>
+<div class="gf-base">© 2026 Sabastiaz. All rights reserved.<b>✦ Mischief Managed ✦</b></div>
+</div></footer>
+<script src="../stars.js"></script>
+<script src="../notif.js"></script>
+<script>
+  const ham = document.getElementById('nav-hamburger');
+  const ul  = document.querySelector('.nav-links');
+  if (ham) ham.addEventListener('click', () => {
+    const open = ham.getAttribute('aria-expanded') === 'true';
+    ham.setAttribute('aria-expanded', String(!open));
+    ul.classList.toggle('open', !open);
+  });
+</script>
+<script>
+(function(){
+  var u=encodeURIComponent(location.href);
+  var t=encodeURIComponent(document.title);
+  var x=document.querySelector('.share-x');
+  var li=document.querySelector('.share-li');
+  var fb=document.querySelector('.share-fb');
+  if(x)x.href='https://twitter.com/intent/tweet?url='+u+'&text='+t;
+  if(li)li.href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
+  if(fb)fb.href='https://www.facebook.com/sharer/sharer.php?u='+u;
+})();
+function copyLink(btn){
+  navigator.clipboard.writeText(location.href).then(function(){
+    var span=btn.querySelector('span');
+    span.textContent='✓ Copied!';
+    btn.style.color='var(--gold)';
+    btn.style.borderColor='var(--gold)';
+    setTimeout(function(){span.textContent='Copy Link';btn.style.color='';btn.style.borderColor='';},2000);
+  });
+}
+</script>
+<script>
+(function(){
+  var pill=document.getElementById('lang-pill');
+  if(!pill)return;
+  var m=document.documentElement.className.match(/lang-(\w+)/);
+  var lang=m?m[1]:'th';
+  function set(l){
+    document.documentElement.classList.remove('lang-th','lang-en');
+    document.documentElement.classList.add('lang-'+l);
+    localStorage.setItem('siteLang',l);
+    pill.querySelector('.lang-th').classList.toggle('active',l==='th');
+    pill.querySelector('.lang-en').classList.toggle('active',l==='en');
+  }
+  pill.querySelector('.lang-th').addEventListener('click',function(e){e.preventDefault();set('th');});
+  pill.querySelector('.lang-en').addEventListener('click',function(e){e.preventDefault();set('en');});
+  set(lang);
+})();
+</script>
+
+<script>
+(function(){
+  var toggle=document.getElementById('toc-toggle');
+  var panel=document.getElementById('toc-panel');
+  var list=document.getElementById('toc-list');
+  if(!toggle||!panel||!list)return;
+  toggle.addEventListener('click',function(){panel.classList.toggle('open');});
+
+  function build(){
+    var lang=document.documentElement.className.match(/lang-(\w+)/);
+    lang=lang?lang[1]:'th';
+    var body=document.querySelector('.post-body.lb[lang="'+lang+'"]');
+    list.innerHTML='';
+    if(!body)return;
+    var heads=body.querySelectorAll('h2');
+    heads.forEach(function(h){
+      var id=h.id;
+      var li=document.createElement('li');
+      var a=document.createElement('a');
+      a.href='#'+id;
+      a.textContent=h.textContent;
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+        panel.classList.remove('open');
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  }
+  build();
+  new MutationObserver(build).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<script>
+(function(){
+  var btn=document.getElementById('back-to-top');
+  window.addEventListener('scroll',function(){btn.classList.toggle('visible',window.scrollY>300);},{passive:true});
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+<script data-goatcounter="https://sabastiaz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

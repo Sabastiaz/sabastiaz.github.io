@@ -174,6 +174,8 @@
     .trial-card.cat-network { --trial-accent: #6bc5d2; }
     .trial-card.cat-misc    { --trial-accent: #a98fd6; }
     .trial-card.cat-forensic{ --trial-accent: #63d4af; }
+    .trial-card.cat-web     { --trial-accent: #e0b85a; }
+    .trial-card.cat-iot     { --trial-accent: #7fa7e0; }
     .trial-thumb {
       display: block; margin: -1.4rem -1.4rem 0.3rem; height: 140px;
       overflow: hidden; background: var(--surface2);
@@ -190,8 +192,10 @@
       color: var(--text-dim); border: 1px solid rgba(201,168,76,0.22);
       background: rgba(201,168,76,0.05);
     }
-    .trial-chip.diff-hard   { color: #e8a35a; border-color: rgba(232,163,90,0.4); }
-    .trial-chip.diff-insane { color: #e07070; border-color: rgba(224,112,112,0.45); }
+    .trial-chip.diff-easy   { color: #6fcf7a; border-color: rgba(111,207,122,0.45); }
+    .trial-chip.diff-medium { color: #e8c547; border-color: rgba(232,197,71,0.45); }
+    .trial-chip.diff-hard   { color: #e86a6a; border-color: rgba(232,106,106,0.5); }
+    .trial-chip.diff-insane { color: #c58ae8; border-color: rgba(197,138,232,0.5); }
     .trial-name {
       font-family: 'Cinzel', serif; font-size: 1.02rem; font-weight: 700;
       color: var(--text); line-height: 1.35;
@@ -235,6 +239,125 @@
 </div>
 </div>
 <div class="content">
+<!-- ── WTCTT 2026 ── -->
+<section aria-labelledby="ev-wtctt-2026" class="event-block fade-up">
+<div class="event-head">
+<h2 class="event-name" id="ev-wtctt-2026">WTCTT 2026</h2>
+<span class="event-meta">Women Thailand Cyber Top Talent 2026</span>
+</div>
+<div class="trial-grid">
+<article class="trial-card cat-network trial-featured">
+<a aria-hidden="true" class="trial-thumb" href="blog/covenant-last-witness-wtctt-2026.html" tabindex="-1"><img alt="Covenant: Last Witness · WTCTT2026 write-up" loading="lazy" src="pic/thumb/wtctt-covenant-last-witness.jpg"/></a>
+<div class="trial-chips">
+<span class="trial-chip">Network Security</span>
+<span class="trial-chip diff-insane">Insane</span>
+</div>
+<h3 class="trial-name"><a href="blog/covenant-last-witness-wtctt-2026.html" style="color:inherit;text-decoration:none">Covenant: Last Witness</a></h3>
+<p class="trial-desc">pcap ไฟล์เดียวมี archive 36 รายการที่หน้าตาเหมือนกันหมด ต้องต่อ TCP segment ที่สลับลำดับ ใช้ SHA-256 จากรายงานหาตัวจริง แล้วรวม key สามส่วนจาก HTTP, DNS และ UDP เพื่อถอด AES-256-GCM</p>
+<div class="trial-foot"><span>Author · Sabastiaz</span><a class="soon" href="blog/covenant-last-witness-wtctt-2026.html" style="text-decoration:none">Read write-up →</a></div>
+</article>
+<article class="trial-card cat-forensic">
+<a aria-hidden="true" class="trial-thumb" href="blog/ghost-operator-wtctt-2026.html" tabindex="-1"><img alt="Ghost Operator · WTCTT2026 write-up" loading="lazy" src="pic/thumb/wtctt-ghost-operator.jpg"/></a>
+<div class="trial-chips">
+<span class="trial-chip">Memory Forensics</span>
+<span class="trial-chip diff-insane">Insane</span>
+</div>
+<h3 class="trial-name"><a href="blog/ghost-operator-wtctt-2026.html" style="color:inherit;text-decoration:none">Ghost Operator</a></h3>
+<p class="trial-desc">Memory-forensics CTF โจทย์ระดับ Insane. ไล่ไทม์ไลน์จาก EDR alert → pstree anomaly → memmap pivot → XOR carve Cobalt Strike config → Rubeus TGT disambiguation → DPAPI-style unseal → AES-GCM. Flag ไม่โผล่ plaintext ที่ไหนเลย ต้องประกอบจาก 4 แหล่ง</p>
+<div class="trial-foot"><span>Author · Sabastiaz</span><a class="soon" href="blog/ghost-operator-wtctt-2026.html" style="text-decoration:none">Read write-up →</a></div>
+</article>
+<article class="trial-card cat-forensic">
+<a aria-hidden="true" class="trial-thumb" href="blog/the-last-serenade-wtctt-2026.html" tabindex="-1"><img alt="The Last Serenade · WTCTT2026 write-up" loading="lazy" src="pic/thumb/wtctt-the-last-serenade.jpg"/></a>
+<div class="trial-chips">
+<span class="trial-chip">Digital Forensics / Audio</span>
+<span class="trial-chip diff-insane">Insane</span>
+</div>
+<h3 class="trial-name"><a href="blog/the-last-serenade-wtctt-2026.html" style="color:inherit;text-decoration:none">The Last Serenade</a></h3>
+<p class="trial-desc">ไฟล์เพลง stereo 32 วินาทีซ่อนข้อความเป็น chirp ย่าน 13-18.6 kHz ที่กลับเฟสกันระหว่างสองช่อง แปลงเป็น mono เมื่อไรข้อความหายทันที และจังหวะของ symbol ยังค่อย ๆ ช้าลงตลอดไฟล์</p>
+<div class="trial-foot"><span>Author · Sabastiaz</span><a class="soon" href="blog/the-last-serenade-wtctt-2026.html" style="text-decoration:none">Read write-up →</a></div>
+</article>
+<article class="trial-card cat-web">
+<a aria-hidden="true" class="trial-thumb" href="blog/inkwell-wtctt-2026.html" tabindex="-1"><img alt="inkwell v2 · WTCTT2026 write-up" loading="lazy" src="pic/thumb/wtctt-inkwell.jpg"/></a>
+<div class="trial-chips">
+<span class="trial-chip">Web Application</span>
+<span class="trial-chip diff-hard">Hard</span>
+</div>
+<h3 class="trial-name"><a href="blog/inkwell-wtctt-2026.html" style="color:inherit;text-decoration:none">inkwell v2</a></h3>
+<p class="trial-desc">ร้อย bug ระดับ P1 สองตัว: JWT algorithm confusion (RS256→HS256) เพื่อยึดบัญชี admin แล้วต่อด้วย SSRF ที่เลี่ยง host filter ด้วย IPv4 shorthand (127.1) เพื่ออ่าน flag จาก service ภายในที่ไม่ถูก publish</p>
+<div class="trial-foot"><span>Author · Sabastiaz</span><a class="soon" href="blog/inkwell-wtctt-2026.html" style="text-decoration:none">Read write-up →</a></div>
+</article>
+<article class="trial-card cat-forensic">
+<a aria-hidden="true" class="trial-thumb" href="blog/mouse-of-theseus-wtctt-2026.html" tabindex="-1"><img alt="Mouse of Theseus · WTCTT2026 write-up" loading="lazy" src="pic/thumb/wtctt-mouse-of-theseus.jpg"/></a>
+<div class="trial-chips">
+<span class="trial-chip">Digital Forensic / Programming</span>
+<span class="trial-chip diff-hard">Hard</span>
+</div>
+<h3 class="trial-name"><a href="blog/mouse-of-theseus-wtctt-2026.html" style="color:inherit;text-decoration:none">Mouse of Theseus</a></h3>
+<p class="trial-desc">log เมาส์ 4,934 แถวที่ซ่อน QR code ไว้ในพิกัดของ event mousedown เท่านั้น — กรอง plot วาดบล็อกให้โมดูลชนกัน แล้วสแกนได้ flag</p>
+<div class="trial-foot"><span>Author · Sabastiaz</span><a class="soon" href="blog/mouse-of-theseus-wtctt-2026.html" style="text-decoration:none">Read write-up →</a></div>
+</article>
+<article class="trial-card cat-iot">
+<a aria-hidden="true" class="trial-thumb" href="blog/wildcard-gateway-wtctt-2026.html" tabindex="-1"><img alt="Wildcard Gateway · WTCTT2026 write-up" loading="lazy" src="pic/thumb/wtctt-wildcard-gateway.jpg"/></a>
+<div class="trial-chips">
+<span class="trial-chip">IoT</span>
+<span class="trial-chip diff-hard">Hard</span>
+</div>
+<h3 class="trial-name"><a href="blog/wildcard-gateway-wtctt-2026.html" style="color:inherit;text-decoration:none">Wildcard Gateway</a></h3>
+<p class="trial-desc">Gateway กัน wildcard # แต่ลืม + ทำให้บัญชี guest ดึง config ของทุกอุปกรณ์ได้</p>
+<div class="trial-foot"><span>Author · Sabastiaz</span><a class="soon" href="blog/wildcard-gateway-wtctt-2026.html" style="text-decoration:none">Read write-up →</a></div>
+</article>
+<article class="trial-card cat-forensic">
+<a aria-hidden="true" class="trial-thumb" href="blog/wowza-lockdown-wtctt-2026.html" tabindex="-1"><img alt="Wowza Lockdown · WTCTT2026 write-up" loading="lazy" src="pic/thumb/wtctt-wowza-lockdown.jpg"/></a>
+<div class="trial-chips">
+<span class="trial-chip">Digital Forensic / IR</span>
+<span class="trial-chip diff-hard">Hard</span>
+</div>
+<h3 class="trial-name"><a href="blog/wowza-lockdown-wtctt-2026.html" style="color:inherit;text-decoration:none">Wowza Lockdown</a></h3>
+<p class="trial-desc">ไล่รอยผู้บุกรุกจากอีเมล phishing ผ่าน macro, PowerShell log, registry และ egress.db เพื่อเก็บ 4 marker แล้ว reverse locker.bin ถอด Victim-ID เป็น flag</p>
+<div class="trial-foot"><span>Author · Sabastiaz</span><a class="soon" href="blog/wowza-lockdown-wtctt-2026.html" style="text-decoration:none">Read write-up →</a></div>
+</article>
+<article class="trial-card cat-misc">
+<a aria-hidden="true" class="trial-thumb" href="blog/goonday-multiverse-wtctt-2026.html" tabindex="-1"><img alt="Goonday Multiverse · WTCTT2026 write-up" loading="lazy" src="pic/thumb/wtctt-goonday-multiverse.jpg"/></a>
+<div class="trial-chips">
+<span class="trial-chip">Steganography</span>
+<span class="trial-chip diff-medium">Medium</span>
+</div>
+<h3 class="trial-name"><a href="blog/goonday-multiverse-wtctt-2026.html" style="color:inherit;text-decoration:none">Goonday Multiverse</a></h3>
+<p class="trial-desc">โจทย์โปสเตอร์หนัง multiverse ที่ซ่อน flag สองชั้น: ข้อมูลต่อท้ายไฟล์หลัง IEND บอกวิธี แล้วตัว flag อยู่ใน LSB ของ green channel โดยมี blue channel เป็น junk หลอก</p>
+<div class="trial-foot"><span>Author · Sabastiaz</span><a class="soon" href="blog/goonday-multiverse-wtctt-2026.html" style="text-decoration:none">Read write-up →</a></div>
+</article>
+<article class="trial-card cat-misc">
+<a aria-hidden="true" class="trial-thumb" href="blog/kedmanee-confession-wtctt-2026.html" tabindex="-1"><img alt="Kedmanee Confession · WTCTT2026 write-up" loading="lazy" src="pic/thumb/wtctt-kedmanee-confession.jpg"/></a>
+<div class="trial-chips">
+<span class="trial-chip">Cryptography / Misc</span>
+<span class="trial-chip diff-medium">Medium</span>
+</div>
+<h3 class="trial-name"><a href="blog/kedmanee-confession-wtctt-2026.html" style="color:inherit;text-decoration:none">Kedmanee Confession</a></h3>
+<p class="trial-desc">ข้อความภาษาไทยที่อ่านไม่ออกไม่ใช่ cipher แต่คือประโยคภาษาอังกฤษที่พิมพ์ตอนคีย์บอร์ดยังเป็นโหมดไทย (Kedmanee) แก้ได้ด้วยการ map ปุ่มกลับเป็น QWERTY</p>
+<div class="trial-foot"><span>Author · Sabastiaz</span><a class="soon" href="blog/kedmanee-confession-wtctt-2026.html" style="text-decoration:none">Read write-up →</a></div>
+</article>
+<article class="trial-card cat-network">
+<a aria-hidden="true" class="trial-thumb" href="blog/latte-handshake-wtctt-2026.html" tabindex="-1"><img alt="Latte Handshake · WTCTT2026 write-up" loading="lazy" src="pic/thumb/wtctt-latte-handshake.jpg"/></a>
+<div class="trial-chips">
+<span class="trial-chip">Network Security</span>
+<span class="trial-chip diff-medium">Medium</span>
+</div>
+<h3 class="trial-name"><a href="blog/latte-handshake-wtctt-2026.html" style="color:inherit;text-decoration:none">Latte Handshake</a></h3>
+<p class="trial-desc">แกะไฟล์จับสัญญาณ Wi-Fi WPA2-PSK ที่ซ่อน SSID: หาชื่อเครือข่ายจาก probe, crack รหัสด้วย MIC ของ 4-way handshake, ถอดรหัส CCMP แล้วอ่าน flag จากภาพใบเสร็จ</p>
+<div class="trial-foot"><span>Author · Sabastiaz</span><a class="soon" href="blog/latte-handshake-wtctt-2026.html" style="text-decoration:none">Read write-up →</a></div>
+</article>
+<article class="trial-card cat-web">
+<a aria-hidden="true" class="trial-thumb" href="blog/inkwell-v1-wtctt-2026.html" tabindex="-1"><img alt="inkwell · WTCTT2026 write-up" loading="lazy" src="pic/thumb/wtctt-inkwell-v1.jpg"/></a>
+<div class="trial-chips">
+<span class="trial-chip">Web Application</span>
+<span class="trial-chip diff-easy">Easy</span>
+</div>
+<h3 class="trial-name"><a href="blog/inkwell-v1-wtctt-2026.html" style="color:inherit;text-decoration:none">inkwell</a></h3>
+<p class="trial-desc">BOLA บน internal notes API ที่ไม่เช็คว่าผู้เรียกเป็นเจ้าของจริง อ่านโน้ตส่วนตัวของ admin ได้ โดยเลี่ยง raw-text filter ที่กรองชื่อ admin/staff/root ด้วย JSON \uXXXX escape</p>
+<div class="trial-foot"><span>Author · Sabastiaz</span><a class="soon" href="blog/inkwell-v1-wtctt-2026.html" style="text-decoration:none">Read write-up →</a></div>
+</article>
+</div>
+</section>
 <!-- ── STDIO CTF 2026 ── -->
 <section aria-labelledby="ev-stdio-2026" class="event-block fade-up">
 <div class="event-head">

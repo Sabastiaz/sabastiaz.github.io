@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<script>
+(function(){var s=localStorage.getItem('siteLang');var a=(navigator.language||'').toLowerCase().startsWith('th')?'th':'en';document.documentElement.classList.add('lang-'+(s||a));})();
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Last Serenade: เฉลยโจทย์ WTCTT2026 หมวด Digital Forensics / Audio (Insane) | Sabastiaz</title>
+<meta content="ไฟล์เพลง stereo 32 วินาทีซ่อนข้อความเป็น chirp ย่าน 13-18.6 kHz ที่กลับเฟสกันระหว่างสองช่อง แปลงเป็น mono เมื่อไรข้อความหายทันที และจังหวะของ symbol ยังค่อย ๆ ช้าลงตลอดไฟล์" name="description"/>
+<meta content="Ratthapong Sommanus (Sabastiaz)" name="author"/>
+<meta content="index, follow" name="robots"/>
+<meta content="#1a1008" name="theme-color"/>
+<meta content="The Last Serenade: เฉลยโจทย์ WTCTT2026 หมวด Digital Forensics / Audio (Insane) | Sabastiaz" property="og:title"/>
+<meta content="ไฟล์เพลง stereo 32 วินาทีซ่อนข้อความเป็น chirp ย่าน 13-18.6 kHz ที่กลับเฟสกันระหว่างสองช่อง แปลงเป็น mono เมื่อไรข้อความหายทันที และจังหวะของ symbol ยังค่อย ๆ ช้าลงตลอดไฟล์" property="og:description"/>
+<meta content="https://sabastiaz.lol/pic/thumb/wtctt-the-last-serenade.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../style.css" rel="stylesheet"/>
+<link href="../nav.css?v=1797574476" rel="stylesheet"/>
+<link href="../favicon.ico?v=6" rel="icon" type="image/x-icon"/>
+<link href="../favicon-32.png?v=6" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../favicon-16.png?v=6" rel="icon" sizes="16x16" type="image/png"/>
+<link href="https://sabastiaz.lol/blog/the-last-serenade-wtctt-2026.html" rel="canonical"/>
+
+<style>
+    .post-cover{margin:0 0 1.6rem;border-radius:8px;overflow:hidden;border:1px solid rgba(201,168,76,.18);aspect-ratio:16/9;background:rgba(0,0,0,.3)}
+    .post-cover img{display:block;width:100%;height:100%;object-fit:cover}
+    .post-cover{margin:0 0 1.6rem;border-radius:8px;overflow:hidden;border:1px solid rgba(201,168,76,.18);background:rgba(0,0,0,.3)}
+    .post-cover img{display:block;width:100%;height:auto}
+    .post-back{display:inline-flex;align-items:center;gap:.4rem;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.12em;color:var(--text-muted);text-decoration:none;margin-bottom:2rem;transition:color .2s}
+    .post-back:hover{color:var(--gold)}
+    .post-header{margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid rgba(201,168,76,.15)}
+    .post-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+    .post-tag{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.08em;padding:.15rem .5rem;border-radius:2px}
+    .tag-en    {color:#6bc5d2;background:rgba(107,197,210,.1);border:1px solid rgba(107,197,210,.22)}
+    .tag-th    {color:#c39bd3;background:rgba(195,155,211,.1);border:1px solid rgba(195,155,211,.22)}
+    .tag-cert  {color:var(--gold2);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.22)}
+    .tag-lab   {color:#5dba6a;background:rgba(93,186,106,.1);border:1px solid rgba(93,186,106,.22)}
+    .tag-pentest{color:#e07b5a;background:rgba(224,123,90,.1);border:1px solid rgba(224,123,90,.22)}
+    .tag-life  {color:#a89bc2;background:rgba(168,155,194,.1);border:1px solid rgba(168,155,194,.22)}
+    .tag-ctf   {color:#63d4af;background:rgba(99,212,175,.1);border:1px solid rgba(99,212,175,.22)}
+    .post-meta-row{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.2rem;font-size:.78rem;color:var(--text-muted)}
+    .post-meta-row .dot{opacity:.3}
+    .post-title{font-family:'Cinzel',serif;font-size:clamp(1.3rem,4vw,2rem);font-weight:700;color:var(--text);line-height:1.35;margin:0}
+    .post-body{max-width:740px;line-height:1.9;color:var(--text-muted);font-size:.97rem}
+    .post-body h2{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:600;color:var(--gold);margin:2.5rem 0 1rem;padding-bottom:.4rem;border-bottom:1px solid rgba(201,168,76,.15)}
+    .post-body h3{font-family:'Cinzel',serif;font-size:.88rem;font-weight:600;color:var(--text);margin:1.8rem 0 .8rem}
+    .post-body h4{font-family:'Cinzel',serif;font-size:.8rem;font-weight:600;color:var(--text-muted);margin:1.4rem 0 .6rem}
+    .post-body p{margin:0 0 1.2rem}
+    .post-body ul,.post-body ol{padding-left:1.5rem;margin:0 0 1.2rem}
+    .post-body li{margin-bottom:.4rem}
+    .post-body strong{color:var(--text)}
+    .post-body em{font-style:italic}
+    .post-body code{font-family:'Courier New',monospace;font-size:.84rem;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.15);padding:.1rem .35rem;border-radius:3px;color:var(--gold2)}
+    .post-body pre{background:rgba(0,0,0,.45);border:1px solid rgba(201,168,76,.15);border-radius:4px;padding:1.2rem 1.4rem;overflow-x:auto;margin:0 0 1.5rem}
+    .post-body pre code{background:none;border:none;padding:0;font-size:.82rem;line-height:1.45;color:#c9c9c9}
+    .post-body table{width:100%;border-collapse:collapse;margin:0 0 1.5rem;font-size:.86rem}
+    .post-body th{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.06em;color:var(--gold);text-align:left;padding:.6rem .8rem;border-bottom:1px solid rgba(201,168,76,.25)}
+    .post-body td{padding:.5rem .8rem;border-bottom:1px solid rgba(201,168,76,.08)}
+    .post-body tr:nth-child(even) td{background:rgba(201,168,76,.02)}
+    .post-body blockquote{border-left:3px solid var(--gold);padding:.8rem 1.4rem;margin:0 0 1.5rem;background:rgba(201,168,76,.04);border-radius:0 4px 4px 0;font-style:italic}
+    .post-body a{color:var(--gold);text-decoration:none}
+    .post-body a:hover{text-decoration:underline}
+    .post-body figure{margin:1.5rem 0 2rem;text-align:center}
+    .post-body figure img{max-width:100%;border-radius:6px;border:1px solid rgba(201,168,76,.12)}
+    .post-body figcaption{font-size:.75rem;color:var(--text-muted);margin-top:.5rem;font-style:italic}
+    .post-body hr{border:none;border-top:1px solid rgba(201,168,76,.15);margin:2rem 0}
+    .source-box{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.2);border-radius:4px;padding:.9rem 1.2rem;margin:0 0 2rem;font-size:.82rem}
+    .source-box p{margin:0 0 .25rem}
+    .source-box p:last-child{margin:0}
+    .post-footer{margin-top:4rem;padding-top:2.5rem;border-top:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+    .author-card{display:flex;align-items:center;gap:1rem}
+    .author-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(201,168,76,.3)}
+    .author-name{font-family:'Cinzel',serif;font-size:.85rem;font-weight:600;color:var(--text)}
+    .author-creds{font-size:.7rem;color:var(--text-muted);margin-top:.2rem}
+  .share-section{margin-top:3rem;padding:1.5rem 0;border-top:1px solid rgba(201,168,76,.1)}
+.share-label{font-family:'Cinzel',serif;font-size:.75rem;color:var(--text-muted);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.9rem}
+.share-buttons{display:flex;gap:.6rem;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .9rem;border-radius:4px;font-size:.75rem;font-family:'Cinzel',serif;text-decoration:none;cursor:pointer;border:1px solid rgba(201,168,76,.25);background:rgba(201,168,76,.04);color:var(--text-muted);transition:border-color .2s,color .2s,background .2s}
+.share-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.08)}
+.share-btn svg{flex-shrink:0}
+.lb[lang="en"]{display:none}
+html.lang-en .lb[lang="th"]{display:none}
+html.lang-en .lb[lang="en"]{display:block}
+.lang-pill{display:inline-flex;border:1px solid rgba(201,168,76,.3);border-radius:20px;overflow:hidden;font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.08em}
+.lang-pill a{padding:.28rem .6rem;text-decoration:none;color:var(--text-muted);transition:color .15s,background .15s;line-height:1}
+.lang-pill a.active{background:rgba(201,168,76,.18);color:var(--gold);pointer-events:none}
+.lang-pill a:not(.active):hover{background:rgba(201,168,76,.08);color:var(--text)}
+
+  .post-navlinks{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+  .post-navlink{flex:1;min-width:200px;background:var(--surface2);border:1px solid rgba(201,168,76,.13);border-radius:4px;padding:1rem 1.2rem;text-decoration:none;transition:all .25s;display:flex;flex-direction:column;gap:.3rem}
+  .post-navlink:hover{border-color:rgba(201,168,76,.4);transform:translateY(-2px)}
+  .post-navlink.next{text-align:right;align-items:flex-end}
+  .post-navlink-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+  .post-navlink-title{font-size:.85rem;color:var(--gold2);line-height:1.4}
+
+  .toc-toggle{position:fixed;top:6rem;left:1.25rem;z-index:850;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(12,10,8,.85);border:1px solid rgba(201,168,76,.3);color:var(--gold);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:border-color .2s}
+  .toc-toggle:hover{border-color:var(--gold)}
+  .toc-panel{position:fixed;top:9.5rem;left:1.25rem;z-index:849;width:240px;max-height:60vh;overflow-y:auto;background:rgba(12,10,8,.95);border:1px solid rgba(201,168,76,.25);border-radius:6px;padding:1rem;display:none;backdrop-filter:blur(6px)}
+  .toc-panel.open{display:block}
+  .toc-panel-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:.6rem}
+  .toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+  .toc-list a{font-size:.78rem;color:var(--text-muted);text-decoration:none;line-height:1.4;display:block}
+  .toc-list a:hover{color:var(--gold)}
+  @media (max-width:1100px){.toc-toggle,.toc-panel{display:none}}
+  /* Page backdrop: this post's cover art, dimmed so the text stays readable */
+  body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(10,9,14,.55),rgba(10,9,14,.92) 70%),
+               linear-gradient(180deg,rgba(10,9,14,.35) 0%,rgba(10,9,14,.9) 55%,#0a090e 100%),
+               url('../pic/thumb/hogweird.jpg') center top/cover no-repeat;
+    filter:saturate(.9)}
+  /* Readability over the backdrop: larger, brighter text on a soft reading panel */
+  .page .content{max-width:880px;margin:0 auto;padding:2.4rem clamp(1.2rem,4vw,3.2rem) 3rem;
+    background:linear-gradient(180deg,rgba(12,10,16,.78),rgba(12,10,16,.9));border:1px solid rgba(201,168,76,.14);border-radius:14px;
+    box-shadow:0 30px 80px rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .post-body{position:relative;max-width:none;font-size:1.12rem;line-height:1.85;color:#ddd3bd}
+  .post-body strong,.post-body b{color:#f3e7c8}
+  .post-body h2{font-size:1.3rem}
+  .post-body h3{font-size:1.08rem}
+  .post-body code{font-size:.95rem}
+  .post-body pre code{font-size:.92rem}
+  .post-body img{display:block;max-width:100%;height:auto;margin:1.4rem auto;border-radius:8px}
+  .post-title{font-size:clamp(1.5rem,3.6vw,2.4rem)}
+  .post-meta-row{font-size:.88rem}
+  @media (max-width:640px){.page .content{border-radius:0;border-left:0;border-right:0}.post-body{font-size:1.04rem}}
+  .post-body table{display:block;max-width:100%;overflow-x:auto}
+  .post-body a,.post-body code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<canvas id="stars-canvas"></canvas>
+<nav>
+<a class="nav-logo" href="../index.html">Sabastiaz 🪄</a>
+<ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li class="nav-group"><span class="nav-group-btn" tabindex="0">Mastery ▾</span><ul class="nav-drop"><li><a href="../skills.html"><b>Spells</b><small>Certifications</small></a></li><li><a href="../tools.html"><b>Arsenal</b><small>Tools &amp; projects</small></a></li><li><a href="../honor.html"><b>Honours</b><small>Awards &amp; recognition</small></a></li></ul></li><li class="nav-group is-active"><span class="nav-group-btn" tabindex="0">Archives ▾</span><ul class="nav-drop"><li><a href="../writings.html"><b>Tomes</b><small>Blog &amp; research</small></a></li><li><a class="active" href="../trials.html"><b>Trials</b><small>Labs &amp; challenges</small></a></li></ul></li><li><a href="../wowza.html">Wowza</a></li><li><a href="../event.html">Events</a></li><li><a href="../changelog.html">Updates</a></li><li><a href="../contact.html">Owl Post</a></li><li><a href="../book-of-light.html">📖</a></li><li><a href="../cocacola.html">🥤</a></li></ul>
+
+<div class="lang-pill" id="lang-pill">
+<a class="lang-th" href="#">TH</a>
+<a class="lang-en" href="#">EN</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<button class="toc-toggle" id="toc-toggle" aria-label="Table of contents">📜</button>
+<div class="toc-panel" id="toc-panel">
+  <div class="toc-panel-label">✦ Table of Contents ✦</div>
+  <ul class="toc-list" id="toc-list"></ul>
+</div>
+
+<div class="page">
+<div class="content">
+<a class="post-back" href="../trials.html">← Back to Trials</a>
+<div class="post-header">
+<div class="post-cover"><img alt="The Last Serenade" src="../pic/thumb/wtctt-the-last-serenade.jpg"/></div>
+<div class="post-tags">
+<span class="post-tag tag-th">TH</span>
+<span class="post-tag tag-ctf">CTF</span>
+<span class="post-tag tag-lab">Digital Forensics / Audio</span>
+</div>
+<div class="post-meta-row">
+<span>December 25, 2026</span><span class="dot">✦</span><span>6 min read</span>
+</div>
+<h1 class="post-title">The Last Serenade: เฉลยโจทย์ WTCTT2026 หมวด Digital Forensics / Audio (Insane)</h1>
+</div>
+
+<div class="post-body">
+<blockquote><p><strong>ข้อมูลโจทย์</strong></p>
+<ul><li>งาน: Women Thailand Cyber Top Talent 2026 (WTCTT2026)</li><li>หมวด: <strong>Digital Forensics / Audio Forensics</strong> · ระดับ: <strong>Insane</strong> · <strong>500 คะแนน</strong></li><li>ผู้ออกโจทย์: Sabastiaz</li><li>ไฟล์ที่ให้: <code>Lastserenade.wav</code>, <code>session_sheet.txt</code>, <code>README.txt</code></li><li>SHA-256 ของ WAV: <code>be72e98f69bbc8b630ba00e2cdc3ca1750bf61206bac8ba7c96edbad2f30f9df</code></li><li>รูปแบบ flag: <code>WTCTT2026{...}</code></li><li>ข้อมูลและเหตุการณ์ในโจทย์เป็นเรื่องสมมติทั้งหมด</li></ul>
+<p>ใน <code>README.txt</code> และ <code>SHA256SUMS.txt</code> ไฟล์เสียงใช้ชื่อ <code>rehearsal_master.wav</code> เป็นไฟล์เดียวกัน (SHA-256 ตรงกัน)</p></blockquote>
+<h2>เรื่องราวของโจทย์</h2>
+<blockquote><p>มีการค้นพบไฟล์บันทึกเสียงเก่าจากห้องซ้อมดนตรีแห่งหนึ่ง ซึ่งเป็นผลงานที่ถูกเก็บรักษาไว้โดยไม่มีการแก้ไขมาหลายปี</p>
+<p>จากบันทึกการจัดเก็บพบว่าไฟล์ต้นฉบับยังคงรักษาข้อมูลเสียงไว้ครบทั้งสองช่องสัญญาณ ขณะที่ไฟล์ฉบับแปลงสำหรับการใช้งานทั่วไปไม่เคยได้รับการยอมรับจากผู้จัดเก็บ</p>
+<p>นอกจากนี้ ยังมีบันทึกระบุว่าการบันทึกเสียงในช่วงท้ายของผลงานมีการเปลี่ยนแปลงระหว่างการแสดง แต่ไม่มีเอกสารกำกับหรือคำอธิบายเพิ่มเติมหลงเหลืออยู่</p>
+<p>สิ่งที่ได้ยินอาจเป็นเพียงผลงานดนตรีธรรมดา แต่ข้อมูลทั้งหมดที่ถูกบันทึกไว้อาจมีความหมายมากกว่านั้น</p>
+<p>จงตรวจสอบไฟล์ต้นฉบับ และค้นหาสิ่งที่ถูกฝากไว้ในผลงานชิ้นนี้</p></blockquote>
+<p>เนื้อเรื่องใบ้ไว้สองจุด คือ <strong>สองช่องสัญญาณ</strong> และ <strong>การเปลี่ยนแปลงระหว่างการแสดง</strong> ทั้งสองจุดกลายเป็นด่านจริงในขั้นที่ 3 และ 5</p>
+<h2>ภาพรวมการแก้ (Flow)</h2>
+<figure><img alt="Flow ของการแก้ The Last Serenade" loading="lazy" src="../pic/blog/wtctt2026/the-last-serenade/00_flow.webp"/><figcaption>Flow ของการแก้ The Last Serenade</figcaption></figure>
+<table><thead><tr><th>ขั้น</th><th>ได้อะไร</th><th>ใช้ทำอะไรต่อ</th></tr></thead><tbody><tr><td>1. ตรวจ WAV</td><td>stereo, 48 kHz, 16-bit</td><td>รู้ว่าเก็บความถี่ได้ถึง 24 kHz</td></tr><tr><td>2. อ่าน log</td><td>ห้าม mono และจังหวะไม่คงที่</td><td>กำหนดวิธีวิเคราะห์</td></tr><tr><td>3. แยก channel</td><td>สัญญาณผลต่าง <code>S</code></td><td>เห็นสิ่งที่ซ่อนอยู่</td></tr><tr><td>4. Spectrogram</td><td>chirp ขึ้นและลง</td><td>รู้วิธีเข้ารหัส bit</td></tr><tr><td>5. หาขอบ symbol</td><td>ตำแหน่งของ 272 symbols</td><td>ไม่หลงจังหวะช่วงท้าย</td></tr><tr><td>6. อ่านความชัน</td><td>272 bits</td><td>แปลงเป็นข้อความ</td></tr><tr><td>7. ASCII</td><td>ข้อความ 34 ตัวอักษร</td><td>แปลงเป็น flag</td></tr><tr><td>8. Leetspeak</td><td>flag</td><td>คำตอบ</td></tr></tbody></table>
+<h2>เครื่องมือที่ใช้</h2>
+<ul><li><code>ffprobe</code> สำหรับดู metadata</li><li>Audacity หรือ Sonic Visualiser ถ้าต้องการดู spectrogram แบบ GUI</li><li>Python 3 กับ <code>numpy</code> และ <code>scipy</code></li></ul>
+<pre><code>pip install numpy scipy</code></pre>
+<p>โค้ด Python ในแต่ละขั้นใช้ตัวแปรต่อจากขั้นก่อนหน้า ถ้าต้องการรันครั้งเดียวจบ ให้ข้ามไปที่ <a href="#solver-เต็ม">Solver เต็ม</a></p>
+<h2>ขั้นที่ 1: ตรวจไฟล์ WAV</h2>
+<h3>เป้าหมาย</h3>
+<p>รู้คุณสมบัติของสัญญาณก่อนเริ่มวิเคราะห์</p>
+<h3>วิธีทำ</h3>
+<pre><code>ffprobe -hide_banner Lastserenade.wav
+cat session_sheet.txt</code></pre>
+<h3>ผลลัพธ์</h3>
+<figure><img alt="metadata ของ WAV และ session sheet" loading="lazy" src="../pic/blog/wtctt2026/the-last-serenade/01_metadata.webp"/><figcaption>metadata ของ WAV และ session sheet</figcaption></figure>
+<table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Format</td><td>WAV PCM ไม่บีบอัด</td></tr><tr><td>Channels</td><td>2 (stereo)</td></tr><tr><td>Sample rate</td><td>48,000 Hz</td></tr><tr><td>Bit depth</td><td>16-bit</td></tr><tr><td>Sample frames</td><td>1,538,880</td></tr><tr><td>Duration</td><td>32.06 วินาที</td></tr></tbody></table>
+<h3>อ่านผลอย่างไร</h3>
+<ul><li>Sample rate 48 kHz เก็บความถี่ได้ถึง 24 kHz จึงมีที่ว่างเหนือย่านดนตรีให้ซ่อนข้อมูล</li><li>ไฟล์ไม่บีบอัด ข้อมูลย่านสูงจึงยังอยู่ครบ ถ้าแปลงเป็น MP3 ก่อนวิเคราะห์ ย่านนี้อาจเสียหาย</li></ul>
+<h2>ขั้นที่ 2: อ่าน Studio Transfer Log</h2>
+<p><code>session_sheet.txt</code> มีสี่ประโยค และทุกประโยคมีความหมาย:</p>
+<table><thead><tr><th>ข้อความ</th><th>ความหมายต่อการวิเคราะห์</th></tr></thead><tbody><tr><td><code>two channels retained</code></td><td>ข้อมูลอยู่ในความสัมพันธ์ของสองช่อง</td></tr><tr><td><code>Mono compatibility export rejected</code></td><td>การรวมเป็น mono ทำลายข้อมูล</td></tr><tr><td><code>Tempo automation active during final movement</code></td><td>ระยะห่างของสัญญาณไม่คงที่</td></tr><tr><td><code>Cue sheet missing</code></td><td>ไม่มีตารางเวลาให้ ต้องหาจังหวะเอง</td></tr></tbody></table>
+<h2>ขั้นที่ 3: แยก channel</h2>
+<h3>เป้าหมาย</h3>
+<p>ตัดเสียงดนตรีออก ให้เหลือสิ่งที่ต่างกันระหว่างช่องซ้ายกับขวา</p>
+<h3>ทำไมต้องทำ</h3>
+<p>ถ้า <code>M</code> คือเสียงที่สองช่องมีเหมือนกัน และ <code>S</code> คือสัญญาณที่ใส่กลับเฟสกัน:</p>
+<pre><code>L = M + S
+R = M - S
+
+(L + R) / 2 = M      &lt;- mono: S หายไป
+(L - R) / 2 = S      &lt;- ผลต่าง: เหลือแต่ S</code></pre>
+<p>นี่คือเหตุผลที่ mono export ถูกปฏิเสธ เพราะเมื่อรวมสองช่อง สัญญาณที่ซ่อนอยู่จะหักล้างกันเอง</p>
+<h3>วิธีทำ</h3>
+<pre><code>import numpy as np
+from scipy.io import wavfile
+from scipy.signal import butter, hilbert, sosfiltfilt
+
+sr, x = wavfile.read("Lastserenade.wav")
+x = x / 32768
+mono = (x[:, 0] + x[:, 1]) / 2
+side = (x[:, 0] - x[:, 1]) / 2</code></pre>
+<p>ใน Audacity: แยก stereo เป็นสอง mono track, ใช้ Invert กับช่องขวา แล้ว Mix and Render</p>
+<h3>ผลลัพธ์</h3>
+<figure><img alt="Spectrogram ของ mono เทียบกับผลต่างของสองช่อง" loading="lazy" src="../pic/blog/wtctt2026/the-last-serenade/02_mono_vs_side.webp"/><figcaption>Spectrogram ของ mono เทียบกับผลต่างของสองช่อง</figcaption></figure>
+<h3>อ่านผลอย่างไร</h3>
+<ul><li>ภาพบน (mono) เห็นแค่โน้ตดนตรีย่านต่ำ ด้านบนว่างเปล่า</li><li>ภาพล่าง (ผลต่าง) มีสัญญาณชัดเจนที่ย่าน <strong>13-18.6 kHz</strong> ตั้งแต่ประมาณวินาทีที่ 1.1 ถึง 29.9</li><li>วัดพลังงาน (RMS) ย่าน 13.5-19 kHz ได้ 0.0110 ในผลต่าง แต่เหลือ 0.0005 ใน mono ซึ่งเป็นระดับ noise</li><li>ดนตรีไม่ได้หายไปหมดในผลต่าง เพราะเสียงดนตรีสองช่องไม่ได้เท่ากันพอดี แต่อยู่คนละย่านความถี่ จึงกรองออกได้</li></ul>
+<h2>ขั้นที่ 4: ดูรูปแบบใน Spectrogram</h2>
+<h3>เป้าหมาย</h3>
+<p>หาว่าสัญญาณย่านสูงเข้ารหัสข้อมูลแบบไหน</p>
+<h3>ผลลัพธ์</h3>
+<p>ซูม 16 symbols แรก:</p>
+<figure><img alt="chirp 16 ตัวแรกพร้อมค่า bit" loading="lazy" src="../pic/blog/wtctt2026/the-last-serenade/03_chirp_zoom.webp"/><figcaption>chirp 16 ตัวแรกพร้อมค่า bit</figcaption></figure>
+<h3>อ่านผลอย่างไร</h3>
+<p>แต่ละ symbol เป็น <strong>chirp</strong> คือเสียงที่ความถี่ไล่ขึ้นหรือลง:</p>
+<table><thead><tr><th>ลักษณะ</th><th>Bit</th></tr></thead><tbody><tr><td>Rising chirp ความถี่เพิ่มขึ้น</td><td><code>1</code></td></tr><tr><td>Falling chirp ความถี่ลดลง</td><td><code>0</code></td></tr></tbody></table>
+<p>ความถี่เริ่มต้นวนสี่ค่าตามลำดับ symbol แล้วกวาดขึ้นหรือลงประมาณ 1.2 kHz:</p>
+<table><thead><tr><th>Symbol index mod 4</th><th>ความถี่เริ่มต้น</th><th>จบเมื่อเป็น <code>1</code></th><th>จบเมื่อเป็น <code>0</code></th></tr></thead><tbody><tr><td>0</td><td>14,200 Hz</td><td>ประมาณ 15,400 Hz</td><td>ประมาณ 13,000 Hz</td></tr><tr><td>1</td><td>15,250 Hz</td><td>ประมาณ 16,450 Hz</td><td>ประมาณ 14,050 Hz</td></tr><tr><td>2</td><td>16,300 Hz</td><td>ประมาณ 17,500 Hz</td><td>ประมาณ 15,100 Hz</td></tr><tr><td>3</td><td>17,350 Hz</td><td>ประมาณ 18,550 Hz</td><td>ประมาณ 16,150 Hz</td></tr></tbody></table>
+<h3>ทางตัน</h3>
+<ul><li>ใช้ threshold ที่ความถี่เดียวไม่ได้ เพราะความถี่เริ่มต้นเปลี่ยนทุก symbol</li><li>ความถี่เริ่มต้นไม่ใช่ข้อมูล มันวนซ้ำ 4 ค่าเสมอ ข้อมูลอยู่ที่ <strong>ทิศทาง</strong> เท่านั้น</li></ul>
+<h2>ขั้นที่ 5: หาขอบของ symbol และ timing drift</h2>
+<h3>เป้าหมาย</h3>
+<p>หาจุดเริ่มต้นและจุดจบของทุก symbol</p>
+<h3>ทำไมต้องทำ</h3>
+<p>log บอกว่ามี tempo automation ถ้าตัดสัญญาณด้วยช่วงเวลาคงที่ ความคลาดเคลื่อนจะสะสม วิธีที่ปลอดภัยกว่าคือวัดขอบจากสัญญาณจริง เพราะระหว่าง symbol มีช่วงเงียบคั่นอยู่</p>
+<h3>วิธีทำ</h3>
+<pre><code>sos = butter(6, [12500, 19500], "band", fs=sr, output="sos")
+analytic = hilbert(sosfiltfilt(sos, side))
+win = int(0.002 * sr)
+env = np.convolve(np.abs(analytic), np.ones(win) / win, "same")
+
+gate = env &gt; np.percentile(env, 98) * 0.5
+edge = np.diff(gate.astype(int))
+starts, ends = np.where(edge == 1)[0], np.where(edge == -1)[0]
+gaps = np.diff(starts) / sr
+print(len(starts), len(starts) % 8)
+print(f"{gaps[:20].mean() * 1000:.2f} ms -&gt; {gaps[-20:].mean() * 1000:.2f} ms")</code></pre>
+<pre><code>272 0
+105.05 ms -&gt; 107.36 ms</code></pre>
+<figure><img alt="envelope ของ symbol แรก ๆ" loading="lazy" src="../pic/blog/wtctt2026/the-last-serenade/04_envelope.webp"/><figcaption>envelope ของ symbol แรก ๆ</figcaption></figure>
+<h3>อ่านผลอย่างไร</h3>
+<ul><li>ได้ <strong>272 symbols</strong> หารด้วย 8 ลงตัว เท่ากับ 34 bytes เป็นสัญญาณที่ดีว่าตรวจจับได้ครบ</li><li>ระยะห่างเพิ่มขึ้นเรื่อย ๆ ใกล้เคียงกับแบบจำลองที่ใช้ใน decoder ของผู้ออกโจทย์ ซึ่งเริ่มที่ 1.1 วินาที:</li></ul>
+<pre><code>T_i = 0.105 + 0.000009 * i   วินาที</code></pre>
+<p>ต่อ symbol เพิ่มแค่ 9 ไมโครวินาที แต่ผลสะสมไม่น้อยเลย:</p>
+<figure><img alt="timing drift สะสม" loading="lazy" src="../pic/blog/wtctt2026/the-last-serenade/05_timing_drift.webp"/><figcaption>timing drift สะสม</figcaption></figure>
+<p>พอถึง symbol ประมาณที่ 155 จังหวะช้ากว่าตารางคงที่ไปหนึ่ง symbol เต็ม และที่ตัวสุดท้ายช้าไปประมาณ 326 ms</p>
+<h3>ทางตัน</h3>
+<p>ถ้าใช้ช่วงคงที่ 105 ms ช่วงต้นจะอ่านถูก แล้วค่อย ๆ พัง ผลที่ได้จริง (ผิด 98 จาก 272 bits):</p>
+<pre><code>b'phase_reves7%\x92UK\xf6\xaf\xf6\xb4\xb9\xb9\xa4\xa0v\xf7\xfb[\xdd\x8bH\xd9\xad\xce'</code></pre>
+<p>ถ้าเจอข้อความที่ขึ้นต้นอ่านออกแต่ท้ายเป็นขยะ ให้สงสัย timing ก่อนสงสัยวิธีถอดรหัส</p>
+<h2>ขั้นที่ 6: อ่านความชันเป็น bits</h2>
+<h3>เป้าหมาย</h3>
+<p>ตัดสินว่าแต่ละ symbol ขึ้นหรือลง</p>
+<h3>วิธีทำ</h3>
+<p>หาความถี่ ณ ขณะใดขณะหนึ่ง (instantaneous frequency) จาก phase แล้วลากเส้นตรงผ่านแต่ละ symbol เครื่องหมายของความชันคือค่า bit:</p>
+<pre><code>freq = np.diff(np.unwrap(np.angle(analytic))) * sr / (2 * np.pi)
+trim = int(0.006 * sr)
+slopes = []
+for a, b in zip(starts, ends):
+    f = freq[a + trim:b - trim]
+    slopes.append(np.polyfit(np.arange(len(f)) / sr, f, 1)[0])
+bits = "".join("1" if s &gt; 0 else "0" for s in slopes)
+print(bits[:40])
+print(f"{np.abs(slopes).min():.0f} - {np.abs(slopes).max():.0f} Hz/s")</code></pre>
+<pre><code>0111000001101000011000010111001101100101
+17970 - 18030 Hz/s</code></pre>
+<h3>อ่านผลอย่างไร</h3>
+<p>ขนาดความชันของทั้ง 272 symbols อยู่ใกล้ 18,000 Hz/s เท่ากันหมด ต่างกันแค่เครื่องหมาย จึงไม่มี bit ไหนที่ก้ำกึ่ง</p>
+<h2>ขั้นที่ 7: แปลง bits เป็นข้อความ</h2>
+<h3>วิธีทำ</h3>
+<p>จัดกลุ่มละ 8 bits โดย bit แรกเป็น MSB แล้วแปลงเป็น ASCII:</p>
+<pre><code>text = bytes(int(bits[i:i + 8], 2) for i in range(0, len(bits), 8)).decode()
+print(text)</code></pre>
+<h3>ผลลัพธ์</h3>
+<figure><img alt="272 bits แปลงเป็น 34 ตัวอักษร" loading="lazy" src="../pic/blog/wtctt2026/the-last-serenade/06_bits_ascii.webp"/><figcaption>272 bits แปลงเป็น 34 ตัวอักษร</figcaption></figure>
+<pre><code>phase_reveals_the_missing_movement</code></pre>
+<p>ข้อความนี้ยืนยันแนวคิดของโจทย์ในตัวเอง: <strong>phase</strong> คือกุญแจที่เผยท่อนเพลงที่หายไป</p>
+<h2>ขั้นที่ 8: แปลงเป็น Leetspeak</h2>
+<p>flag ของโจทย์นี้ใช้ข้อความที่แปลงเป็น leetspeak ตามตาราง:</p>
+<table><thead><tr><th>ตัวอักษร</th><th>a</th><th>e</th><th>i</th><th>o</th><th>s</th><th>t</th><th>g</th></tr></thead><tbody><tr><td>แทนด้วย</td><td>4</td><td>3</td><td>1</td><td>0</td><td>5</td><td>7</td><td>6</td></tr></tbody></table>
+<pre><code>leet = text.translate(str.maketrans("aeiostg", "4310576"))
+print("WTCTT2026{" + leet + "}")</code></pre>
+<p>ตารางนี้มาจากเฉลยของผู้ออกโจทย์ ไม่ได้ซ่อนอยู่ในไฟล์เสียง</p>
+<figure><img alt="ผลรัน solver และ flag" loading="lazy" src="../pic/blog/wtctt2026/the-last-serenade/07_flag.webp"/><figcaption>ผลรัน solver และ flag</figcaption></figure>
+<h2>Solver เต็ม</h2>
+<p>บันทึกเป็น <code>solve.py</code> ไว้ในโฟลเดอร์เดียวกับ <code>Lastserenade.wav</code> ตัวนี้วัดจังหวะจากสัญญาณเอง จึงไม่ต้องรู้ความยาวข้อความหรือสูตร timing ล่วงหน้า:</p>
+<pre><code>#!/usr/bin/env python3
+"""The Last Serenade solver.  pip install numpy scipy"""
+import sys
+
+import numpy as np
+from scipy.io import wavfile
+from scipy.signal import butter, hilbert, sosfiltfilt
+
+sr, x = wavfile.read(sys.argv[1] if len(sys.argv) &gt; 1 else "Lastserenade.wav")
+x = x / 32768
+side = (x[:, 0] - x[:, 1]) / 2                       # S = (L - R) / 2
+
+# 1) เหลือเฉพาะย่านของ chirp แล้วหา envelope
+sos = butter(6, [12500, 19500], "band", fs=sr, output="sos")
+analytic = hilbert(sosfiltfilt(sos, side))
+win = int(0.002 * sr)
+env = np.convolve(np.abs(analytic), np.ones(win) / win, "same")
+
+# 2) หาจุดเริ่มและจบของทุก symbol จากสัญญาณจริง ไม่ต้องรู้ timing ล่วงหน้า
+gate = env &gt; np.percentile(env, 98) * 0.5
+edge = np.diff(gate.astype(int))
+starts, ends = np.where(edge == 1)[0], np.where(edge == -1)[0]
+gaps = np.diff(starts) / sr
+print(f"[+] symbols  : {len(starts)} ({len(starts) // 8} bytes)")
+print(f"[+] interval : {gaps[:20].mean() * 1000:.2f} ms -&gt; {gaps[-20:].mean() * 1000:.2f} ms")
+
+# 3) ความชันของความถี่: ขึ้น = 1, ลง = 0
+freq = np.diff(np.unwrap(np.angle(analytic))) * sr / (2 * np.pi)
+trim = int(0.006 * sr)                               # ตัดขอบ symbol ทิ้ง
+slopes = []
+for a, b in zip(starts, ends):
+    f = freq[a + trim:b - trim]
+    slopes.append(np.polyfit(np.arange(len(f)) / sr, f, 1)[0])
+bits = "".join("1" if s &gt; 0 else "0" for s in slopes)
+
+# 4) 8 bits ต่อ 1 ตัวอักษร (MSB first)
+text = bytes(int(bits[i:i + 8], 2) for i in range(0, len(bits), 8)).decode()
+print(f"[+] message  : {text}")
+leet = text.translate(str.maketrans("aeiostg", "4310576"))
+print(f"[+] flag     : WTCTT2026{{{leet}}}")</code></pre>
+<pre><code>python3 solve.py Lastserenade.wav</code></pre>
+<h2>Flag</h2>
+<pre><code>WTCTT2026{ph453_r3v34l5_7h3_m1551n6_m0v3m3n7}</code></pre>
+<h2>ลองวิธีอื่นแล้วเป็นอย่างไร</h2>
+<p>ผลทดสอบจริงด้วย decoder แบบกำหนด timing ตามสูตรในขั้นที่ 5:</p>
+<table><thead><tr><th>สัญญาณที่ใช้</th><th>Timing</th><th>Bits ที่ผิด</th><th>ผล</th></tr></thead><tbody><tr><td>ผลต่าง <code>L - R</code></td><td>ตามสูตร drift</td><td>0 / 272</td><td>อ่านได้ครบ</td></tr><tr><td>ช่องซ้ายอย่างเดียว</td><td>ตามสูตร drift</td><td>0 / 272</td><td>อ่านได้ครบ</td></tr><tr><td>ช่องขวาอย่างเดียว</td><td>ตามสูตร drift</td><td>0 / 272</td><td>อ่านได้ครบ</td></tr><tr><td>Mono</td><td>ตามสูตร drift</td><td>149 / 272</td><td>ไม่ต่างจากเดาสุ่ม</td></tr><tr><td>ผลต่าง <code>L - R</code></td><td>คงที่ 105 ms</td><td>98 / 272</td><td>อ่านได้แค่ช่วงต้น</td></tr></tbody></table>
+<p>ช่องเดียวก็ถอดได้ เพราะ chirp อยู่คนละย่านกับดนตรี การหาผลต่างช่วยให้มองเห็นชัดขึ้น แต่สิ่งที่ห้ามทำจริง ๆ คือ<strong>รวมเป็น mono</strong></p>
+<h2>บทเรียน</h2>
+<ul><li><strong>อย่าแปลงหลักฐานก่อนวิเคราะห์</strong> การแปลงเป็น mono ที่ดูไม่มีพิษภัยลบข้อความทั้งหมดได้</li><li><strong>ดูผลต่างของสองช่องเสมอ</strong> เมื่อได้ไฟล์ stereo ให้ลอง <code>L - R</code> คู่กับ spectrogram เต็มย่าน</li><li><strong>วัดจังหวะจากสัญญาณ อย่าเดา</strong> ความคลาดเคลื่อน 9 ไมโครวินาทีต่อ symbol สะสมจนเลื่อนไปสาม symbol</li><li><strong>ใช้ตัวเลขตรวจงานตัวเอง</strong> จำนวน symbol ที่หารด้วย 8 ลงตัวและความชันที่เท่ากันหมด บอกว่าตรวจจับถูกก่อนจะเห็นข้อความ</li></ul>
+</div>
+
+<div class="share-section">
+<span class="share-label">แชร์บทความนี้</span>
+<div class="share-buttons">
+<a class="share-btn share-x" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.733-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          X / Twitter
+        </a>
+<a class="share-btn share-li" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
+          LinkedIn
+        </a>
+<a class="share-btn share-fb" href="#" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="14" viewbox="0 0 24 24" width="14"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
+          Facebook
+        </a>
+<button class="share-btn share-copy" onclick="copyLink(this)">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><rect height="13" rx="2" ry="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+<span>Copy Link</span>
+</button>
+</div>
+</div>
+<div class="post-footer">
+<div class="author-card">
+<img alt="Sabastiaz" class="author-avatar" src="../pic/Sabastiaz_Sly.png"/>
+<div>
+<div class="author-name">Sabastiaz</div>
+<div class="author-creds">Red Team Sorcerer | OSEP | OSCP | CAPE | CPTS | CRTO | C-ADPenX | Tenable.VM Specialist | Tenable Guardian Thailand</div>
+</div>
+</div>
+<div class="post-navlinks">
+<a class="post-navlink prev" href="ghost-operator-wtctt-2026.html"><span class="post-navlink-label">← Previous</span><span class="post-navlink-title">Ghost Operator</span></a>
+<a class="post-navlink next" href="inkwell-wtctt-2026.html"><span class="post-navlink-label">Next →</span><span class="post-navlink-title">inkwell v2</span></a>
+</div>
+<a class="post-back" href="../trials.html">← Back to Trials</a>
+</div>
+</div>
+</div>
+<footer class="gfoot">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap" rel="stylesheet"/>
+<div class="gf-scroll">
+<svg aria-hidden="true" class="gf-rope" viewbox="0 0 200 120"><path d="M70 60 C 40 20, 10 30, 0 10"></path><path d="M70 64 C 45 70, 20 100, 0 112"></path><path d="M78 56 C 100 10, 130 4, 150 0"></path></svg>
+<svg aria-hidden="true" class="gf-wax" viewbox="0 0 120 132">
+<defs><radialgradient cx="38%" cy="32%" id="gfw" r="75%"><stop offset="0" stop-color="#c2283a"></stop><stop offset=".55" stop-color="#7d0f1e"></stop><stop offset="1" stop-color="#4a0510"></stop></radialgradient>
+<lineargradient id="gfg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6dc93"></stop><stop offset="1" stop-color="#b88a35"></stop></lineargradient></defs>
+<path d="M60 4c9 0 13 6 21 7s14 3 18 11 9 12 10 20-1 14 2 22-3 15-8 21-9 11-17 13c-4 1-5 6-5 12s-3 9-5 9-4-4-4-9 0-9-4-9c-6 0-10 4-12 9-1 4-3 7-5 6s-2-6-1-10 0-8-5-10c-7-3-12-8-15-15S9 69 10 61 6 47 11 39s6-14 13-19S36 12 43 9 51 4 60 4z" fill="url(#gfw)"></path>
+<circle cx="60" cy="58" fill="none" opacity=".55" r="37" stroke="#3d040c" stroke-width="3"></circle>
+<circle cx="60" cy="58" fill="#8f1424" r="33" stroke="#c1424f" stroke-opacity=".35"></circle>
+<g fill="url(#gfg)"><ellipse cx="53.5" cy="82.1" rx="4.4" ry="1.9" transform="rotate(195 53.5 82.1)"></ellipse><ellipse cx="45.7" cy="78.5" rx="4.4" ry="1.9" transform="rotate(215 45.7 78.5)"></ellipse><ellipse cx="39.5" cy="72.3" rx="4.4" ry="1.9" transform="rotate(235 39.5 72.3)"></ellipse><ellipse cx="35.9" cy="64.5" rx="4.4" ry="1.9" transform="rotate(255 35.9 64.5)"></ellipse><ellipse cx="35.1" cy="55.8" rx="4.4" ry="1.9" transform="rotate(275 35.1 55.8)"></ellipse><ellipse cx="37.3" cy="47.4" rx="4.4" ry="1.9" transform="rotate(295 37.3 47.4)"></ellipse><ellipse cx="42.3" cy="40.3" rx="4.4" ry="1.9" transform="rotate(315 42.3 40.3)"></ellipse> <ellipse cx="66.5" cy="82.1" rx="4.4" ry="1.9" transform="rotate(-15 66.5 82.1)"></ellipse><ellipse cx="74.3" cy="78.5" rx="4.4" ry="1.9" transform="rotate(-35 74.3 78.5)"></ellipse><ellipse cx="80.5" cy="72.3" rx="4.4" ry="1.9" transform="rotate(-55 80.5 72.3)"></ellipse><ellipse cx="84.1" cy="64.5" rx="4.4" ry="1.9" transform="rotate(-75 84.1 64.5)"></ellipse><ellipse cx="84.9" cy="55.8" rx="4.4" ry="1.9" transform="rotate(-95 84.9 55.8)"></ellipse><ellipse cx="82.7" cy="47.4" rx="4.4" ry="1.9" transform="rotate(-115 82.7 47.4)"></ellipse><ellipse cx="77.7" cy="40.3" rx="4.4" ry="1.9" transform="rotate(-135 77.7 40.3)"></ellipse></g>
+<path d="M60 27l2 5 5 0-4 3 2 5-5-3-5 3 2-5-4-3 5 0z" fill="url(#gfg)"></path>
+<text fill="url(#gfg)" font-family="Cinzel, serif" font-size="32" font-weight="700" text-anchor="middle" x="60" y="74">S</text>
+</svg>
+<svg aria-hidden="true" class="gf-crest2" viewbox="0 0 120 120">
+<g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M38 22h44v34c0 20-12 32-22 38-10-6-22-18-22-38z"></path><path d="M43 27h34v29c0 16-9 26-17 31-8-5-17-15-17-31z" stroke-width=".9"></path>
+<path d="M30 34c-12 18-8 44 14 60M90 34c12 18 8 44-14 60"></path><path d="M40 98h40l-4 8H44z"></path></g>
+<g fill="currentColor"><ellipse cx="46.3" cy="97.6" rx="4.4" ry="1.9" transform="rotate(200 46.3 97.6)"></ellipse><ellipse cx="34.3" cy="90.6" rx="4.4" ry="1.9" transform="rotate(220 34.3 90.6)"></ellipse><ellipse cx="25.4" cy="80.0" rx="4.4" ry="1.9" transform="rotate(240 25.4 80.0)"></ellipse><ellipse cx="20.6" cy="66.9" rx="4.4" ry="1.9" transform="rotate(260 20.6 66.9)"></ellipse><ellipse cx="20.6" cy="53.1" rx="4.4" ry="1.9" transform="rotate(280 20.6 53.1)"></ellipse><ellipse cx="73.7" cy="97.6" rx="4.4" ry="1.9" transform="rotate(-20 73.7 97.6)"></ellipse><ellipse cx="85.7" cy="90.6" rx="4.4" ry="1.9" transform="rotate(-40 85.7 90.6)"></ellipse><ellipse cx="94.6" cy="80.0" rx="4.4" ry="1.9" transform="rotate(-60 94.6 80.0)"></ellipse><ellipse cx="99.4" cy="66.9" rx="4.4" ry="1.9" transform="rotate(-80 99.4 66.9)"></ellipse><ellipse cx="99.4" cy="53.1" rx="4.4" ry="1.9" transform="rotate(-100 99.4 53.1)"></ellipse></g>
+<text fill="currentColor" font-family="Cinzel, serif" font-size="26" font-weight="700" text-anchor="middle" x="60" y="68">S</text>
+</svg>
+<div class="gf-scroll-k">✦ Sealed by the hand of ✦</div><div class="gf-sig">Sabastiaz<svg aria-hidden="true" class="gf-swoosh" preserveaspectratio="none" viewbox="0 0 400 30"><path d="M2 22 C 80 30, 160 4, 250 14 S 360 18, 398 6"></path></svg></div>
+<div class="gf-real">Ratthapong Sommanus</div>
+<div class="gf-roles">Red Team Sorcerer · Cybersecurity Assessment Specialist · Founder of Wowza Group</div></div>
+<div class="gf-main">
+<div class="gf-brand"><div aria-hidden="true" class="gf-crest"><span>S</span></div>
+<div><div class="gf-name">Sabastiaz</div><div class="gf-rn">Ratthapong Sommanus</div>
+<p class="gf-quote">“Where curiosity becomes knowledge, and knowledge becomes power.”</p>
+<ul class="gf-roles2"><li>🛡️ Red Team Sorcerer</li><li>📜 Cybersecurity Assessment Specialist</li><li>👥 Founder of Wowza Group</li></ul></div></div>
+<div class="gf-links"><div class="gf-col"><h4><span>🪄</span>The Wizard</h4><ul><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../skills.html">Spells (Certifications)</a></li><li><a href="../honor.html">Honours (Awards)</a></li></ul></div><div class="gf-col"><h4><span>📚</span>The Archives</h4><ul><li><a href="../tools.html">Arsenal (Tools)</a></li><li><a href="../trials.html">Trials (Labs &amp; Challenges)</a></li><li><a href="../writings.html">Tomes (Blog &amp; Research)</a></li><li><a href="../changelog.html">Updates (Changelog)</a></li></ul></div><div class="gf-col"><h4><span>🏰</span>The World</h4><ul><li><a href="../wowza.html">WOWZA (Community)</a></li><li><a href="../event.html">Events</a></li><li><a href="../book-of-light.html">The Book of Light</a></li><li><a href="../cocacola.html">Coca-Cola Shrine 🥤</a></li></ul></div><div class="gf-col"><h4><span>✉️</span>Owl Post</h4><ul><li><a href="../contact.html">Contact</a></li><li><a href="https://www.linkedin.com/in/ratthapong-sommanus-465b661b2/" rel="noopener" target="_blank">LinkedIn ↗</a></li><li><a href="https://github.com/Sabastiaz" rel="noopener" target="_blank">GitHub ↗</a></li><li><a href="https://medium.com/@sabastiaz" rel="noopener" target="_blank">Medium ↗</a></li><li><a href="https://facebook.com/sabastian.fhantomhive" rel="noopener" target="_blank">Facebook ↗</a></li></ul></div></div>
+<div class="gf-socrow"><a aria-label="Email" class="gf-soc" href="mailto:ratthapong_c@hotmail.com">✉️</a><a aria-label="LinkedIn" class="gf-soc" href="https://www.linkedin.com/in/ratthapong-sommanus-465b661b2/" rel="noopener" target="_blank">in</a><a aria-label="GitHub" class="gf-soc" href="https://github.com/Sabastiaz" rel="noopener" target="_blank">🐙</a><a aria-label="Medium" class="gf-soc" href="https://medium.com/@sabastiaz" rel="noopener" target="_blank">M</a><a aria-label="Facebook" class="gf-soc" href="https://facebook.com/sabastian.fhantomhive" rel="noopener" target="_blank">f</a></div>
+<div class="gf-base">© 2026 Sabastiaz. All rights reserved.<b>✦ Mischief Managed ✦</b></div>
+</div></footer>
+<script src="../stars.js"></script>
+<script src="../notif.js"></script>
+<script>
+  const ham = document.getElementById('nav-hamburger');
+  const ul  = document.querySelector('.nav-links');
+  if (ham) ham.addEventListener('click', () => {
+    const open = ham.getAttribute('aria-expanded') === 'true';
+    ham.setAttribute('aria-expanded', String(!open));
+    ul.classList.toggle('open', !open);
+  });
+</script>
+<script>
+(function(){
+  var u=encodeURIComponent(location.href);
+  var t=encodeURIComponent(document.title);
+  var x=document.querySelector('.share-x');
+  var li=document.querySelector('.share-li');
+  var fb=document.querySelector('.share-fb');
+  if(x)x.href='https://twitter.com/intent/tweet?url='+u+'&text='+t;
+  if(li)li.href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
+  if(fb)fb.href='https://www.facebook.com/sharer/sharer.php?u='+u;
+})();
+function copyLink(btn){
+  navigator.clipboard.writeText(location.href).then(function(){
+    var span=btn.querySelector('span');
+    span.textContent='✓ Copied!';
+    btn.style.color='var(--gold)';
+    btn.style.borderColor='var(--gold)';
+    setTimeout(function(){span.textContent='Copy Link';btn.style.color='';btn.style.borderColor='';},2000);
+  });
+}
+</script>
+<script>
+(function(){
+  var pill=document.getElementById('lang-pill');
+  if(!pill)return;
+  var m=document.documentElement.className.match(/lang-(\w+)/);
+  var lang=m?m[1]:'th';
+  function set(l){
+    document.documentElement.classList.remove('lang-th','lang-en');
+    document.documentElement.classList.add('lang-'+l);
+    localStorage.setItem('siteLang',l);
+    pill.querySelector('.lang-th').classList.toggle('active',l==='th');
+    pill.querySelector('.lang-en').classList.toggle('active',l==='en');
+  }
+  pill.querySelector('.lang-th').addEventListener('click',function(e){e.preventDefault();set('th');});
+  pill.querySelector('.lang-en').addEventListener('click',function(e){e.preventDefault();set('en');});
+  set(lang);
+})();
+</script>
+
+<script>
+(function(){
+  var toggle=document.getElementById('toc-toggle');
+  var panel=document.getElementById('toc-panel');
+  var list=document.getElementById('toc-list');
+  if(!toggle||!panel||!list)return;
+  toggle.addEventListener('click',function(){panel.classList.toggle('open');});
+
+  function build(){
+    var lang=document.documentElement.className.match(/lang-(\w+)/);
+    lang=lang?lang[1]:'th';
+    var body=document.querySelector('.post-body.lb[lang="'+lang+'"]');
+    list.innerHTML='';
+    if(!body)return;
+    var heads=body.querySelectorAll('h2');
+    heads.forEach(function(h){
+      var id=h.id;
+      var li=document.createElement('li');
+      var a=document.createElement('a');
+      a.href='#'+id;
+      a.textContent=h.textContent;
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+        panel.classList.remove('open');
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  }
+  build();
+  new MutationObserver(build).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<script>
+(function(){
+  var btn=document.getElementById('back-to-top');
+  window.addEventListener('scroll',function(){btn.classList.toggle('visible',window.scrollY>300);},{passive:true});
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+<script data-goatcounter="https://sabastiaz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

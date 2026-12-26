@@ -730,11 +730,12 @@
   var SPEED = 22;
   var AXIS = 52;
   var IMAGES = [
+    'pic/thumb/rustpotato-1.jpg', 'pic/thumb/oswe-guide.jpg',
     'pic/thumb/Godpotato.jpg', 'pic/thumb/achievement-2025.jpg', 'pic/thumb/brain-body-3.jpg',
     'pic/thumb/cpts.jpg', 'pic/thumb/crta.jpg', 'pic/thumb/ctf-fun.jpg', 'pic/thumb/ctfhalf.jpg',
     'pic/thumb/hackscam.jpg', 'pic/thumb/halo2025.jpg', 'pic/thumb/impostor-mountain.jpg',
     'pic/thumb/keng.jpg', 'pic/thumb/mssql-domain.jpg', 'pic/thumb/oscp-guide.jpg',
-    'pic/thumb/oscp.jpg', 'pic/thumb/osep.jpg', 'pic/thumb/rustpotato-1.jpg',
+    'pic/thumb/oscp.jpg', 'pic/thumb/osep.jpg',
     'pic/thumb/singapore.jpg', 'pic/thumb/sliver-1-startup.jpg', 'pic/thumb/summit2025.jpg',
     'pic/thumb/tctt2025.jpg', 'pic/thumb/tenablecert.jpg'
   ];
@@ -777,9 +778,9 @@
     scene.appendChild(layer);
     wrap.appendChild(scene);
 
-    [right, left].forEach(function(name) {
+    [right, left].forEach(function(name, side) {
       for (var i = 0; i < CARDS; i++) {
-        var img = IMAGES[i % IMAGES.length];
+        var img = IMAGES[(i + side * CARDS) % IMAGES.length];
         var card = document.createElement('div');
         card.className = 'ish-card';
         card.style.left = '50%';

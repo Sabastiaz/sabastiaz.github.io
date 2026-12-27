@@ -314,8 +314,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: .38;
-      filter: saturate(.7) sepia(.35);
+      opacity: .2;
+      filter: saturate(.5) sepia(.35) brightness(.8);
       transition: opacity .45s ease, filter .45s ease;
     }
     .shelf-book::before, .shelf-book::after {
@@ -336,14 +336,17 @@
       z-index: 2;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
+      padding-top: 4px;
       writing-mode: vertical-rl;
-      font-family: 'Cinzel', serif;
-      font-size: .62rem;
-      letter-spacing: .08em;
+      font-family: 'Cinzel', 'Sukhumvit Set', 'Noto Sans Thai', 'Leelawadee UI', Tahoma, serif;
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .05em;
       line-height: 1.15;
-      color: var(--gold2, #e8c96a);
-      text-shadow: 0 1px 3px rgba(0,0,0,.9);
+      color: #fbe9b7;
+      background: linear-gradient(90deg, transparent 8%, rgba(8,5,12,.78) 28%, rgba(8,5,12,.78) 72%, transparent 92%);
+      text-shadow: 0 0 2px #000, 0 1px 3px #000;
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;

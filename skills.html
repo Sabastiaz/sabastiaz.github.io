@@ -324,129 +324,6 @@
       .track-list { grid-template-columns: 1fr; }
       .stats-row  { flex-direction: column; }
     }
-    .shelf-wrap {
-      position: relative;
-      margin-top: 1.75rem;
-      padding: 2.2rem 1.25rem 0;
-      border: 1px solid rgba(201,168,76,0.2);
-      border-radius: 6px;
-      background:
-        radial-gradient(ellipse 60% 80% at 50% 0%, rgba(201,168,76,0.07), transparent 70%),
-        linear-gradient(180deg, rgba(20,14,26,0.6), rgba(12,9,16,0.9));
-      overflow: hidden;
-    }
-    .shelf-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      height: 250px;
-      padding: 0 1rem;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(201,168,76,0.35) transparent;
-      scroll-behavior: smooth;
-    }
-    .shelf-book {
-      --h: 210px;
-      --hue: 30;
-      position: relative;
-      flex: 0 0 auto;
-      width: 46px;
-      height: calc(var(--h) * var(--s, 1));
-      border-radius: 3px 3px 1px 1px;
-      overflow: hidden;
-      text-decoration: none;
-      background: hsl(var(--hue) 45% 16%);
-      box-shadow: inset 3px 0 0 rgba(255,255,255,0.06), inset -4px 0 6px rgba(0,0,0,0.55), 0 6px 10px rgba(0,0,0,0.5);
-      transition: width .45s cubic-bezier(.2,.8,.2,1), height .45s cubic-bezier(.2,.8,.2,1), transform .3s ease, box-shadow .3s ease;
-      outline: none;
-    }
-    .shelf-book:first-child { margin-left: auto; }
-    .shelf-book:last-child { margin-right: auto; }
-    .shelf-book img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: .38;
-      filter: saturate(.7) sepia(.35);
-      transition: opacity .45s ease, filter .45s ease;
-    }
-    .shelf-book::before, .shelf-book::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold, #c9a84c), transparent);
-      opacity: .75;
-      z-index: 2;
-      transition: opacity .3s ease;
-    }
-    .shelf-book::before { top: 14px; box-shadow: 0 5px 0 -0.5px rgba(201,168,76,.45); }
-    .shelf-book::after  { bottom: 14px; box-shadow: 0 -5px 0 -0.5px rgba(201,168,76,.45); }
-    .shelf-spine {
-      position: absolute;
-      inset: 26px 0;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      writing-mode: vertical-rl;
-      font-family: 'Cinzel', serif;
-      font-size: .62rem;
-      letter-spacing: .08em;
-      line-height: 1.15;
-      color: var(--gold2, #e8c96a);
-      text-shadow: 0 1px 3px rgba(0,0,0,.9);
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      transition: opacity .25s ease;
-    }
-    .shelf-book:hover, .shelf-book:focus-visible, .shelf-book.open {
-      width: 315px;
-      height: calc(210px * var(--s, 1));
-      transform: translateY(-8px);
-      box-shadow: 0 0 26px rgba(201,168,76,.28), 0 14px 22px rgba(0,0,0,.6);
-    }
-    .shelf-book:hover img, .shelf-book:focus-visible img, .shelf-book.open img { opacity: 1; filter: none; }
-    .shelf-book:hover .shelf-spine, .shelf-book:focus-visible .shelf-spine, .shelf-book.open .shelf-spine,
-    .shelf-book:hover::before, .shelf-book:focus-visible::before, .shelf-book.open::before,
-    .shelf-book:hover::after, .shelf-book:focus-visible::after, .shelf-book.open::after { opacity: 0; }
-    .shelf-plank {
-      height: 18px;
-      margin: 0 -1.25rem;
-      background: linear-gradient(180deg, #5a3a1c 0%, #3d2611 45%, #24160a 100%);
-      border-top: 1px solid rgba(232,201,106,.35);
-      box-shadow: 0 10px 22px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.06);
-    }
-    .shelf-hint {
-      font-family: 'Cinzel', serif;
-      font-size: .62rem;
-      letter-spacing: .25em;
-      text-transform: uppercase;
-      color: var(--text-muted, #8a7f99);
-      margin: .9rem 0 0;
-    }
-    @media (max-width: 600px) {
-      .shelf-row { height: 220px; }
-      .shelf-book { --s: .86; width: 40px; }
-      .shelf-book:hover, .shelf-book:focus-visible, .shelf-book.open { width: 270px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .shelf-book, .shelf-book img { transition: none; }
-    }
-    .spell-shelf { margin: 2.5rem 0 1rem; text-align: center; }
-    .spell-shelf .shelf-book.soon { opacity: .55; outline: 1px dashed rgba(201,168,76,.55); outline-offset: -3px; }
-    .spell-shelf .shelf-book img { object-fit: contain; background: #0d0a12; padding: 6px; }
-    .spell-shelf .shelf-book:not(:hover):not(:focus-visible):not(.open) img { object-fit: cover; padding: 0; opacity: .14; }
-    .spell-shelf .shelf-spine b { font-size: .78rem; letter-spacing: .12em; margin-bottom: .5rem; color: #fff1c9; }
-    .spell-shelf .shelf-spine { gap: .35rem; justify-content: flex-start; }
-    .spell-shelf .shelf-spine b { flex: 0 0 auto; margin-bottom: 0; }
-    .spell-shelf .shelf-spine i { font-style: normal; flex: 1 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; opacity: .85; }
-    .cert-card.shelf-flash { box-shadow: 0 0 0 2px var(--gold2, #e8c96a), 0 0 30px rgba(232,201,106,.45) !important; transition: box-shadow .4s ease; }
   </style>
 <link href="nav.css?v=1797574476" rel="stylesheet"/>
 <link href="arcane.css?v=1798360000" rel="stylesheet"/>
@@ -488,11 +365,6 @@
 <span class="stat-pill-num">4+</span>
 <div class="stat-pill-label">Years of Dark Arts</div>
 </div>
-</div>
-<div class="spell-shelf fade-up" id="spell-shelf">
-<div class="page-rune">✦ The Spell Shelf ✦</div>
-<div class="shelf-wrap"><div class="shelf-row" role="list"></div><div class="shelf-plank" aria-hidden="true"></div></div>
-<p class="shelf-hint">Hover a spine to read the seal · click to jump to it</p>
 </div><div class="chapter-chips"><a href="#ch-1">Offensive Security</a><a href="#ch-2">Advanced Active Directory &amp; Red Team</a><a href="#ch-3">Red Team Operator Tracks - Hack The Box</a><a href="#ch-4">Enterprise &amp; Foundational</a></div>
 <!-- ── I. Offensive Security ── -->
 <div class="cert-section fade-up" id="ch-1">
@@ -801,57 +673,6 @@
 <div class="gf-socrow"><a aria-label="Email" class="gf-soc" href="mailto:ratthapong_c@hotmail.com">✉️</a><a aria-label="LinkedIn" class="gf-soc" href="https://www.linkedin.com/in/ratthapong-sommanus-465b661b2/" rel="noopener" target="_blank">in</a><a aria-label="GitHub" class="gf-soc" href="https://github.com/Sabastiaz" rel="noopener" target="_blank">🐙</a><a aria-label="Medium" class="gf-soc" href="https://medium.com/@sabastiaz" rel="noopener" target="_blank">M</a><a aria-label="Facebook" class="gf-soc" href="https://facebook.com/sabastian.fhantomhive" rel="noopener" target="_blank">f</a></div>
 <div class="gf-base">© 2026 Sabastiaz. All rights reserved.<b>✦ Mischief Managed ✦</b></div>
 </div></footer>
-<script>
-(function(){
-  // Spell Shelf: each certificate card becomes a spine; open shows the seal, click jumps to the card.
-  var HUE = { 'OffSec': 150, 'Hack The Box': 95, 'EC-Council': 215, 'Tenable': 195, 'TryHackMe': 0, 'Zero-Point Security': 268 };
-  var row = document.querySelector('#spell-shelf .shelf-row');
-  if (!row) return;
-  var coarse = window.matchMedia && matchMedia('(hover: none)').matches;
-  [].slice.call(document.querySelectorAll('.cert-card')).forEach(function(card, i) {
-    var nameEl = card.querySelector('.cert-name');
-    var img0 = card.querySelector('img');
-    if (!nameEl || !img0) return;
-    var name = nameEl.textContent.trim();
-    var m = name.match(/\(([^)]+)\)\s*$/);
-    var abbr = m ? m[1] : '';
-    var full = m ? name.slice(0, m.index).trim() : name;
-    var issuer = ((card.querySelector('.cert-issuer') || {}).textContent || '').trim();
-    card.id = card.id || 'seal-' + i;
-    var a = document.createElement('a');
-    a.className = 'shelf-book' + (card.classList.contains('coming-soon') ? ' soon' : '');
-    a.href = '#' + card.id;
-    a.setAttribute('role', 'listitem');
-    a.setAttribute('aria-label', name);
-    a.style.setProperty('--hue', issuer in HUE ? HUE[issuer] : 30 + i * 41 % 300);
-    a.style.setProperty('--h', (178 + ((i * 37) % 5) * 8) + 'px');
-    var img = document.createElement('img');
-    img.src = img0.getAttribute('src');
-    img.alt = '';
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    var sp = document.createElement('span');
-    sp.className = 'shelf-spine';
-    if (abbr) { var b = document.createElement('b'); b.textContent = abbr; sp.appendChild(b); }
-    var fi = document.createElement('i'); fi.textContent = full; sp.appendChild(fi);
-    a.appendChild(img);
-    a.appendChild(sp);
-    a.addEventListener('click', function(e) {
-      e.preventDefault();
-      if (coarse && !a.classList.contains('open')) {
-        [].forEach.call(row.querySelectorAll('.shelf-book.open'), function(x) { x.classList.remove('open'); });
-        a.classList.add('open');
-        setTimeout(function() { a.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }, 120);
-        return;
-      }
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      card.classList.add('shelf-flash');
-      setTimeout(function() { card.classList.remove('shelf-flash'); }, 1600);
-    });
-    row.appendChild(a);
-  });
-})();
-</script>
 <script src="stars.js"></script>
 <script src="notif.js"></script>
 <button aria-label="Back to top" id="back-to-top">↑</button>

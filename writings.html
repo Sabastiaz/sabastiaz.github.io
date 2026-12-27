@@ -419,6 +419,14 @@
       .bookcase::before { grid-column: 1 / -1; }
       .bookcase .shelf-wrap + .shelf-wrap { margin-top: 0; }
     }
+    /* Bookcase is the browser: hide the old browse UI, keep only search */
+    .pg-writings .bk-row, .pg-writings .tm-hero, .pg-writings .tm-browse-h,
+    .pg-writings .tm-topics-h, .pg-writings .filter-bar { display: none !important; }
+    .pg-writings .content:not(.is-searching) .tomes-grid { display: none !important; }
+    .pg-writings .tm-browse { margin-top: 0 !important; }
+    .shelf-book.search-miss { opacity: .12; filter: grayscale(1); }
+    .tome-search-empty { display: none; text-align: center; color: var(--text-muted, #8a7f99); font-style: italic; margin: 1rem 0 0; }
+    .content.is-searching .tome-search-empty.on { display: block; }
   </style>
 <link href="nav.css?v=1797574476" rel="stylesheet"/>
 <link href="arcane.css?v=1798360000" rel="stylesheet"/>
@@ -896,6 +904,12 @@
   btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 })();
 </script>
+<script>(function(){var q=document.querySelector('.tome-search'),ct=document.querySelector('.content');if(!q||!ct)return;
+var empty=document.createElement('p');empty.className='tome-search-empty';empty.textContent='No tome matches that incantation.';
+var g=document.querySelector('.tomes-grid');if(g)g.parentNode.insertBefore(empty,g);
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();ct.classList.toggle('is-searching',!!v);
+[].forEach.call(document.querySelectorAll('#tome-shelf .shelf-book'),function(b){b.classList.toggle('search-miss',!!v&&(b.getAttribute('aria-label')||'').toLowerCase().indexOf(v)<0);});
+var hits=[].filter.call(document.querySelectorAll('.tome-card'),function(c){return c.textContent.toLowerCase().indexOf(v)>-1;}).length;empty.classList.toggle('on',!!v&&!hits);});})();</script>
 <script async="" data-goatcounter="https://sabastiaz.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 <script>(function(){var q=document.querySelector('.tome-search');if(!q)return;
       q.addEventListener('input',function(){var v=q.value.toLowerCase();document.querySelectorAll('.tome-card').forEach(function(c){

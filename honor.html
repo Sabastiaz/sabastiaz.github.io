@@ -274,6 +274,14 @@
       .pg-honor .trophy-card:first-child > .trophy-photo { position: relative; height: auto !important; min-height: 380px; max-height: 480px; }
       .pg-honor .trophy-card:first-child > .trophy-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     }
+    /* featured trophy on mobile: shorter photo, cropped to the trophy */
+    @media (max-width: 960px) {
+      .pg-honor .trophy-card:first-child > .trophy-photo { height: 220px !important; }
+      .pg-honor .trophy-card:first-child > .trophy-photo img { object-fit: cover; object-position: center 80%; }
+      .pg-honor .trophy-card:first-child .trophy-title { font-size: 1.05rem; }
+      .pg-honor .trophy-card:first-child .trophy-desc { font-size: .84rem; }
+      .pg-honor .trophy-card:first-child .trophy-icon { font-size: 2rem; margin-bottom: .6rem; height: auto; }
+    }
 </style>
 <link href="nav.css?v=1797574476" rel="stylesheet">
 <link href="arcane.css?v=1798360000" rel="stylesheet">

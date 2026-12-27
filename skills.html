@@ -322,7 +322,10 @@
     @media (max-width: 768px) {
       .cert-grid  { grid-template-columns: 1fr; }
       .track-list { grid-template-columns: 1fr; }
-      .stats-row  { flex-direction: column; }
+      .stats-row  { flex-wrap: nowrap; gap: .5rem; margin-bottom: 2rem; }
+      .stat-pill  { min-width: 0; padding: .7rem .3rem; }
+      .stat-pill-num { font-size: 1.35rem; }
+      .stat-pill-label { font-size: .5rem; letter-spacing: .06em !important; line-height: 1.3; }
     }
   </style>
 <link href="nav.css?v=1797574476" rel="stylesheet"/>

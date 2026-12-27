@@ -225,6 +225,125 @@
     .arc { height: 220px; }
     .trophies { grid-template-columns: 1fr; }
   }
+    .shelf-wrap {
+      position: relative;
+      margin-top: 1.75rem;
+      padding: 2.2rem 1.25rem 0;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 6px;
+      background:
+        radial-gradient(ellipse 60% 80% at 50% 0%, rgba(201,168,76,0.07), transparent 70%),
+        linear-gradient(180deg, rgba(20,14,26,0.6), rgba(12,9,16,0.9));
+      overflow: hidden;
+    }
+    .shelf-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 250px;
+      padding: 0 1rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(201,168,76,0.35) transparent;
+      scroll-behavior: smooth;
+    }
+    .shelf-book {
+      --h: 210px;
+      --hue: 30;
+      position: relative;
+      flex: 0 0 auto;
+      width: 46px;
+      height: calc(var(--h) * var(--s, 1));
+      border-radius: 3px 3px 1px 1px;
+      overflow: hidden;
+      text-decoration: none;
+      background: hsl(var(--hue) 45% 16%);
+      box-shadow: inset 3px 0 0 rgba(255,255,255,0.06), inset -4px 0 6px rgba(0,0,0,0.55), 0 6px 10px rgba(0,0,0,0.5);
+      transition: width .45s cubic-bezier(.2,.8,.2,1), height .45s cubic-bezier(.2,.8,.2,1), transform .3s ease, box-shadow .3s ease;
+      outline: none;
+    }
+    .shelf-book:first-child { margin-left: auto; }
+    .shelf-book:last-child { margin-right: auto; }
+    .shelf-book img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .38;
+      filter: saturate(.7) sepia(.35);
+      transition: opacity .45s ease, filter .45s ease;
+    }
+    .shelf-book::before, .shelf-book::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold, #c9a84c), transparent);
+      opacity: .75;
+      z-index: 2;
+      transition: opacity .3s ease;
+    }
+    .shelf-book::before { top: 14px; box-shadow: 0 5px 0 -0.5px rgba(201,168,76,.45); }
+    .shelf-book::after  { bottom: 14px; box-shadow: 0 -5px 0 -0.5px rgba(201,168,76,.45); }
+    .shelf-spine {
+      position: absolute;
+      inset: 26px 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      font-family: 'Cinzel', serif;
+      font-size: .62rem;
+      letter-spacing: .08em;
+      line-height: 1.15;
+      color: var(--gold2, #e8c96a);
+      text-shadow: 0 1px 3px rgba(0,0,0,.9);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      transition: opacity .25s ease;
+    }
+    .shelf-book:hover, .shelf-book:focus-visible, .shelf-book.open {
+      width: 315px;
+      height: calc(210px * var(--s, 1));
+      transform: translateY(-8px);
+      box-shadow: 0 0 26px rgba(201,168,76,.28), 0 14px 22px rgba(0,0,0,.6);
+    }
+    .shelf-book:hover img, .shelf-book:focus-visible img, .shelf-book.open img { opacity: 1; filter: none; }
+    .shelf-book:hover .shelf-spine, .shelf-book:focus-visible .shelf-spine, .shelf-book.open .shelf-spine,
+    .shelf-book:hover::before, .shelf-book:focus-visible::before, .shelf-book.open::before,
+    .shelf-book:hover::after, .shelf-book:focus-visible::after, .shelf-book.open::after { opacity: 0; }
+    .shelf-plank {
+      height: 18px;
+      margin: 0 -1.25rem;
+      background: linear-gradient(180deg, #5a3a1c 0%, #3d2611 45%, #24160a 100%);
+      border-top: 1px solid rgba(232,201,106,.35);
+      box-shadow: 0 10px 22px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.06);
+    }
+    .shelf-hint {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--text-dim, #8a7f99);
+      margin: .9rem 0 0;
+    }
+    @media (max-width: 600px) {
+      .shelf-row { height: 220px; }
+      .shelf-book { --s: .86; width: 40px; }
+      .shelf-book:hover, .shelf-book:focus-visible, .shelf-book.open { width: 270px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shelf-book, .shelf-book img { transition: none; }
+    }
+    .shelf-sec { margin-top: .5rem; }
+    .shelf-sec > .shelf-wrap, .shelf-sec > .shelf-foot { margin-left: clamp(1rem, 3vw, 3.5rem); margin-right: clamp(1rem, 3vw, 3.5rem); }
+    .shelf-more { display: inline-block; margin-top: .9rem; font-family: 'Cinzel', serif; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold2); text-decoration: none; }
+    .shelf-more:hover { text-shadow: 0 0 12px rgba(233,201,127,.6); }
+    .shelf-foot { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
 </style>
 <link href="nav.css?v=1797574476" rel="stylesheet"/>
 <meta content="Sabastiaz (Ratthapong Sommanus) - Red Team Sorcerer, Penetration Tester, Offensive Security Specialist, Founder of Wowza Group. OSEP, OSCP, CRTO, CPTS, CEH certified. Tenable Guardian of Thailand. CVE-2025-48878 discoverer." name="description"/><meta content="Sabastiaz, Ratthapong Sommanus, Red Team, Penetration Testing, OSEP, OSCP, CRTO, CPTS, CEH, Offensive Security, Wowza Group, Cybersecurity, CVE, Tenable Guardian, Active Directory, Bigfish Enterprise, Bug Bounty, Thailand" name="keywords"/><meta content="Ratthapong Sommanus (Sabastiaz)" name="author"/><meta content="index, follow" name="robots"/><meta content="#1a1008" name="theme-color"/><meta content="dark" name="color-scheme"/><meta content="website" property="og:type"/><meta content="Sabastiaz - Red Team Sorcerer" property="og:site_name"/><meta content="https://sabastiaz.lol/" property="og:url"/><link href="https://sabastiaz.lol/" rel="canonical"/><meta content="Sabastiaz | Red Team Sorcerer" property="og:title"/><meta content="Penetration Tester, Offensive Security Specialist &amp; Founder of Wowza Group. Tenable Guardian of Thailand." property="og:description"/><meta content="https://sabastiaz.lol/pic/Sabastiaz_Sly.png" property="og:image"/><meta content="th_TH" property="og:locale"/><meta content="summary_large_image" name="twitter:card"/><meta content="Sabastiaz | Red Team Sorcerer" name="twitter:title"/><meta content="Red Team Specialist, OSEP/OSCP/CRTO/CPTS certified. Founder of Wowza Group. Tenable Guardian of Thailand." name="twitter:description"/><meta content="https://sabastiaz.lol/pic/Sabastiaz_Sly.png" name="twitter:image"/><link href="pic/Sabastiaz_Sly.png" rel="apple-touch-icon"/><link href="/feed.xml" rel="alternate" title="Sabastiaz · Red Team Sorcerer" type="application/rss+xml"/><link href="favicon.ico?v=6" rel="icon" type="image/x-icon"/><link href="favicon-32.png?v=6" rel="icon" sizes="32x32" type="image/png"/><link href="favicon-16.png?v=6" rel="icon" sizes="16x16" type="image/png"/><link href="pic/Sabastiaz_Sly.png" rel="apple-touch-icon" sizes="180x180"/></head>
@@ -275,6 +394,11 @@
 <a class="arc" href="honor.html"><img alt="" src="pic/tenable-ctf-podium.jpg"/><div class="arc-body"><div class="arc-title">Honours</div><div class="arc-desc">Awards &amp; milestones</div><span class="arc-go">›</span></div></a>
 <a class="arc" href="wowza.html"><img alt="" src="pic/wowza4k.jpg"/><div class="arc-body"><div class="arc-title">Wowza</div><div class="arc-desc">The guild &amp; security community</div><span class="arc-go">›</span></div></a>
 </div>
+<section class="shelf-sec" id="library" aria-label="The Library">
+<h2 class="sec-h">The Library</h2>
+<div class="shelf-wrap"><div class="shelf-row" role="list"></div><div class="shelf-plank" aria-hidden="true"></div></div>
+<div class="shelf-foot"><p class="shelf-hint">Hover a spine to draw the tome · tap twice on mobile</p><a class="shelf-more" href="writings.html">Open the full library →</a></div>
+</section>
 <h2 class="sec-h">Latest from the Grimoire</h2>
 <div class="split">
 <div class="panel">
@@ -290,7 +414,7 @@
 <div class="sub">Authored challenges · STDIO CTF · WTCTT</div>
 <div class="trophies">
 <div class="trophy">🧙<b>17</b><small>Challenges authored</small></div>
-<div class="trophy">📜<b>24</b><small>Published tomes</small></div>
+<div class="trophy">📜<b>25</b><small>Published tomes</small></div>
 <div class="trophy">🔮<b>1</b><small>CVE discovered</small></div>
 </div>
 <div class="seals-h">Seals of Mastery</div>
@@ -345,6 +469,55 @@
 (function(){ /* hero portrait slideshow, same order and pace as the live home page */
   var s = document.querySelectorAll('.hero-art .ha'); if (s.length < 2) return; var i = 0;
   setInterval(function(){ s[i].classList.remove('on'); i = (i + 1) % s.length; s[i].classList.add('on'); }, 4500);
+})();
+</script>
+<script>
+(function(){
+  // The Library: spines pulled live from the Tomes page, newest first.
+  var MAX = 12;
+  var HUES = [352, 28, 145, 220, 268, 40, 190, 8];
+  var sec = document.getElementById('library');
+  var row = sec && sec.querySelector('.shelf-row');
+  if (!row || !window.fetch || !window.DOMParser) { if (sec) sec.hidden = true; return; }
+  var coarse = window.matchMedia && matchMedia('(hover: none)').matches;
+  fetch('writings.html').then(function(r) { if (!r.ok) throw 0; return r.text(); }).then(function(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var cards = [].slice.call(doc.querySelectorAll('a.tome-card[href]')).filter(function(c) {
+      return c.querySelector('.tome-thumb img');
+    }).slice(0, MAX);
+    if (!cards.length) throw 0;
+    cards.forEach(function(c, i) {
+      var title = ((c.querySelector('.tome-title') || {}).textContent || '').trim();
+      var a = document.createElement('a');
+      a.className = 'shelf-book';
+      a.href = c.getAttribute('href');
+      a.setAttribute('role', 'listitem');
+      a.setAttribute('aria-label', title);
+      a.style.setProperty('--hue', HUES[i % HUES.length]);
+      a.style.setProperty('--h', (178 + ((i * 37) % 5) * 8) + 'px');
+      var img = document.createElement('img');
+      img.src = c.querySelector('.tome-thumb img').getAttribute('src');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      var sp = document.createElement('span');
+      sp.className = 'shelf-spine';
+      sp.textContent = title;
+      a.appendChild(img);
+      a.appendChild(sp);
+      if (coarse) {
+        a.addEventListener('click', function(e) {
+          if (!a.classList.contains('open')) {
+            e.preventDefault();
+            [].forEach.call(row.querySelectorAll('.shelf-book.open'), function(b) { b.classList.remove('open'); });
+            a.classList.add('open');
+            setTimeout(function() { a.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }, 120);
+          }
+        });
+      }
+      row.appendChild(a);
+    });
+  }).catch(function() { sec.hidden = true; });
 })();
 </script>
 <script src="nav.js"></script>

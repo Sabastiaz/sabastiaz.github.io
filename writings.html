@@ -268,120 +268,6 @@
       margin-top: 4rem;
       text-align: center;
     }
-    .shelf-wrap {
-      position: relative;
-      margin-top: 1.75rem;
-      padding: 2.2rem 1.25rem 0;
-      border: 1px solid rgba(201,168,76,0.2);
-      border-radius: 6px;
-      background:
-        radial-gradient(ellipse 60% 80% at 50% 0%, rgba(201,168,76,0.07), transparent 70%),
-        linear-gradient(180deg, rgba(20,14,26,0.6), rgba(12,9,16,0.9));
-      overflow: hidden;
-    }
-    .shelf-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      height: 250px;
-      padding: 0 1rem;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(201,168,76,0.35) transparent;
-      scroll-behavior: smooth;
-    }
-    .shelf-book {
-      --h: 210px;
-      --hue: 30;
-      position: relative;
-      flex: 0 0 auto;
-      width: 46px;
-      height: calc(var(--h) * var(--s, 1));
-      border-radius: 3px 3px 1px 1px;
-      overflow: hidden;
-      text-decoration: none;
-      background: hsl(var(--hue) 45% 16%);
-      box-shadow: inset 3px 0 0 rgba(255,255,255,0.06), inset -4px 0 6px rgba(0,0,0,0.55), 0 6px 10px rgba(0,0,0,0.5);
-      transition: width .45s cubic-bezier(.2,.8,.2,1), height .45s cubic-bezier(.2,.8,.2,1), transform .3s ease, box-shadow .3s ease;
-      outline: none;
-    }
-    .shelf-book:first-child { margin-left: auto; }
-    .shelf-book:last-child { margin-right: auto; }
-    .shelf-book img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: .38;
-      filter: saturate(.7) sepia(.35);
-      transition: opacity .45s ease, filter .45s ease;
-    }
-    .shelf-book::before, .shelf-book::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold, #c9a84c), transparent);
-      opacity: .75;
-      z-index: 2;
-      transition: opacity .3s ease;
-    }
-    .shelf-book::before { top: 14px; box-shadow: 0 5px 0 -0.5px rgba(201,168,76,.45); }
-    .shelf-book::after  { bottom: 14px; box-shadow: 0 -5px 0 -0.5px rgba(201,168,76,.45); }
-    .shelf-spine {
-      position: absolute;
-      inset: 26px 0;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      writing-mode: vertical-rl;
-      font-family: 'Cinzel', serif;
-      font-size: .62rem;
-      letter-spacing: .08em;
-      line-height: 1.15;
-      color: var(--gold2, #e8c96a);
-      text-shadow: 0 1px 3px rgba(0,0,0,.9);
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      transition: opacity .25s ease;
-    }
-    .shelf-book:hover, .shelf-book:focus-visible, .shelf-book.open {
-      width: 315px;
-      height: calc(210px * var(--s, 1));
-      transform: translateY(-8px);
-      box-shadow: 0 0 26px rgba(201,168,76,.28), 0 14px 22px rgba(0,0,0,.6);
-    }
-    .shelf-book:hover img, .shelf-book:focus-visible img, .shelf-book.open img { opacity: 1; filter: none; }
-    .shelf-book:hover .shelf-spine, .shelf-book:focus-visible .shelf-spine, .shelf-book.open .shelf-spine,
-    .shelf-book:hover::before, .shelf-book:focus-visible::before, .shelf-book.open::before,
-    .shelf-book:hover::after, .shelf-book:focus-visible::after, .shelf-book.open::after { opacity: 0; }
-    .shelf-plank {
-      height: 18px;
-      margin: 0 -1.25rem;
-      background: linear-gradient(180deg, #5a3a1c 0%, #3d2611 45%, #24160a 100%);
-      border-top: 1px solid rgba(232,201,106,.35);
-      box-shadow: 0 10px 22px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.06);
-    }
-    .shelf-hint {
-      font-family: 'Cinzel', serif;
-      font-size: .62rem;
-      letter-spacing: .25em;
-      text-transform: uppercase;
-      color: var(--text-muted, #8a7f99);
-      margin: .9rem 0 0;
-    }
-    @media (max-width: 600px) {
-      .shelf-row { height: 220px; }
-      .shelf-book { --s: .86; width: 40px; }
-      .shelf-book:hover, .shelf-book:focus-visible, .shelf-book.open { width: 270px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .shelf-book, .shelf-book img { transition: none; }
-    }
   </style>
 <link href="nav.css?v=1797574476" rel="stylesheet"/>
 <link href="arcane.css?v=1798360000" rel="stylesheet"/>
@@ -717,11 +603,6 @@
 <div class="tome-arrow">Read Scroll →</div>
 </a>
 </div>
-<div class="tome-gallery-section fade-up">
-<div class="page-rune">✦ A Glimpse of the Archive ✦</div>
-<div class="shelf-wrap" id="tome-shelf"><div class="shelf-row" role="list"></div><div class="shelf-plank" aria-hidden="true"></div></div>
-<p class="shelf-hint">Hover a spine to draw the tome · tap twice on mobile</p>
-</div>
 <div class="fade-up" style="text-align:center; margin-top: 3rem;">
 <a class="btn-magic" href="contact.html">Send Owl Post →</a>
 </div>
@@ -786,57 +667,6 @@
   var btn=document.getElementById('back-to-top');
   window.addEventListener('scroll',function(){btn.classList.toggle('visible',window.scrollY>300);},{passive:true});
   btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
-})();
-</script>
-<script>
-(function(){
-  // Bookshelf: every hosted tome becomes a spine; hover (or first tap) draws it out.
-  var MAX = 22;
-  var HUES = [352, 28, 145, 220, 268, 40, 190, 8];
-  function init() {
-    var row = document.querySelector('#tome-shelf .shelf-row');
-    if (!row) return;
-    var cards = [].slice.call(document.querySelectorAll('a.tome-card[href]')).filter(function(c) {
-      return c.querySelector('.tome-thumb img');
-    }).slice(0, MAX);
-    var coarse = window.matchMedia && matchMedia('(hover: none)').matches;
-    cards.forEach(function(c, i) {
-      var title = (c.querySelector('.tome-title') || {}).textContent || '';
-      var a = document.createElement('a');
-      a.className = 'shelf-book';
-      a.href = c.getAttribute('href');
-      a.setAttribute('role', 'listitem');
-      a.setAttribute('aria-label', title.trim());
-      a.style.setProperty('--hue', HUES[i % HUES.length]);
-      a.style.setProperty('--h', (178 + ((i * 37) % 5) * 8) + 'px');
-      var img = document.createElement('img');
-      img.src = c.querySelector('.tome-thumb img').getAttribute('src');
-      img.alt = '';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      var sp = document.createElement('span');
-      sp.className = 'shelf-spine';
-      sp.textContent = title.trim();
-      a.appendChild(img);
-      a.appendChild(sp);
-      if (coarse) {
-        a.addEventListener('click', function(e) {
-          if (!a.classList.contains('open')) {
-            e.preventDefault();
-            [].forEach.call(row.querySelectorAll('.shelf-book.open'), function(b) { b.classList.remove('open'); });
-            a.classList.add('open');
-            setTimeout(function() { a.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }, 120);
-          }
-        });
-      }
-      row.appendChild(a);
-    });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
 })();
 </script>
 <script async="" data-goatcounter="https://sabastiaz.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>

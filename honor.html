@@ -257,6 +257,18 @@
     @media (max-width: 768px) {
       .trophy-grid { grid-template-columns: 1fr; }
     }
+    /* ── CTF section ── */
+    .section-divider {
+      display: flex; align-items: center; gap: 1rem;
+      margin: 2.5rem 0 1.5rem;
+    }
+    .section-divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.25)); }
+    .section-divider-line.r { background: linear-gradient(90deg, rgba(201,168,76,0.25), transparent); }
+    .section-divider-label {
+      font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold); opacity: 0.7; white-space: nowrap;
+    }
+
   </style>
 <link href="nav.css?v=1797574476" rel="stylesheet">
 <link href="arcane.css?v=1798360000" rel="stylesheet">
@@ -410,6 +422,15 @@
 </div>
 </div>
 </div>
+<!-- ── CTF Competitions ── -->
+<div class="section-divider fade-up">
+<div class="section-divider-line"></div>
+<div class="section-divider-label">⚔ CTF Competitions</div>
+<div class="section-divider-line r"></div>
+</div>
+<div class="ctf-board fade-up">
+<p class="ctf-sub">Podium finishes</p><div class="ctf-podium"><div class="ctfp gold"><div class="ctfp-num">1<sup>st</sup></div><div class="ctfp-name">Tenable Exposure Management CTF 2026 (Thailand Edition)</div><div class="ctfp-place">1st Place</div></div><div class="ctfp gold"><div class="ctfp-num">1<sup>st</sup></div><div class="ctfp-name">Hackloween CTF 2025</div><div class="ctfp-place">1st Place</div></div><div class="ctfp silver"><div class="ctfp-num">2<sup>nd</sup></div><div class="ctfp-name">Bloody Xmas 2024 CTF</div><div class="ctfp-place">2nd Place</div></div><div class="ctfp silver"><div class="ctfp-num">2<sup>nd</sup></div><div class="ctfp-name">Hackloween CTF 2024</div><div class="ctfp-place">2nd Place</div></div></div>
+<p class="ctf-sub">Ranked finishes</p><ol class="ctf-ladder"><li><span class="ctfl-num">#4</span><span class="ctfl-name">Thailand Cyber Top Talent 2026 (Open Final)</span></li><li><span class="ctfl-num">#10</span><span class="ctfl-name">Tenable APJ Guardian Summit 2026 CTF</span></li><li><span class="ctfl-num">#14</span><span class="ctfl-name">Thailand Cyber Top Talent 2025</span></li><li><span class="ctfl-num">#16</span><span class="ctfl-name">Range Village DEFCON SG 1 Active Directory Lab CTF</span></li><li><span class="ctfl-num">#28</span><span class="ctfl-name">Holmes CTF 2025</span></li></ol></div>
 <div class="fade-up" style="text-align:center; margin-top:3.5rem;">
 <a class="btn-magic" href="contact.html">Send Owl Post →</a>
 </div>

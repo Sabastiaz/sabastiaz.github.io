@@ -561,9 +561,9 @@ body { --accent: var(--gold); }
   border-color: var(--accent) !important; box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 30%, transparent), 0 10px 30px rgba(0,0,0,.5) !important;
 }
 
-/* undo sheet-era squeezes */
-.pg-honor .trophy-grid { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+/* undo sheet-era squeezes (desktop only; mobile stays 1 column) */
 @media (min-width: 960px) {
+  .pg-honor .trophy-grid { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
   .pg-wowza .wowza-banner { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr) !important; }
   .pg-wowza .wowza-banner > * { grid-column: 2 !important; }
   .pg-wowza .wowza-banner > .wowza-team-img { grid-column: 1 !important; grid-row: 1 / span 5 !important; min-height: 360px !important; max-height: none; }

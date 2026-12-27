@@ -268,6 +268,157 @@
       margin-top: 4rem;
       text-align: center;
     }
+    .shelf-wrap {
+      position: relative;
+      margin-top: 1.75rem;
+      padding: 2.2rem 1.25rem 0;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 6px;
+      background:
+        radial-gradient(ellipse 60% 80% at 50% 0%, rgba(201,168,76,0.07), transparent 70%),
+        linear-gradient(180deg, rgba(20,14,26,0.6), rgba(12,9,16,0.9));
+      overflow: hidden;
+    }
+    .shelf-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 250px;
+      padding: 0 1rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(201,168,76,0.35) transparent;
+      scroll-behavior: smooth;
+    }
+    .shelf-book {
+      --h: 210px;
+      --hue: 30;
+      position: relative;
+      flex: 0 0 auto;
+      width: 46px;
+      height: calc(var(--h) * var(--s, 1));
+      border-radius: 3px 3px 1px 1px;
+      overflow: hidden;
+      text-decoration: none;
+      background: hsl(var(--hue) 45% 16%);
+      box-shadow: inset 3px 0 0 rgba(255,255,255,0.06), inset -4px 0 6px rgba(0,0,0,0.55), 0 6px 10px rgba(0,0,0,0.5);
+      transition: width .45s cubic-bezier(.2,.8,.2,1), height .45s cubic-bezier(.2,.8,.2,1), transform .3s ease, box-shadow .3s ease;
+      outline: none;
+    }
+    .shelf-book:first-child { margin-left: auto; }
+    .shelf-book:last-child { margin-right: auto; }
+    .shelf-book img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .38;
+      filter: saturate(.7) sepia(.35);
+      transition: opacity .45s ease, filter .45s ease;
+    }
+    .shelf-book::before, .shelf-book::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold, #c9a84c), transparent);
+      opacity: .75;
+      z-index: 2;
+      transition: opacity .3s ease;
+    }
+    .shelf-book::before { top: 14px; box-shadow: 0 5px 0 -0.5px rgba(201,168,76,.45); }
+    .shelf-book::after  { bottom: 14px; box-shadow: 0 -5px 0 -0.5px rgba(201,168,76,.45); }
+    .shelf-spine {
+      position: absolute;
+      inset: 26px 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      font-family: 'Cinzel', serif;
+      font-size: .62rem;
+      letter-spacing: .08em;
+      line-height: 1.15;
+      color: var(--gold2, #e8c96a);
+      text-shadow: 0 1px 3px rgba(0,0,0,.9);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      transition: opacity .25s ease;
+    }
+    .shelf-book:hover, .shelf-book:focus-visible, .shelf-book.open {
+      width: 315px;
+      height: calc(210px * var(--s, 1));
+      transform: translateY(-8px);
+      box-shadow: 0 0 26px rgba(201,168,76,.28), 0 14px 22px rgba(0,0,0,.6);
+    }
+    .shelf-book:hover img, .shelf-book:focus-visible img, .shelf-book.open img { opacity: 1; filter: none; }
+    .shelf-book:hover .shelf-spine, .shelf-book:focus-visible .shelf-spine, .shelf-book.open .shelf-spine,
+    .shelf-book:hover::before, .shelf-book:focus-visible::before, .shelf-book.open::before,
+    .shelf-book:hover::after, .shelf-book:focus-visible::after, .shelf-book.open::after { opacity: 0; }
+    .shelf-plank {
+      height: 18px;
+      margin: 0 -1.25rem;
+      background: linear-gradient(180deg, #5a3a1c 0%, #3d2611 45%, #24160a 100%);
+      border-top: 1px solid rgba(232,201,106,.35);
+      box-shadow: 0 10px 22px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.06);
+    }
+    .shelf-hint {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--text-muted, #8a7f99);
+      margin: .9rem 0 0;
+    }
+    @media (max-width: 600px) {
+      .shelf-row { height: 220px; }
+      .shelf-book { --s: .86; width: 40px; }
+      .shelf-book:hover, .shelf-book:focus-visible, .shelf-book.open { width: 270px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shelf-book, .shelf-book img { transition: none; }
+    }
+    .tome-shelf { margin: 0 0 2.5rem; text-align: center; }
+    .bookcase {
+      position: relative;
+      padding: 1.1rem 1.1rem 0;
+      border-radius: 8px 8px 4px 4px;
+      background: linear-gradient(180deg, #2a1a0d, #1b1008);
+      border: 1px solid rgba(232,201,106,.25);
+      box-shadow: inset 0 0 0 6px #24160a, inset 0 0 0 7px rgba(232,201,106,.18), 0 18px 40px rgba(0,0,0,.6);
+    }
+    .bookcase::before {
+      content: '✦ The Tome Bookcase ✦';
+      display: block;
+      margin: -.2rem auto .9rem;
+      width: max-content;
+      padding: .3rem 1.2rem;
+      font-family: 'Cinzel', serif; font-size: .66rem; letter-spacing: .3em; text-transform: uppercase;
+      color: #2a1a0d;
+      background: linear-gradient(180deg, #f0d58a, #b88a3a);
+      border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.6);
+    }
+    .bookcase .shelf-wrap { margin-top: 0; border: 0; border-radius: 0; padding-top: 1.4rem; background: linear-gradient(180deg, #0f0a14, #150e1b); box-shadow: inset 0 10px 18px rgba(0,0,0,.7); }
+    .bookcase .shelf-wrap + .shelf-wrap { margin-top: .9rem; }
+    .bookcase .shelf-row { height: 236px; }
+    .shelf-label {
+      position: absolute; top: .45rem; left: 1rem; z-index: 3;
+      font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase;
+      color: #2a1a0d; background: linear-gradient(180deg, #e9cf86, #a9802f);
+      padding: .18rem .7rem; border-radius: 2px; box-shadow: 0 1px 4px rgba(0,0,0,.6);
+    }
+    .shelf-label small { font-size: .9em; opacity: .7; margin-left: .4rem; letter-spacing: .1em; }
+    @media (max-width: 600px) { .bookcase { padding: .8rem .6rem 0; } .bookcase .shelf-row { height: 206px; } }
+    @media (min-width: 960px) {
+      .bookcase { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; row-gap: .9rem; }
+      .bookcase::before { grid-column: 1 / -1; }
+      .bookcase .shelf-wrap + .shelf-wrap { margin-top: 0; }
+    }
   </style>
 <link href="nav.css?v=1797574476" rel="stylesheet"/>
 <link href="arcane.css?v=1798360000" rel="stylesheet"/>
@@ -291,6 +442,10 @@
 </div>
 </div>
 <div class="content">
+<div class="tome-shelf fade-up" id="tome-shelf">
+<div class="bookcase" aria-label="Tome bookcase"></div>
+<p class="shelf-hint">Hover a spine to draw the tome · tap twice on mobile</p>
+</div>
 <!-- Stats -->
 <div class="bk-row"><button class="bk bk-gold" data-f="all" type="button"><span class="bk-ic">📚</span><b>All Scrolls</b><small>The complete library</small><em>25 scrolls</em></button><button class="bk bk-crimson" data-f="cert" type="button"><span class="bk-ic">🎓</span><b>Certification</b><small>Exam journeys &amp; reviews</small><em>8 scrolls</em></button><button class="bk bk-violet" data-f="lab" type="button"><span class="bk-ic">🗝️</span><b>Lab &amp; Pentest</b><small>Labs, attack paths &amp; tooling</small><em>6 scrolls</em></button><button class="bk bk-navy" data-f="ctf" type="button"><span class="bk-ic">🏆</span><b>CTF</b><small>Write-ups &amp; challenges</small><em>5 scrolls</em></button><button class="bk bk-emerald" data-f="life" type="button"><span class="bk-ic">🪶</span><b>Life &amp; Journey</b><small>Reflections &amp; travels</small><em>6 scrolls</em></button></div><div class="tm-hero"><a class="feat-tome" href="blog/cve-2026-132566.html"><span class="ft-ribbon">✦ Featured Tome</span><span aria-hidden="true" class="ft-wax">S</span><div class="ft-img"><img alt="CVE-2026-132566: Windows Kerberos Pre-Auth RCE บน Domain Controller" loading="lazy" src="pic/thumb/cve-2026-132566.jpg"/></div>
 <div class="ft-body"><div class="ft-title">CVE-2026-132566: Windows Kerberos Pre-Auth RCE บน Domain Controller</div>
@@ -659,6 +814,78 @@
       });
     });
   });
+</script>
+<script>
+(function(){
+  // Tome Bookcase: one shelf per category; hover (or first tap) draws a tome out.
+  var CATS = [['cert', 'Certification'], ['lab', 'Lab & Pentest'], ['ctf', 'CTF'], ['life', 'Life & Journey']];
+  var HUES = [352, 28, 145, 220, 268, 40, 190, 8];
+  var bc = document.querySelector('#tome-shelf .bookcase');
+  if (!bc) return;
+  var coarse = window.matchMedia && matchMedia('(hover: none)').matches;
+  var cards = [].slice.call(document.querySelectorAll('a.tome-card[href]')).filter(function(c) {
+    return c.querySelector('.tome-thumb img');
+  });
+  var groups = {};
+  cards.forEach(function(c) {
+    var tags = (c.getAttribute('data-tags') || '').split(/\s+/);
+    var key = 'life';
+    for (var k = 0; k < CATS.length; k++) { if (tags.indexOf(CATS[k][0]) > -1) { key = CATS[k][0]; break; } }
+    (groups[key] = groups[key] || []).push(c);
+  });
+  var n = 0;
+  CATS.forEach(function(cat) {
+    var list = groups[cat[0]];
+    if (!list || !list.length) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'shelf-wrap';
+    var label = document.createElement('div');
+    label.className = 'shelf-label';
+    label.textContent = cat[1];
+    var cnt = document.createElement('small'); cnt.textContent = list.length; label.appendChild(cnt);
+    var row = document.createElement('div');
+    row.className = 'shelf-row';
+    row.setAttribute('role', 'list');
+    row.setAttribute('aria-label', cat[1]);
+    var plank = document.createElement('div');
+    plank.className = 'shelf-plank';
+    plank.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(label); wrap.appendChild(row); wrap.appendChild(plank);
+    bc.appendChild(wrap);
+    list.forEach(function(c) {
+      var i = n++;
+      var title = ((c.querySelector('.tome-title') || {}).textContent || '').trim();
+      var a = document.createElement('a');
+      a.className = 'shelf-book';
+      a.href = c.getAttribute('href');
+      a.setAttribute('role', 'listitem');
+      a.setAttribute('aria-label', title);
+      a.style.setProperty('--hue', HUES[i % HUES.length]);
+      a.style.setProperty('--h', (170 + ((i * 37) % 5) * 8) + 'px');
+      var img = document.createElement('img');
+      img.src = c.querySelector('.tome-thumb img').getAttribute('src');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      var sp = document.createElement('span');
+      sp.className = 'shelf-spine';
+      sp.textContent = title;
+      a.appendChild(img);
+      a.appendChild(sp);
+      if (coarse) {
+        a.addEventListener('click', function(e) {
+          if (!a.classList.contains('open')) {
+            e.preventDefault();
+            [].forEach.call(bc.querySelectorAll('.shelf-book.open'), function(b) { b.classList.remove('open'); });
+            a.classList.add('open');
+            setTimeout(function() { a.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }, 120);
+          }
+        });
+      }
+      row.appendChild(a);
+    });
+  });
+})();
 </script>
 <script src="notif.js"></script>
 <button aria-label="Back to top" id="back-to-top">↑</button>

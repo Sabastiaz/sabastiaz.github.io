@@ -343,6 +343,15 @@
       .two-col   { grid-template-columns: 1fr; }
       .cert-list { grid-template-columns: 1fr; }
     }
+    /* mobile hero art */
+    @media (max-width: 768px) {
+      .pg-about .page-hero::before {
+        background-image: url(pic/about-wowza.jpg) !important;
+        background-position: 68% 22% !important;
+        background-size: cover !important;
+        opacity: .5 !important;
+      }
+    }
   </style>
 <link href="nav.css?v=1797574476" rel="stylesheet"/>
 <link href="arcane.css?v=1798360000" rel="stylesheet"/>

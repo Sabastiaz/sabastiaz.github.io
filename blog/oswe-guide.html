@@ -224,14 +224,14 @@ html.lang-en .lb[lang="en"]{display:block}
 <span class="ow-sec">02</span>
 <h2>เปลี่ยน mindset จาก blackbox เป็น whitebox</h2>
 <div>
-<p>คนที่มาจากสาย bug bounty หรือ OSCP มักติดนิสัย "ยิงก่อน คิดทีหลัง" — fuzz endpoint, โยน payload รัว ๆ, ดูว่าอะไรเด้ง วิธีนี้ช้าและพลาดง่ายใน OSWE เพราะช่องโหว่ที่เขาออกแบบมามักซ่อนในตรรกะที่ fuzzer มองไม่เห็น</p>
+<p>คนที่มาจากสาย bug bounty หรือ OSCP มักติดนิสัย "ยิงก่อน คิดทีหลัง" fuzz endpoint, โยน payload รัว ๆ, ดูว่าอะไรเด้ง วิธีนี้ช้าและพลาดง่ายใน OSWE เพราะช่องโหว่ที่เขาออกแบบมามักซ่อนในตรรกะที่ fuzzer มองไม่เห็น</p>
 <p>ให้คิดแบบ <strong>code reviewer ที่มีเจตนาร้าย</strong>: เปิดโค้ดอ่านจาก entry point ไล่ตามการไหลของข้อมูลที่ผู้ใช้ควบคุมได้ (source) ไปจนถึงจุดที่มันถูกเอาไปใช้แบบอันตราย (sink) ช่องโหว่เกือบทุกตัวอยู่บนเส้นทาง source-to-sink ที่ขาดการกรองตรงกลาง</p>
 <ul>
 <li><strong>Source:</strong> พารามิเตอร์ HTTP, header, cookie, ไฟล์อัปโหลด, ค่าใน JSON/XML, ชื่อไฟล์</li>
-<li><strong>Transform:</strong> ฟังก์ชัน escape, validate, decode, cast — จุดนี้แหละที่มักมีบั๊ก เช่น escape เฉพาะบางบริบท หรือ validate ฝั่ง client เท่านั้น</li>
+<li><strong>Transform:</strong> ฟังก์ชัน escape, validate, decode, cast จุดนี้แหละที่มักมีบั๊ก เช่น escape เฉพาะบางบริบท หรือ validate ฝั่ง client เท่านั้น</li>
 <li><strong>Sink:</strong> query ฐานข้อมูล, คำสั่ง shell, template engine, ฟังก์ชัน deserialize, การเขียนไฟล์, การประกอบ path</li>
 </ul>
-<p>พอเจอ transform ที่อ่อนแอคั่นระหว่าง source กับ sink อันตราย — นั่นคือช่องโหว่ของคุณ จงอ่านฟังก์ชัน escape/validate นั้น <strong>ทั้งตัว</strong> อย่าเชื่อแค่ชื่อฟังก์ชัน หลายครั้งฟังก์ชันชื่อ <code>sanitize()</code> กลับแทบไม่ทำอะไรเลย</p>
+<p>พอเจอ transform ที่อ่อนแอคั่นระหว่าง source กับ sink อันตราย นั่นคือช่องโหว่ของคุณ จงอ่านฟังก์ชัน escape/validate นั้น <strong>ทั้งตัว</strong> อย่าเชื่อแค่ชื่อฟังก์ชัน หลายครั้งฟังก์ชันชื่อ <code>sanitize()</code> กลับแทบไม่ทำอะไรเลย</p>
 <div class="ow-note"><span class="tag">เครื่องมืออ่านโค้ด</span>ใช้ IDE ที่กระโดดตามนิยามฟังก์ชันได้ (VS Code, PhpStorm, IntelliJ) แล้ว grep คำที่เป็น sink อันตรายก่อน เช่น <code>exec</code>, <code>system</code>, <code>unserialize</code>, <code>eval</code>, <code>Runtime</code>, การต่อสตริง SQL, ชื่อฟังก์ชัน render template จากนั้นไล่ย้อนว่ามี input ของผู้ใช้ไปถึงได้ไหม</div>
 </div>
 
@@ -276,7 +276,7 @@ html.lang-en .lb[lang="en"]{display:block}
 <div class="t">ขั้น 5</div><div class="d"><strong>รวมเป็นสคริปต์เดียว</strong><span>ร้อยทุกขั้นเป็น exploit อัตโนมัติ รับ IP เป้าหมายกับ callback แล้วได้ shell/flag รวดเดียว</span></div>
 </div>
 
-<div class="ow-note warn"><span class="tag">ระวัง</span><b>อย่าตกหลุม rabbit hole</b> — ถ้าจุดหนึ่งอ่านแล้วตัน 2-3 ชั่วโมง ให้จดไว้แล้วขยับไปจุดอื่น โค้ดที่ดูน่าสงสัยที่สุดบางทีก็เป็นทางตันที่ตั้งใจวางไว้ให้เสียเวลา</div>
+<div class="ow-note warn"><span class="tag">ระวัง</span><b>อย่าตกหลุม rabbit hole</b>: ถ้าจุดหนึ่งอ่านแล้วตัน 2-3 ชั่วโมง ให้จดไว้แล้วขยับไปจุดอื่น โค้ดที่ดูน่าสงสัยที่สุดบางทีก็เป็นทางตันที่ตั้งใจวางไว้ให้เสียเวลา</div>
 </section>
 <section id="workflow">
 <span class="ow-sec">05</span>
@@ -308,7 +308,7 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 <h2>Cheatsheet: source ของ input และ sink อันตราย</h2>
 <p>taint analysis สั้น ๆ: input เข้ามาที่ "source" ถ้าไหลถึง "sink" โดยไม่ถูกกรองให้ตรงบริบท = ช่องโหว่ สองตารางนี้คือรายการที่ต้อง grep หาให้ไว</p>
 
-<h3>Source — จุดที่ input เข้ามา (ถือว่าอันตรายเสมอ)</h3>
+<h3>Source: จุดที่ input เข้ามา (ถือว่าอันตรายเสมอ)</h3>
 <table class="ow-ref">
 <thead><tr><th>Lang</th><th>Source</th><th>Notes</th></tr></thead>
 <tbody>
@@ -319,7 +319,7 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 <tr><td>.NET</td><td>Request.QueryString, Request.Form, Request.Cookies, Request.Headers</td><td>ASP.NET</td></tr>
 </tbody>
 </table>
-<h3>Sink — ฟังก์ชันอันตราย แยกตามช่องโหว่</h3>
+<h3>Sink: ฟังก์ชันอันตราย แยกตามช่องโหว่</h3>
 <table class="ow-ref">
 <thead><tr><th>Vuln</th><th>Sink examples</th></tr></thead>
 <tbody>
@@ -470,7 +470,7 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 
 </div>
 <div class="post-body lb" lang="en">
-<p class="ow-lead">OSWE does not test whether you can fire off ready-made payloads. It tests whether you can read source code, find the logic a developer overlooked, and chain it into a repeatable, automated exploit. These are my notes on how to prepare and how to think during the exam — methodology, not an answer key.</p>
+<p class="ow-lead">OSWE does not test whether you can fire off ready-made payloads. It tests whether you can read source code, find the logic a developer overlooked, and chain it into a repeatable, automated exploit. These are my notes on how to prepare and how to think during the exam: methodology, not an answer key.</p>
 <div class="ow-meta">
 <span><b>Format:</b> whitebox · source review</span>
 <b>Time:</b> 48h attack + 24h report
@@ -497,7 +497,7 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 <h2>What OSWE is, and what it really tests</h2>
 
 <div>
-<p>OSWE (OffSec Web Expert) is the web-application security certification earned by passing the WEB-300 course exam. What sets it apart from other offensive exams is that <strong>you are given the application's source code</strong>. Your job is not to guess how the app behaves — it is to read the code, find the flawed logic, and prove it with a working exploit.</p>
+<p>OSWE (OffSec Web Expert) is the web-application security certification earned by passing the WEB-300 course exam. What sets it apart from other offensive exams is that <strong>you are given the application's source code</strong>. Your job is not to guess how the app behaves; it is to read the code, find the flawed logic, and prove it with a working exploit.</p>
 <p>The exam is proctored (webcam and screen-share) over a VPN. You have 48 hours to compromise the targets and a further 24 hours to submit the report. The scoring generally looks like this:</p>
 <dl class="ow-dl">
 <div class="row"><dt>Multiple target machines</dt><dd>Each is usually split into two stages: gaining access you should not have (e.g. becoming admin) and escalating to code execution on the host (RCE).</dd></div>
@@ -512,15 +512,15 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 <h2>Shift from blackbox to whitebox thinking</h2>
 
 <div>
-<p>People coming from bug bounty or OSCP often default to "fire first, think later" — fuzz the endpoints, spray payloads, see what bounces. That is slow and error-prone in OSWE, because the intended vulnerabilities usually hide in logic a fuzzer never sees.</p>
+<p>People coming from bug bounty or OSCP often default to "fire first, think later", fuzz the endpoints, spray payloads, see what bounces. That is slow and error-prone in OSWE, because the intended vulnerabilities usually hide in logic a fuzzer never sees.</p>
 <p>Think like a <strong>code reviewer with malicious intent</strong>: open the code at an entry point and follow user-controlled data (the source) all the way to where it is used dangerously (the sink). Almost every bug lives on a source-to-sink path that is missing a filter in the middle.</p>
 <ul>
 <li><strong>Source:</strong> HTTP parameters, headers, cookies, uploaded files, values inside JSON/XML, filenames.</li>
-<li><strong>Transform:</strong> escape, validate, decode, cast functions — this is where the bug usually is: escaping only one context, or validation done client-side only.</li>
+<li><strong>Transform:</strong> escape, validate, decode, cast functions: this is where the bug usually is: escaping only one context, or validation done client-side only.</li>
 <li><strong>Sink:</strong> database queries, shell commands, template engines, deserialization calls, file writes, path assembly.</li>
 </ul>
-<p>When a weak transform sits between a source and a dangerous sink — that is your vulnerability. Read that escape/validate function <strong>in full</strong>; never trust it by name. A function called <code>sanitize()</code> often does almost nothing.</p>
-<div class="ow-note"><span class="tag">Reading tools</span>Use an IDE that jumps to definitions (VS Code, PhpStorm, IntelliJ). Grep for dangerous sinks first — <code>exec</code>, <code>system</code>, <code>unserialize</code>, <code>eval</code>, <code>Runtime</code>, SQL string concatenation, template-render calls — then trace backward to see whether user input can reach them.</div>
+<p>When a weak transform sits between a source and a dangerous sink: that is your vulnerability. Read that escape/validate function <strong>in full</strong>; never trust it by name. A function called <code>sanitize()</code> often does almost nothing.</p>
+<div class="ow-note"><span class="tag">Reading tools</span>Use an IDE that jumps to definitions (VS Code, PhpStorm, IntelliJ). Grep for dangerous sinks first, <code>exec</code>, <code>system</code>, <code>unserialize</code>, <code>eval</code>, <code>Runtime</code>, SQL string concatenation, template-render calls, then trace backward to see whether user input can reach them.</div>
 </div>
 </section>
 <section id="prep-en">
@@ -529,11 +529,11 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 
 <div>
 <h3>Languages you must be able to read</h3>
-<p>You do not need to write these fluently, but you must <strong>read and understand</strong> them: PHP, Java, Node.js/JavaScript, C#, Python. PHP and Java especially: know their quirks — PHP type juggling (loose <code>==</code> comparison) and Java/PHP object serialization.</p>
+<p>You do not need to write these fluently, but you must <strong>read and understand</strong> them: PHP, Java, Node.js/JavaScript, C#, Python. PHP and Java especially: know their quirks, PHP type juggling (loose <code>==</code> comparison) and Java/PHP object serialization.</p>
 <h3>Get the most out of WEB-300</h3>
 <ul>
 <li>Finish every course lab and do all the <strong>extra-mile exercises</strong>. Many are miniature versions of techniques that appear on the real exam.</li>
-<li>Don't just follow the walkthrough. Close it and try to find the bug yourself first — "finding it yourself" is the skill being graded.</li>
+<li>Don't just follow the walkthrough. Close it and try to find the bug yourself first; "finding it yourself" is the skill being graded.</li>
 <li>Turn every manual exploit into a Python script using <code>requests</code> while you practise. Build the automation habit early.</li>
 </ul>
 <h3>Extra labs beyond the course</h3>
@@ -543,7 +543,7 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 <li>A Python script template (argparse + <code>requests.Session</code>) ready to go.</li>
 <li>A binary-search function for blind/boolean extraction.</li>
 <li>Snippets to start a listener, handle cookies/CSRF tokens, and base64/url helpers.</li>
-<li>Deserialization payload tooling (e.g. the PHP/Java gadget families) — and enough understanding to hand-build a chain when the tool lacks the target's exact library.</li>
+<li>Deserialization payload tooling (e.g. the PHP/Java gadget families), and enough understanding to hand-build a chain when the tool lacks the target's exact library.</li>
 <li>A report template with the sections already laid out, so you only fill in content.</li>
 </ul>
 <div class="ow-note"><span class="tag">Must-haves</span>Don't burn exam time on work you could prepare beforehand. Every minute saved by having a snippet ready is a minute you spend reading code.</div>
@@ -559,17 +559,17 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 <div class="t">Step 0</div><div class="d"><strong>Map the app</strong><span>List every route/controller, which pages require auth and which don't, how many roles exist, and every point that takes user input. Write it down.</span></div>
 <div class="t">Step 1</div><div class="d"><strong>Find a way in (auth)</strong><span>Look for flawed authentication/authorization logic: loose comparisons, guessable tokens, controllable reset/magic links, or logic that is inverted from what it should be.</span></div>
 <div class="t">Step 2</div><div class="d"><strong>Confirm source-to-sink</strong><span>For each suspect, trace how input reaches a dangerous sink and through which filters. Read the escape/validate function until you know exactly what it blocks and what it misses.</span></div>
-<div class="t">Step 3</div><div class="d"><strong>Build a tiny oracle</strong><span>For blind bugs, start from a signal that clearly separates true/false — a status code (200 vs 500) or a timing difference — before scaling up to full data extraction.</span></div>
+<div class="t">Step 3</div><div class="d"><strong>Build a tiny oracle</strong><span>For blind bugs, start from a signal that clearly separates true/false, a status code (200 vs 500) or a timing difference, before scaling up to full data extraction.</span></div>
 <div class="t">Step 4</div><div class="d"><strong>Escalate to RCE</strong><span>From the access you gained, find a sink that leads to code execution: template injection, deserialization, writing a file to an executed location, or an import/upload feature.</span></div>
 <div class="t">Step 5</div><div class="d"><strong>Fold into one script</strong><span>Chain every step into an automated exploit that takes the target IP and a callback and returns a shell/flag in one run.</span></div>
 </div>
-<div class="ow-note warn"><span class="tag">Careful</span><b>Avoid the rabbit hole</b> — if a lead is dead after 2–3 hours, note it and move on. The most suspicious-looking code is sometimes a decoy placed there to waste your time.</div>
+<div class="ow-note warn"><span class="tag">Careful</span><b>Avoid the rabbit hole</b>: if a lead is dead after 2–3 hours, note it and move on. The most suspicious-looking code is sometimes a decoy placed there to waste your time.</div>
 </section>
 <section id="workflow-en">
 <span class="ow-sec">05</span>
 <h2>Code review, step by step</h2>
 
-<p>Once you have the source, follow this order — from "use the app" to "a script that runs."</p>
+<p>Once you have the source, follow this order, from "use the app" to "a script that runs."</p>
 
 <ol>
 <li><strong>Use the app as a normal user first.</strong> Browse it through Burp, click every menu, note the features (upload, import, template, settings). Anything that "touches files or the OS" is an RCE target.</li>
@@ -577,7 +577,7 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 <li><strong>Isolate the unauthenticated endpoints.</strong> Find the middleware/filter that checks the session, then see which routes skip it, or which whitelisted paths bypass the check (e.g. ending in <code>.css</code> or starting with <code>/api/public</code>).</li>
 <li><strong>Grep the sinks, then trace backward.</strong> Use the greps below or your IDE's "Find Usages" to walk from sink to source; record the path as <code>file:line</code> (ready for the report).</li>
 <li><strong>Confirm with a debugger and logs.</strong> Set a breakpoint at the sink, send a request, read the real values. Turn on the DB query log (MySQL <code>general_log</code>, PostgreSQL <code>log_statement='all'</code>) to see exactly where your payload lands in the query.</li>
-<li><strong>Write an end-to-end PoC.</strong> Turn every manual step into one Python script that runs from zero and returns a shell every time — that is what the report must include.</li>
+<li><strong>Write an end-to-end PoC.</strong> Turn every manual step into one Python script that runs from zero and returns a shell every time: that is what the report must include.</li>
 </ol>
 <div class="ow-note"><span class="tag">Burp</span><b>Intercept with the CA cert installed (big help):</b> put Burp in the proxy path and install Burp's CA certificate into the browser/OS (open <code>http://burp</code> → CA Certificate → import). You can then intercept HTTPS traffic without cert errors, see the app's real TLS requests/responses, and edit payloads live. For a thick client or non-browser, trust the cert at the OS level.</div>
 <pre><code><span class="c"># grep for dangerous sinks, then trace back to the source</span>
@@ -595,7 +595,7 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 <h2>Cheatsheet: input sources and dangerous sinks</h2>
 
 <p>Taint analysis in short: input enters at a "source"; if it reaches a "sink" without context-appropriate filtering, that's a bug. These two tables are what to grep for first.</p>
-<h3>Sources — where input enters (always tainted)</h3>
+<h3>Sources: where input enters (always tainted)</h3>
 <table class="ow-ref">
 <thead><tr><th>Lang</th><th>Source</th><th>Notes</th></tr></thead>
 <tbody>
@@ -606,7 +606,7 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 <tr><td>.NET</td><td>Request.QueryString, Request.Form, Request.Cookies, Request.Headers</td><td>ASP.NET</td></tr>
 </tbody>
 </table>
-<h3>Sinks — dangerous functions by vulnerability</h3>
+<h3>Sinks: dangerous functions by vulnerability</h3>
 <table class="ow-ref">
 <thead><tr><th>Vuln</th><th>Sink examples</th></tr></thead>
 <tbody>
@@ -623,7 +623,7 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 <span class="ow-sec">07</span>
 <h2>The vulnerability classes to master</h2>
 
-<p>You don't need every technique on earth, but this set is the core OSWE circles around — you must classify them on sight in the code. Each card gives <b>how to spot it</b> and <b>how to exploit it</b>.</p>
+<p>You don't need every technique on earth, but this set is the core OSWE circles around; you must classify them on sight in the code. Each card gives <b>how to spot it</b> and <b>how to exploit it</b>.</p>
 <div class="ow-grid">
 <div class="ow-card"><h4>Auth / Authorization bypass <span class="chip">entry</span></h4>
 
@@ -688,9 +688,9 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
     main()</code></pre>
 
 <ul>
-<li><strong>Use <code>requests.Session()</code></strong> so cookies and tokens flow across steps automatically — no copy-pasting by hand.</li>
+<li><strong>Use <code>requests.Session()</code></strong> so cookies and tokens flow across steps automatically, no copy-pasting by hand.</li>
 <li><strong>Split each stage into a function.</strong> You can test one stage at a time, debug easily, and describe it cleanly in the report.</li>
-<li><strong>Make output readable.</strong> Print which stage you're in and what you recovered — useful both for debugging and for report screenshots.</li>
+<li><strong>Make output readable.</strong> Print which stage you're in and what you recovered, useful both for debugging and for report screenshots.</li>
 <li><strong>Set sensible defaults</strong> but allow overrides via flags (e.g. listener port) in case the environment differs.</li>
 <li><strong>Test from zero</strong> after reverting the machine, to confirm it works end to end and doesn't depend on state left over from manual testing.</li>
 </ul>
@@ -706,7 +706,7 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 <li><strong>First 8–10 hours: read and map.</strong> Don't write exploits yet. Understand the whole app first; the suspicious spots surface on their own.</li>
 <li><strong>Timebox each lead.</strong> Give each hypothesis no more than 2–3 hours. Stuck? Note it and move on.</li>
 <li><strong>Sleep.</strong> A tired brain misreads code and overlooks easy things. 5–6 hours of sleep beats grinding bleary-eyed all night.</li>
-<li><strong>Collect evidence as you go.</strong> Screenshot and log every successful step at the moment it happens — don't save it for later.</li>
+<li><strong>Collect evidence as you go.</strong> Screenshot and log every successful step at the moment it happens; don't save it for later.</li>
 <li><strong>Reserve time at the end</strong> to assemble the script and test end to end. Don't let the final flag land with 30 minutes left.</li>
 </ol>
 <div class="ow-note"><span class="tag">Tip</span>If you're stuck for hours, re-read the parts you "already understood." Many OSWE bugs hide in code so ordinary you skimmed right past it.</div>
@@ -722,7 +722,7 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 <li><b>Explain "why," not just "what":</b> point to the lines of code that cause it and why they are a vulnerability.</li>
 <li><b>Flags complete and consistent:</b> flag values must match across the prose, the script's output screenshots, and the control panel.</li>
 <li><b>Full PoC with run instructions:</b> include the complete code and state its arguments and defaults clearly.</li>
-<li><b>Consistent details:</b> target IP/hostname/port must match throughout — no leftover values from copy-paste.</li>
+<li><b>Consistent details:</b> target IP/hostname/port must match throughout; no leftover values from copy-paste.</li>
 <li><b>Dead ends / observations:</b> show your thought process; even the paths that didn't work have value.</li>
 </ul>
 <div class="ow-note warn"><span class="tag">Check before you submit</span>Read the whole report at least once with a rested mind. Verify every flag is present and consistent, that no leftover IPs or placeholder values remain, that section numbering is continuous, and that the pasted script actually runs. A tidy report reflects tidy work.</div>
@@ -734,7 +734,7 @@ grep -rniE "(select|insert|update|delete).*(\.|\+|\$|%|format\()" .</code></pre>
 <ul>
 <li><b>Firing before reading.</b> Hours lost fuzzing when the answer is in 20 lines of code.</li>
 <li><b>No automation.</b> Hand-exploited the flag, but the script won't repeat at grading time.</li>
-<li><b>Depending on accidental state.</b> The script works because you'd tested by hand first — then breaks after a revert.</li>
+<li><b>Depending on accidental state.</b> The script works because you'd tested by hand first, then breaks after a revert.</li>
 <li><b>Neglecting the report.</b> So much time attacking that too little is left to write it up.</li>
 <li><b>Rabbit holes.</b> Stubbornly grinding one lead for a day instead of resting and re-reading the whole picture.</li>
 <li><b>No rest, no sleep.</b> At hour 30, bleary eyes misread far more code than fresh ones.</li>

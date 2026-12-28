@@ -165,7 +165,7 @@ html.lang-en .lb[lang="en"]{display:block}
 <div class="post-body lb" lang="en">
 <p><strong>Hogweird</strong> is the Insane-rated Windows Active Directory machine I built for <strong>STDIO CTF 2026</strong>. You start with no credentials, and the flag comes in two parts that have to be combined at the end.</p>
 
-<blockquote>Behind Hogweird's login banner is an old legacy migration that was never quite finished — accounts nobody cleaned up, permissions nobody audited, and a certificate authority nobody double-checked. Nothing on this box can be brute-forced or guessed outright; every foothold buys exactly enough to reach the next one, and there's more than one path here that looks right and isn't.<br/><br/>The flag comes in two parts — <code>part1</code> and <code>part2</code>. What happens after you have both is not covered here.<br/><br/>Flag format: <code>STDIO2026{...}</code></blockquote>
+<blockquote>Behind Hogweird's login banner is an old legacy migration that was never quite finished, accounts nobody cleaned up, permissions nobody audited, and a certificate authority nobody double-checked. Nothing on this box can be brute-forced or guessed outright; every foothold buys exactly enough to reach the next one, and there's more than one path here that looks right and isn't.<br/><br/>The flag comes in two parts, <code>part1</code> and <code>part2</code>. What happens after you have both is not covered here.<br/><br/>Flag format: <code>STDIO2026{...}</code></blockquote>
 
 <h2>Connecting</h2>
 <p>The platform does not hand out a raw IP. Each service port gets its own <code>wss://</code> proxy URL, and you tunnel each one to a local TCP port yourself.</p>
@@ -336,7 +336,7 @@ print(padding.PKCS7(128).unpadder().update(padded))</code></pre>
 <div class="post-body lb" lang="th">
 <p><strong>Hogweird</strong> คือเครื่อง Windows Active Directory ระดับ Insane ที่ผมออกให้ <strong>STDIO CTF 2026</strong> เริ่มจากไม่มี credential อะไรเลย และ flag แบ่งเป็นสองส่วนที่ต้องเอามารวมกันตอนท้าย</p>
 
-<blockquote>Behind Hogweird's login banner is an old legacy migration that was never quite finished — accounts nobody cleaned up, permissions nobody audited, and a certificate authority nobody double-checked. Nothing on this box can be brute-forced or guessed outright; every foothold buys exactly enough to reach the next one, and there's more than one path here that looks right and isn't.<br/><br/>The flag comes in two parts — <code>part1</code> and <code>part2</code>. What happens after you have both is not covered here.<br/><br/>Flag format: <code>STDIO2026{...}</code></blockquote>
+<blockquote>Behind Hogweird's login banner is an old legacy migration that was never quite finished, accounts nobody cleaned up, permissions nobody audited, and a certificate authority nobody double-checked. Nothing on this box can be brute-forced or guessed outright; every foothold buys exactly enough to reach the next one, and there's more than one path here that looks right and isn't.<br/><br/>The flag comes in two parts, <code>part1</code> and <code>part2</code>. What happens after you have both is not covered here.<br/><br/>Flag format: <code>STDIO2026{...}</code></blockquote>
 
 <h2>การเชื่อมต่อ</h2>
 <p>บน platform จะไม่ได้ IP ตรงๆ แต่ละ port ของ service จะได้ URL แบบ <code>wss://</code> แยกกัน ต้อง tunnel แต่ละอันมาเป็น TCP port บนเครื่องเราเอง</p>

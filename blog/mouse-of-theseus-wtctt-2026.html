@@ -8,12 +8,12 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Mouse of Theseus: เฉลยโจทย์ WTCTT2026 หมวด Digital Forensic / Programming (Hard) | Sabastiaz</title>
-<meta content="log เมาส์ 4,934 แถวที่ซ่อน QR code ไว้ในพิกัดของ event mousedown เท่านั้น — กรอง plot วาดบล็อกให้โมดูลชนกัน แล้วสแกนได้ flag" name="description"/>
+<meta content="log เมาส์ 4,934 แถวที่ซ่อน QR code ไว้ในพิกัดของ event mousedown เท่านั้น กรอง plot วาดบล็อกให้โมดูลชนกัน แล้วสแกนได้ flag" name="description"/>
 <meta content="Ratthapong Sommanus (Sabastiaz)" name="author"/>
 <meta content="index, follow" name="robots"/>
 <meta content="#1a1008" name="theme-color"/>
 <meta content="Mouse of Theseus: เฉลยโจทย์ WTCTT2026 หมวด Digital Forensic / Programming (Hard) | Sabastiaz" property="og:title"/>
-<meta content="log เมาส์ 4,934 แถวที่ซ่อน QR code ไว้ในพิกัดของ event mousedown เท่านั้น — กรอง plot วาดบล็อกให้โมดูลชนกัน แล้วสแกนได้ flag" property="og:description"/>
+<meta content="log เมาส์ 4,934 แถวที่ซ่อน QR code ไว้ในพิกัดของ event mousedown เท่านั้น กรอง plot วาดบล็อกให้โมดูลชนกัน แล้วสแกนได้ flag" property="og:description"/>
 <meta content="https://sabastiaz.lol/pic/thumb/wtctt-mouse-of-theseus.jpg" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../style.css" rel="stylesheet"/>
@@ -167,7 +167,7 @@ html.lang-en .lb[lang="en"]{display:block}
 <p>บริษัทสมมติแห่งหนึ่งเก็บ log การเคลื่อนไหวเมาส์ของผู้ใช้ไว้ทำ UX research วันหนึ่งทีมพบ session ที่ผู้ใช้ "ทำอะไรแปลก ๆ" เหมือนไม่ได้ใช้แอป แต่กำลัง <strong>วาดอะไรบางอย่าง</strong> ไฟล์ที่ได้คือ CSV ราว 5,000 บรรทัด และโจทย์ให้ไปหาว่าอะไรซ่อนอยู่ข้างใน</p>
 <p>โจทย์ข้อนี้ไม่มี exploit ไม่มี crypto ใช้แค่ความสังเกต: event ทั้ง 4 ชนิดมีหน้าที่ไม่เท่ากัน ต้องเลือกชนิดที่ถูก แล้ว "มองด้วยตา" ไม่ใช่ด้วย regex บทความนี้พาแก้ทีละขั้น พร้อมคำสั่งและผลลัพธ์จริงทุกขั้น</p>
 <blockquote><p><strong>ข้อมูลโจทย์</strong></p>
-<table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>งาน</td><td>WTCTT2026 (Women Thailand Cyber Top Talent 2026)</td></tr><tr><td>โจทย์ข้อที่</td><td>2</td></tr><tr><td>หมวด</td><td>Digital Forensic / Programming</td></tr><tr><td>ระดับ</td><td>Hard</td></tr><tr><td>คะแนน</td><td>300</td></tr><tr><td>ไฟล์ที่ให้</td><td><code>mouse_trace.csv</code> (4,934 แถวข้อมูล + 1 แถว header)</td></tr><tr><td>รูปแบบ flag</td><td><code>WTCTT2026{...}</code> (ส่งเฉพาะข้อความในปีกกา)</td></tr><tr><td>Hint</td><td>"4 events ไม่ได้ทำหน้าที่เท่ากัน — เลือกให้ถูก แล้วมองด้วยตา ไม่ใช่ด้วย regex"</td></tr></tbody></table>
+<table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>งาน</td><td>WTCTT2026 (Women Thailand Cyber Top Talent 2026)</td></tr><tr><td>โจทย์ข้อที่</td><td>2</td></tr><tr><td>หมวด</td><td>Digital Forensic / Programming</td></tr><tr><td>ระดับ</td><td>Hard</td></tr><tr><td>คะแนน</td><td>300</td></tr><tr><td>ไฟล์ที่ให้</td><td><code>mouse_trace.csv</code> (4,934 แถวข้อมูล + 1 แถว header)</td></tr><tr><td>รูปแบบ flag</td><td><code>WTCTT2026{...}</code> (ส่งเฉพาะข้อความในปีกกา)</td></tr><tr><td>Hint</td><td>"4 events ไม่ได้ทำหน้าที่เท่ากัน เลือกให้ถูก แล้วมองด้วยตา ไม่ใช่ด้วย regex"</td></tr></tbody></table>
 <p>บริษัท ผู้ใช้ และข้อมูลทั้งหมดในโจทย์เป็นเรื่องสมมติ งานจบแล้วจึงเปิดเผย flag ได้</p></blockquote>
 <h2>ภาพรวมการแก้ (Flow)</h2>
 <figure><img alt="ภาพรวมการแก้โจทย์" loading="lazy" src="../pic/blog/wtctt2026/mouse-of-theseus/00_flow.webp"/><figcaption>ภาพรวมการแก้โจทย์</figcaption></figure>
@@ -250,9 +250,9 @@ def scatter(sel, out):
 scatter(lambda r: True, "all.png")
 scatter(lambda r: r["event"] == "mousedown", "down.png")</code></pre>
 <h3>ผลลัพธ์</h3>
-<p>ทุกแถวรวมกัน — จุด <code>mousemove</code> 4,000 จุดกระจายเต็มจอ มองไม่เห็นรูปร่าง:</p>
+<p>ทุกแถวรวมกัน จุด <code>mousemove</code> 4,000 จุดกระจายเต็มจอ มองไม่เห็นรูปร่าง:</p>
 <figure><img alt="plot ทุก event" loading="lazy" src="../pic/blog/wtctt2026/mouse-of-theseus/03_scatter_all.webp"/><figcaption>plot ทุก event</figcaption></figure>
-<p>เฉพาะ <code>mousedown</code> — ก้อนสี่เหลี่ยมชัดเจนกลางภาพ:</p>
+<p>เฉพาะ <code>mousedown</code> ก้อนสี่เหลี่ยมชัดเจนกลางภาพ:</p>
 <figure><img alt="plot เฉพาะ mousedown" loading="lazy" src="../pic/blog/wtctt2026/mouse-of-theseus/04_scatter_mousedown.webp"/><figcaption>plot เฉพาะ mousedown</figcaption></figure>
 <h3>อ่านผลอย่างไร และเอาอะไรไปใช้ขั้นต่อไป</h3>
 <ul><li>ก้อนกลางภาพเป็นสี่เหลี่ยมจัตุรัสที่มีมุมหนาแน่น 3 มุม (บนซ้าย บนขวา ล่างซ้าย) ซึ่งเป็นลักษณะของ finder pattern ของ QR code</li><li>มีจุดโดด ๆ รอบนอกอีกหลายจุด เป็นตัวหลอก</li><li>ตั้ง <code>ylim(H, 0)</code> สำคัญ ถ้าไม่กลับแกน y ภาพจะกลับหัว (QR บางตัวอ่านภาพกลับหัวไม่ได้)</li></ul>
@@ -397,7 +397,7 @@ zbarimg --quiet qr_snapped.png      # ต้องมี zbar (brew install zbar
 <ul><li><strong>ดูการกระจายต่อชนิด event ก่อนเสมอ</strong> log ที่มีหลายชนิดมักมีชนิดเดียวที่ผิดสัดส่วน ที่นี่คือ <code>mousedown</code> ที่ไม่มี <code>mousemove</code> นำหน้า</li><li><strong>การคลิกโดยไม่มีการเคลื่อนเมาส์มาก่อน</strong> ไม่ใช่พฤติกรรมมนุษย์ เป็นสัญญาณ automation/สคริปต์ ฝั่ง UX analytics หรือระบบตรวจ bot ใช้เป็นตัวชี้วัดได้</li><li><strong>Data exfiltration แบบ "วาดภาพ"</strong> ในพิกัด telemetry เป็นช่องที่ DLP แบบข้อความมองไม่เห็น การตรวจควรมองทั้งเชิงสถิติ (จำนวน event ต่อชนิด พิกัดที่ตกเป็น grid) และเชิงภาพ (heatmap)</li><li><strong>ข้อสังเกตเชิง forensic:</strong> พิกัดที่เรียงตัวบน grid ระยะ 10 px พอดีนั้นผิดธรรมชาติ เมาส์จริงไม่มีรอยหยักเป็นช่วงสม่ำเสมอ เป็น fingerprint ของข้อมูลสังเคราะห์</li><li><strong>วิธีป้องกันข้อมูลรั่วผ่าน telemetry:</strong> ตรวจและจำกัดสิ่งที่ client ส่ง (schema validation, rate limit ต่อชนิด event) และไม่เก็บพิกัดละเอียดเกินความจำเป็น</li></ul>
 <h2>หมายเหตุการออกแบบโจทย์</h2>
 <ul><li>ผู้ออกโจทย์สร้าง QR version 3 (29×29) จาก flag ด้วยไลบรารี <code>segno</code> ระดับแก้ไขข้อผิดพลาด L ตั้งกลาง canvas 1920×1080 โมดูลละ 10 px</li><li>ทุกโมดูลดำกลายเป็น <code>mousedown</code> หนึ่งแถว (บวก jitter ±2 px) ได้ 427 แถว แล้วเติม <code>mousedown</code> หลอก 20 แถวห่างจากกลางจอ รวม 447</li><li>เติม <code>mouseup</code> 447 แถว (jitter ±3 px), <code>mousemove</code> 4,000 แถวสุ่มทั้งจอ, <code>click</code> 40 แถวในโซน sidebar แล้วสับลำดับแล้วกำหนด timestamp เรียงเพิ่มขึ้น</li><li><strong>ทำไมยากสำหรับ AI/ระบบอัตโนมัติ:</strong> โมเดลภาษาอ่านตัวเลข 5,000 แถวได้ แต่ไม่ "เห็น" ภาพที่เกิดจากพิกัดดิบ ต้องเขียนโค้ดวาดแล้วดูผลด้วยตา และยังต้องเลือกขนาดบล็อกให้พอดีก่อน reader จะอ่านได้ ขั้นตอนที่ต้อง "ดูผล" แล้ววนปรับจึงตัดวงจรอัตโนมัติ</li></ul>
-<p>ขอบคุณที่อ่านจนจบ ถ้ามีวิธีแก้อื่น เช่น เรียงจุดแล้วถอดเป็น bitmap ตรง ๆ ก็ยินดีรับฟัง — การแก้โจทย์ข้อนี้ย้ำว่า บางครั้งคำตอบอยู่ที่ "มองภาพรวม" ไม่ใช่ "อ่านทีละแถว"</p>
+<p>ขอบคุณที่อ่านจนจบ ถ้ามีวิธีแก้อื่น เช่น เรียงจุดแล้วถอดเป็น bitmap ตรง ๆ ก็ยินดีรับฟัง การแก้โจทย์ข้อนี้ย้ำว่า บางครั้งคำตอบอยู่ที่ "มองภาพรวม" ไม่ใช่ "อ่านทีละแถว"</p>
 </div>
 
 <div class="share-section">

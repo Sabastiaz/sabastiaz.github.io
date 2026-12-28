@@ -188,7 +188,7 @@ html.lang-en .lb[lang="en"]{display:block}
 <p>สรุป flow:</p>
 <ol><li>ดูภาพตามปกติและเช็กขนาด: ไฟล์ใหญ่ผิดสัดส่วนกับภาพ จึงสงสัยว่ามีข้อมูลแฝง</li><li>carve ข้อมูลหลัง chunk <code>IEND</code> → เจอ footer ที่เป็น base64</li><li>decode footer → ได้สเปควิธีถอด (green channel, LSB, โครงสร้าง frame)</li><li>ดึง LSB ของ green channel → parse frame → base64 decode → flag</li></ol>
 <hr/>
-<h2>Stage 0 — สำรวจไฟล์ก่อนลงมือ</h2>
+<h2>Stage 0: สำรวจไฟล์ก่อนลงมือ</h2>
 <p>เริ่มจากยืนยันว่าไฟล์เป็นอะไร และมองหาความผิดปกติ</p>
 <pre><code>file goonday_multiverse.png
 # goonday_multiverse.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
@@ -199,9 +199,9 @@ wc -c &lt; goonday_multiverse.png
 <p>ภาพ 1024×1536 RGB แต่ไฟล์ขนาด ~2.95 MB ซึ่งใหญ่ผิดปกติ → ตรงกับคำใบ้ "ไฟล์หนักเกินไป" ลองให้ <code>binwalk</code> ช่วยหา:</p>
 <pre><code>binwalk goonday_multiverse.png</code></pre>
 <p>จุดที่ต้องสังเกตคือมีข้อมูลต่อจาก chunk <code>IEND</code> ซึ่งเป็น <strong>จุดจบจริงของไฟล์ PNG</strong> ทุกอย่างที่อยู่หลัง <code>IEND</code> + CRC คือของแถมที่ผู้ออกโจทย์ยัดมา</p>
-<blockquote><p><strong>เกร็ด:</strong> โครงสร้าง PNG จบที่ chunk <code>IEND</code> เสมอ โปรแกรมดูรูปจะหยุดอ่านตรงนั้น ทำให้ข้อมูลที่ต่อท้ายไม่กระทบการแสดงผล แต่ยังติดมากับไฟล์ — เทคนิคซ่อนข้อมูลคลาสสิก</p></blockquote>
+<blockquote><p><strong>เกร็ด:</strong> โครงสร้าง PNG จบที่ chunk <code>IEND</code> เสมอ โปรแกรมดูรูปจะหยุดอ่านตรงนั้น ทำให้ข้อมูลที่ต่อท้ายไม่กระทบการแสดงผล แต่ยังติดมากับไฟล์ เทคนิคซ่อนข้อมูลคลาสสิก</p></blockquote>
 <hr/>
-<h2>Stage 1 — แกะข้อมูลต่อท้าย (file carving)</h2>
+<h2>Stage 1: แกะข้อมูลต่อท้าย (file carving)</h2>
 <p>เช็กว่าหลัง <code>IEND</code> มีกี่ไบต์:</p>
 <pre><code>python3 - &lt;&lt;'PY'
 raw = open("goonday_multiverse.png", "rb").read()
@@ -218,7 +218,7 @@ PY
 bXVsdGl2ZXJzZSBsb2cgLy8gY2hhbm5lbCBvZiBsaWZlIGlzIEdSRUVOLiBMU0IsIHNjYW5saW5lIG9yZGVyLiBtYWdpYz1HMDBOIHRoZW4gdWludDE2IGxlbmd0aCB0aGVuIGJhc2U2NC4gZGVjb2RlIHRoZSBiYXNlNjQgdG8gcmVhY2ggdGhlIHByaW1lIHRpbWVsaW5lLg==</code></pre>
 <figure><img alt="carve ข้อมูลหลัง IEND: trailing 229 bytes + footer" loading="lazy" src="../pic/blog/wtctt2026/goonday-multiverse/02_carve.webp"/><figcaption>carve ข้อมูลหลัง IEND: trailing 229 bytes + footer</figcaption></figure>
 <hr/>
-<h2>Stage 2 — ถอดคำใบ้ใน footer</h2>
+<h2>Stage 2: ถอดคำใบ้ใน footer</h2>
 <pre><code>echo 'bXVsdGl2ZXJzZSBsb2cgLy8gY2hhbm5lbCBvZiBsaWZlIGlzIEdSRUVOLiBMU0IsIHNjYW5saW5lIG9yZGVyLiBtYWdpYz1HMDBOIHRoZW4gdWludDE2IGxlbmd0aCB0aGVuIGJhc2U2NC4gZGVjb2RlIHRoZSBiYXNlNjQgdG8gcmVhY2ggdGhlIHByaW1lIHRpbWVsaW5lLg==' | base64 -d</code></pre>
 <p>ผลลัพธ์:</p>
 <pre><code>multiverse log // channel of life is GREEN. LSB, scanline order.
@@ -227,7 +227,7 @@ magic=G00N then uint16 length then base64. decode the base64 to reach the prime 
 <p>แปลคำใบ้ออกมาเป็นสเปคการถอด:</p>
 <ul><li><strong>ช่องสี:</strong> green channel ("channel of life is GREEN")</li><li><strong>บิต:</strong> LSB (least-significant bit) ของแต่ละ pixel</li><li><strong>ลำดับ:</strong> scanline order = ซ้าย→ขวา, บน→ล่าง</li><li><strong>โครงสร้าง payload:</strong> <code>magic "G00N"</code> → <code>ความยาว uint16</code> → <code>base64</code></li></ul>
 <hr/>
-<h2>Stage 3 — ดึง LSB ของ green channel</h2>
+<h2>Stage 3: ดึง LSB ของ green channel</h2>
 <h3>3.1 ทำความเข้าใจ LSB</h3>
 <p>แต่ละ pixel มี 3 ช่อง (R, G, B) ช่องละ 0–255 บิตต่ำสุด (LSB) คือบิตขวาสุด การแก้บิตนี้ทำให้ค่าสีเปลี่ยนแค่ ±1 ตาคนมองไม่ออก แต่เก็บข้อมูลได้ 1 bit ต่อ 1 pixel ต่อ 1 channel เอา LSB ของ green มาต่อกันเป็น bitstream แล้วหั่นทีละ 8 บิตเป็นไบต์</p>
 <h3>3.2 อ่าน header ก่อน</h3>
@@ -269,7 +269,7 @@ FLAG: WTCTT2026{m8x_63ff8c5baca8_v3rs3}</code></pre>
 <figure><img alt="solver รันจริง: magic G00N, len 44, flag" loading="lazy" src="../pic/blog/wtctt2026/goonday-multiverse/04_solver.webp"/><figcaption>solver รันจริง: magic G00N, len 44, flag</figcaption></figure>
 <p>ได้ flag</p>
 <hr/>
-<h2>กับดัก — ทำไมถึงจัดเป็น Medium</h2>
+<h2>กับดัก: ทำไมถึงจัดเป็น Medium</h2>
 <p>LSB ของ <strong>blue channel</strong> ถูกยัด junk สุ่มไว้ทั้งภาพโดยตั้งใจ ถ้าผู้เล่นข้ามการอ่าน footer แล้วยิง <code>zsteg</code> แบบกวาดทุกช่อง:</p>
 <pre><code>zsteg goonday_multiverse.png</code></pre>
 <p>จะเจอ output รกจาก blue channel เต็มไปหมดและเป็น noise ล้วน ทำให้หลงคิดว่าไม่มีอะไร จุดตัดสินของข้อนี้คือ <strong>อ่าน footer ให้รู้ก่อนว่าช่องจริงคือ green</strong> แล้วเจาะตรงไปที่ green channel ไม่ใช่ brute ทุกช่อง</p>

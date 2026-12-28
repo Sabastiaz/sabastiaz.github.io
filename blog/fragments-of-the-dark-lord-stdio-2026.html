@@ -165,7 +165,7 @@ html.lang-en .lb[lang="en"]{display:block}
 <div class="post-body lb" lang="en">
 <p><strong>Fragments of the Dark Lord</strong> is a Misc series I wrote for <strong>STDIO CTF 2026</strong> (2600 Thailand, the selection round for Global Cybersecurity Camp 2027). It has seven small challenges, one per Horcrux, plus a final that needs all seven.</p>
 
-<blockquote>Seven fragments of a shattered soul, scattered across time and memory. Each Horcrux hides a secret — find it, claim it, and carry it forward.<br/>When all seven are yours, bring them before the Dark Lord. Only then will the final seal break.</blockquote>
+<blockquote>Seven fragments of a shattered soul, scattered across time and memory. Each Horcrux hides a secret, find it, claim it, and carry it forward.<br/>When all seven are yours, bring them before the Dark Lord. Only then will the final seal break.</blockquote>
 
 <p>Two things to know up front:</p>
 <ul>
@@ -200,14 +200,14 @@ print(codecs.decode(s, "rot13"))            # 5. ROT13</code></pre>
 <p>Flag: <code>M3M0RY_0F_TH3_H31R</code></p>
 
 <h2>2. Marvolo Gaunt's Ring</h2>
-<blockquote>An ancient ring bearing the Resurrection Stone, once a proud heirloom of the Gaunt family — Slytherin's last descendants. Voldemort hid a piece of his soul within it, locking it behind a cipher of numbers. Reverse the math to break the curse.</blockquote>
+<blockquote>An ancient ring bearing the Resurrection Stone, once a proud heirloom of the Gaunt family, Slytherin's last descendants. Voldemort hid a piece of his soul within it, locking it behind a cipher of numbers. Reverse the math to break the curse.</blockquote>
 <p>File: <code>horcrux_ring.py</code>. The script holds an array of small numbers. Each one is a character code minus 40, so add 40 back:</p>
 <pre><code>ring = [27, 45, 42, 43, 11, 55, 8, 30, 55, 44, 32, 11, 55, 31, 12, 45, 38, 44]
 print("".join(chr(i + 40) for i in ring))</code></pre>
 <p>Flag: <code>CURS3_0F_TH3_G4UNT</code></p>
 
 <h2>3. Slytherin's Locket</h2>
-<blockquote>A golden locket bearing the serpentine S of Salazar Slytherin. The soul fragment within is sealed behind five consecutive layers of encoding — like a snake coiled five times around its secret. Peel each layer to reach the core.</blockquote>
+<blockquote>A golden locket bearing the serpentine S of Salazar Slytherin. The soul fragment within is sealed behind five consecutive layers of encoding, like a snake coiled five times around its secret. Peel each layer to reach the core.</blockquote>
 <p>File: <code>locket.py</code>. The input is the flag Base64-encoded five times over. Decode it five times:</p>
 <pre><code>import base64
 
@@ -218,12 +218,12 @@ print(s)</code></pre>
 <p>Flag: <code>S3CR3T_0F_S4L4Z4R</code></p>
 
 <h2>4. Hufflepuff's Cup</h2>
-<blockquote>A small golden cup once belonging to Helga Hufflepuff, stolen and twisted into a vessel of dark magic. The cup only reveals its secret on one specific night — the night Voldemort first fell. You must convince it that night has come again.</blockquote>
+<blockquote>A small golden cup once belonging to Helga Hufflepuff, stolen and twisted into a vessel of dark magic. The cup only reveals its secret on one specific night, the night Voldemort first fell. You must convince it that night has come again.</blockquote>
 <p>File: <code>goblet.py</code>. The script only gives up the flag when the date is <code>1981-10-31</code>, Halloween 1981, the night of the attack on Godric's Hollow. Make it believe that is today, for example by patching the date the check reads, and the cup speaks.</p>
 <p>Flag: <code>V3SS3L_0F_H3LG4</code></p>
 
 <h2>5. Ravenclaw's Diadem</h2>
-<blockquote>"Wit beyond measure is man's greatest treasure." The lost diadem of Rowena Ravenclaw, said to enhance the wisdom of its wearer, is locked behind a cipher that only the worthy can break. The key is the House itself — speak its name to unlock wisdom.</blockquote>
+<blockquote>"Wit beyond measure is man's greatest treasure." The lost diadem of Rowena Ravenclaw, said to enhance the wisdom of its wearer, is locked behind a cipher that only the worthy can break. The key is the House itself, speak its name to unlock wisdom.</blockquote>
 <p>File: <code>diadem.py</code>. A repeating-key XOR. The hint says the key is the House's name: <code>RAVENCLAW</code>.</p>
 <pre><code>def xor(data: bytes, key: bytes) -&gt; bytes:
     return bytes(b ^ key[i % len(key)] for i, b in enumerate(data))
@@ -232,13 +232,13 @@ print(xor(ciphertext, b"RAVENCLAW").decode())</code></pre>
 <p>Flag: <code>W1SD0M_B3Y0ND_M34SUR3</code></p>
 
 <h2>6. Nagini</h2>
-<blockquote>Voldemort's great serpent — loyal, ancient, and deadly. She speaks only in Parseltongue and guards her master's darkest secret. To hear what she whispers, you must name the other great serpent that once haunted the Chamber of Secrets for a thousand years.</blockquote>
+<blockquote>Voldemort's great serpent, loyal, ancient, and deadly. She speaks only in Parseltongue and guards her master's darkest secret. To hear what she whispers, you must name the other great serpent that once haunted the Chamber of Secrets for a thousand years.</blockquote>
 <p>File: <code>nagini.py</code>. Same XOR idea as the Diadem. The other great serpent of the Chamber of Secrets is the Basilisk, so the key is <code>BASILISK</code>.</p>
 <pre><code>print(xor(ciphertext, b"BASILISK").decode())</code></pre>
 <p>Flag: <code>V3N0M_0F_TH3_D4RK_L0RD</code></p>
 
 <h2>7. Harry Potter</h2>
-<blockquote>The seventh and final Horcrux — unintentional, unknown, living. A door stands between you and the truth. But like Harry in the Forbidden Forest, you must first walk toward death before the secret reveals itself.</blockquote>
+<blockquote>The seventh and final Horcrux, unintentional, unknown, living. A door stands between you and the truth. But like Harry in the Forbidden Forest, you must first walk toward death before the secret reveals itself.</blockquote>
 <p>File: <code>index.html</code>, a static page you open straight in the browser.</p>
 <ol>
 <li>Type <code>AVADA KEDAVRA</code> and cast it. The description changes to "The door is silent now..."</li>
@@ -256,7 +256,7 @@ print(xor(ciphertext, b"RAVENCLAW").decode())</code></pre>
 <p>Flag: <code>N31TH3R_C4N_L1V3</code></p>
 
 <h2>Final: Voldemort</h2>
-<blockquote>All seven Horcruxes have been found and destroyed. Now face the Dark Lord himself. Submit every fragment — and the ritual will return an encrypted cipher. You must decrypt it yourself.</blockquote>
+<blockquote>All seven Horcruxes have been found and destroyed. Now face the Dark Lord himself. Submit every fragment, and the ritual will return an encrypted cipher. You must decrypt it yourself.</blockquote>
 <p>The final is the Voldemort web service. Submit all seven sub-flags, in order. The service does not hand you the flag. It returns a Base64 ciphertext with two hints:</p>
 <pre><code>Key    = MD5(fragment1-fragment2-…-fragment7)
 Cipher = AES-128-ECB</code></pre>
@@ -291,7 +291,7 @@ print(unpad(AES.new(key_bytes, AES.MODE_ECB).decrypt(ct), 16).decode())</code></
 <div class="post-body lb" lang="th">
 <p><strong>Fragments of the Dark Lord</strong> เป็นโจทย์หมวด Misc แบบเป็นชุดที่ผมออกให้ <strong>STDIO CTF 2026</strong> (2600 Thailand รอบคัดเลือกตัวแทนไป Global Cybersecurity Camp 2027) มีโจทย์ย่อย 7 ข้อตาม Horcrux แต่ละชิ้น และข้อ Final ที่ต้องใช้ flag ครบทั้ง 7</p>
 
-<blockquote>Seven fragments of a shattered soul, scattered across time and memory. Each Horcrux hides a secret — find it, claim it, and carry it forward.<br/>When all seven are yours, bring them before the Dark Lord. Only then will the final seal break.<br/><br/>วิญญาณที่ถูกแบ่งเป็นเจ็ดชิ้น ซ่อนอยู่ในสิ่งของที่มืดที่สุดของโลกเวทมนตร์ รวบรวมทั้งเจ็ด แล้วนำไปเผชิญหน้ากับ Dark Lord เพราะมีเพียงผู้ที่ครอบครองทุกชิ้นส่วนเท่านั้นที่จะทำลายเขาได้</blockquote>
+<blockquote>Seven fragments of a shattered soul, scattered across time and memory. Each Horcrux hides a secret, find it, claim it, and carry it forward.<br/>When all seven are yours, bring them before the Dark Lord. Only then will the final seal break.<br/><br/>วิญญาณที่ถูกแบ่งเป็นเจ็ดชิ้น ซ่อนอยู่ในสิ่งของที่มืดที่สุดของโลกเวทมนตร์ รวบรวมทั้งเจ็ด แล้วนำไปเผชิญหน้ากับ Dark Lord เพราะมีเพียงผู้ที่ครอบครองทุกชิ้นส่วนเท่านั้นที่จะทำลายเขาได้</blockquote>
 
 <p>มีสองเรื่องที่ควรรู้ก่อนเริ่ม</p>
 <ul>
@@ -326,14 +326,14 @@ print(codecs.decode(s, "rot13"))            # 5. ROT13</code></pre>
 <p>Flag: <code>M3M0RY_0F_TH3_H31R</code></p>
 
 <h2>2. Marvolo Gaunt's Ring</h2>
-<blockquote>An ancient ring bearing the Resurrection Stone, once a proud heirloom of the Gaunt family — Slytherin's last descendants. Voldemort hid a piece of his soul within it, locking it behind a cipher of numbers. Reverse the math to break the curse.</blockquote>
+<blockquote>An ancient ring bearing the Resurrection Stone, once a proud heirloom of the Gaunt family, Slytherin's last descendants. Voldemort hid a piece of his soul within it, locking it behind a cipher of numbers. Reverse the math to break the curse.</blockquote>
 <p>ไฟล์ <code>horcrux_ring.py</code> ในสคริปต์มี array ตัวเลขเล็กๆ แต่ละตัวคือรหัสตัวอักษรที่ลบไป 40 แค่บวก 40 กลับก็อ่านได้</p>
 <pre><code>ring = [27, 45, 42, 43, 11, 55, 8, 30, 55, 44, 32, 11, 55, 31, 12, 45, 38, 44]
 print("".join(chr(i + 40) for i in ring))</code></pre>
 <p>Flag: <code>CURS3_0F_TH3_G4UNT</code></p>
 
 <h2>3. Slytherin's Locket</h2>
-<blockquote>A golden locket bearing the serpentine S of Salazar Slytherin. The soul fragment within is sealed behind five consecutive layers of encoding — like a snake coiled five times around its secret. Peel each layer to reach the core.</blockquote>
+<blockquote>A golden locket bearing the serpentine S of Salazar Slytherin. The soul fragment within is sealed behind five consecutive layers of encoding, like a snake coiled five times around its secret. Peel each layer to reach the core.</blockquote>
 <p>ไฟล์ <code>locket.py</code> input คือ flag ที่ encode ด้วย Base64 ซ้อนกัน 5 ชั้น ก็ decode 5 รอบ</p>
 <pre><code>import base64
 
@@ -344,12 +344,12 @@ print(s)</code></pre>
 <p>Flag: <code>S3CR3T_0F_S4L4Z4R</code></p>
 
 <h2>4. Hufflepuff's Cup</h2>
-<blockquote>A small golden cup once belonging to Helga Hufflepuff, stolen and twisted into a vessel of dark magic. The cup only reveals its secret on one specific night — the night Voldemort first fell. You must convince it that night has come again.</blockquote>
+<blockquote>A small golden cup once belonging to Helga Hufflepuff, stolen and twisted into a vessel of dark magic. The cup only reveals its secret on one specific night, the night Voldemort first fell. You must convince it that night has come again.</blockquote>
 <p>ไฟล์ <code>goblet.py</code> สคริปต์จะคาย flag ก็ต่อเมื่อวันที่เป็น <code>1981-10-31</code> คือคืนฮาโลวีนปี 1981 ที่ Voldemort บุก Godric's Hollow ต้องทำให้มันเชื่อว่าวันนี้คือคืนนั้น เช่น แก้ค่าวันที่ที่สคริปต์ใช้เช็ค แล้วถ้วยก็จะยอมพูด</p>
 <p>Flag: <code>V3SS3L_0F_H3LG4</code></p>
 
 <h2>5. Ravenclaw's Diadem</h2>
-<blockquote>"Wit beyond measure is man's greatest treasure." The lost diadem of Rowena Ravenclaw, said to enhance the wisdom of its wearer, is locked behind a cipher that only the worthy can break. The key is the House itself — speak its name to unlock wisdom.</blockquote>
+<blockquote>"Wit beyond measure is man's greatest treasure." The lost diadem of Rowena Ravenclaw, said to enhance the wisdom of its wearer, is locked behind a cipher that only the worthy can break. The key is the House itself, speak its name to unlock wisdom.</blockquote>
 <p>ไฟล์ <code>diadem.py</code> เป็น XOR แบบ key วนซ้ำ คำใบ้บอกว่า key คือชื่อบ้าน ก็คือ <code>RAVENCLAW</code></p>
 <pre><code>def xor(data: bytes, key: bytes) -&gt; bytes:
     return bytes(b ^ key[i % len(key)] for i, b in enumerate(data))
@@ -358,13 +358,13 @@ print(xor(ciphertext, b"RAVENCLAW").decode())</code></pre>
 <p>Flag: <code>W1SD0M_B3Y0ND_M34SUR3</code></p>
 
 <h2>6. Nagini</h2>
-<blockquote>Voldemort's great serpent — loyal, ancient, and deadly. She speaks only in Parseltongue and guards her master's darkest secret. To hear what she whispers, you must name the other great serpent that once haunted the Chamber of Secrets for a thousand years.</blockquote>
+<blockquote>Voldemort's great serpent, loyal, ancient, and deadly. She speaks only in Parseltongue and guards her master's darkest secret. To hear what she whispers, you must name the other great serpent that once haunted the Chamber of Secrets for a thousand years.</blockquote>
 <p>ไฟล์ <code>nagini.py</code> ใช้ XOR แบบเดียวกับ Diadem งูยักษ์อีกตัวที่อยู่ในห้องแห่งความลับมาพันปีคือ Basilisk เพราะฉะนั้น key คือ <code>BASILISK</code></p>
 <pre><code>print(xor(ciphertext, b"BASILISK").decode())</code></pre>
 <p>Flag: <code>V3N0M_0F_TH3_D4RK_L0RD</code></p>
 
 <h2>7. Harry Potter</h2>
-<blockquote>The seventh and final Horcrux — unintentional, unknown, living. A door stands between you and the truth. But like Harry in the Forbidden Forest, you must first walk toward death before the secret reveals itself.</blockquote>
+<blockquote>The seventh and final Horcrux, unintentional, unknown, living. A door stands between you and the truth. But like Harry in the Forbidden Forest, you must first walk toward death before the secret reveals itself.</blockquote>
 <p>ไฟล์ <code>index.html</code> เป็นหน้าเว็บ static เปิดในเบราว์เซอร์ได้เลย</p>
 <ol>
 <li>พิมพ์ <code>AVADA KEDAVRA</code> แล้วร่าย ข้อความจะเปลี่ยนเป็น "The door is silent now..."</li>
@@ -382,7 +382,7 @@ print(xor(ciphertext, b"RAVENCLAW").decode())</code></pre>
 <p>Flag: <code>N31TH3R_C4N_L1V3</code></p>
 
 <h2>Final: Voldemort</h2>
-<blockquote>All seven Horcruxes have been found and destroyed. Now face the Dark Lord himself. Submit every fragment — and the ritual will return an encrypted cipher. You must decrypt it yourself.</blockquote>
+<blockquote>All seven Horcruxes have been found and destroyed. Now face the Dark Lord himself. Submit every fragment, and the ritual will return an encrypted cipher. You must decrypt it yourself.</blockquote>
 <p>ข้อสุดท้ายคือ Voldemort web service ใส่ flag ย่อยทั้ง 7 ตามลำดับแล้วกด submit ระบบจะไม่ให้ flag ตรงๆ แต่คืน ciphertext แบบ Base64 มาพร้อมคำใบ้</p>
 <pre><code>Key    = MD5(fragment1-fragment2-…-fragment7)
 Cipher = AES-128-ECB</code></pre>

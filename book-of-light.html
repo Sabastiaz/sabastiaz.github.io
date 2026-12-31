@@ -5,10 +5,10 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#0d0b09" name="theme-color"/>
-<meta content="The Book of Light — คัมภีร์แห่งแสงดาว | Gentle messages of encouragement in Thai and English. เปิดหนังสือเพื่อรับกำลังใจทั้งภาษาไทยและอังกฤษ" name="description"/>
+<meta content="The Book of Light: คัมภีร์แห่งแสงดาว | Gentle messages of encouragement in Thai and English. เปิดหนังสือเพื่อรับกำลังใจทั้งภาษาไทยและอังกฤษ" name="description"/>
 <meta content="The Book of Light | Sabastiaz" property="og:title"/>
 <meta content="A little light for you · คำคมให้กำลังใจทั้งภาษาไทยและอังกฤษ" property="og:description"/>
-<title>The Book of Light | คัมภีร์แห่งแสงดาว — Sabastiaz</title>
+<title>The Book of Light | คัมภีร์แห่งแสงดาว | Sabastiaz</title>
 <link href="style.css" rel="stylesheet"/>
 <link href="https://sabastiaz.lol/book-of-light.html" rel="canonical">
 <link href="favicon.ico?v=6" rel="icon" type="image/x-icon"/>
@@ -230,7 +230,7 @@
 <p class="quote" id="quote" tabindex="-1"></p>
 <div class="thin-line"></div>
 <p class="quote-sub" id="reflection"></p>
-<div class="page-num" id="page-num">PAGE —</div>
+<div class="page-num" id="page-num">PAGE ·</div>
 </div>
 </div>
 <div aria-hidden="true" class="turn-sheet" id="turn-sheet"></div>
@@ -282,7 +282,7 @@ These messages offer encouragement, not predictions or advice for major decision
 <p class="reveal-quote" id="reveal-th"></p>
 <p class="reveal-reflection" id="reveal-reflection-th"></p>
 </div>
-<div class="reveal-credits">— The Book of Light · Sabastiaz</div>
+<div class="reveal-credits">The Book of Light · Sabastiaz</div>
 </div>
 <div class="share-section">
 <h3 id="share-heading">✧ ส่งต่อแสงเล็ก ๆ นี้ / SHARE THIS LIGHT ✧</h3>
@@ -411,7 +411,7 @@ These messages offer encouragement, not predictions or advice for major decision
     mode=nextMode;
     const ui=UI[mode];
     document.documentElement.lang=mode==='en'?'en':'th';
-    document.title=mode==='th'?'The Book of Light | คัมภีร์แห่งแสงดาว — Sabastiaz':'The Book of Light | Sabastiaz';
+    document.title=mode==='th'?'The Book of Light | คัมภีร์แห่งแสงดาว | Sabastiaz':'The Book of Light | Sabastiaz';
     const retEl=$('return'); if(retEl)retEl.textContent=ui.return;
     $('subtitle').textContent=ui.subtitle;
     $('intro').textContent=ui.intro;
@@ -470,7 +470,7 @@ These messages offer encouragement, not predictions or advice for major decision
     // Prefer: keep the primary-language quote + credit; drop reflections and the other-language block
     const header='✦ Page '+String(lastIndex+1).padStart(3,'0')+' ✦';
     const primary=mode==='en'?current.en:current.text;
-    const credit='— The Book of Light · Sabastiaz';
+    const credit='The Book of Light · Sabastiaz';
     const compact=`${header}\n\n“${primary}”\n\n${credit}`;
     return compact.length<=BUDGET?compact:`“${primary}”\n${credit}`;
   }
@@ -571,7 +571,7 @@ These messages offer encouragement, not predictions or advice for major decision
   function formatQuote(){
     if(!current)return '';
     const header='✦ Page '+String(lastIndex+1).padStart(3,'0')+' ✦';
-    const credit='— The Book of Light · Sabastiaz\n'+getShareUrl();
+    const credit='The Book of Light · Sabastiaz\n'+getShareUrl();
     if(mode==='both')return `${header}\n\n“${current.en}”\n${current.reflectionEn}\n\n“${current.text}”\n${current.reflection}\n\n${credit}`;
     if(mode==='en')return `${header}\n\n“${current.en}”\n${current.reflectionEn}\n\n${credit}`;
     return `${header}\n\n“${current.text}”\n${current.reflection}\n\n${credit}`;
@@ -581,7 +581,7 @@ These messages offer encouragement, not predictions or advice for major decision
   function shareText(){
     if(!current)return '';
     const header='✦ Page '+String(lastIndex+1).padStart(3,'0')+' ✦';
-    const credit='— The Book of Light · Sabastiaz';
+    const credit='The Book of Light · Sabastiaz';
     if(mode==='both')return `${header}\n\n“${current.en}”\n${current.reflectionEn}\n\n“${current.text}”\n${current.reflection}\n\n${credit}`;
     if(mode==='en')return `${header}\n\n“${current.en}”\n${current.reflectionEn}\n\n${credit}`;
     return `${header}\n\n“${current.text}”\n${current.reflection}\n\n${credit}`;
@@ -654,7 +654,7 @@ These messages offer encouragement, not predictions or advice for major decision
       if(i!==segments.length-1){ctx.fillStyle='#b99a5e';ctx.font='33px Georgia,serif';ctx.fillText('✦   ✧   ✦',540,y);y+=84;}
     }
     ctx.restore();
-    ctx.fillStyle='#d8b978';ctx.font='italic 31px Georgia,serif';ctx.fillText('— Sabastiaz · Page '+String(lastIndex+1).padStart(3,'0')+' —',540,1774);
+    ctx.fillStyle='#d8b978';ctx.font='italic 31px Georgia,serif';ctx.fillText('Sabastiaz · Page '+String(lastIndex+1).padStart(3,'0'),540,1774);
     ctx.fillStyle='#9c865f';ctx.font='27px Georgia,serif';ctx.fillText('sabastiaz.lol',540,1817);
     return cv;
   }

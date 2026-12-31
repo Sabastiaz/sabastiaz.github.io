@@ -172,7 +172,7 @@ html.lang-en .lb[lang="en"]{display:block}
 <p>ไม่มีบันทึก ไม่มีคำอธิบาย และไม่มีพยานคนอื่น</p>
 <p>จงค้นหาความจริงจากสิ่งที่เหลืออยู่</p></blockquote>
 <p>คำที่ควรสะดุดตาคือ <strong>"รายงานฉบับสุดท้าย"</strong> เพราะใน pcap มีรายงานอยู่จริง และเป็นตัวบอกว่าหลักฐานชิ้นไหนคือของแท้</p>
-<p>โจทย์นี้เป็นคนละเวอร์ชันกับ <a href="../covenant/index.md">Covenant</a> ที่ซ่อนข้อมูลใน header ของ SYN เวอร์ชันนี้ข้อมูลอยู่ใน payload แต่กระจายอยู่ในสาม protocol</p>
+<p>โจทย์นี้เป็นคนละเวอร์ชันกับ Covenant ที่ซ่อนข้อมูลใน header ของ SYN เวอร์ชันนี้ข้อมูลอยู่ใน payload แต่กระจายอยู่ในสาม protocol</p>
 <h2>ภาพรวมการแก้ (Flow)</h2>
 <figure><img alt="Flow ของการแก้ Covenant: Last Witness" loading="lazy" src="../pic/blog/wtctt2026/covenant-last-witness/00_flow.webp"/><figcaption>Flow ของการแก้ Covenant: Last Witness</figcaption></figure>
 <table><thead><tr><th>ขั้น</th><th>ได้อะไร</th><th>ใช้ทำอะไรต่อ</th></tr></thead><tbody><tr><td>1. สำรวจ PCAP</td><td>ข้อมูลสามกลุ่ม: HTTP, DNS TXT, UDP 5514</td><td>รู้ว่าต้องดูตรงไหน</td></tr><tr><td>2. อ่านรายงาน</td><td>SHA-256, algorithm, วิธีรวม key</td><td>เป็นคู่มือของทุกขั้นที่เหลือ</td></tr><tr><td>3. ต่อ TCP</td><td>HTTP response ที่สมบูรณ์ 36 รายการ</td><td>คำนวณ hash ได้ถูกต้อง</td></tr><tr><td>4. เทียบ SHA-256</td><td>Record ID <code>46c63d50e68d</code></td><td>ตัดตัวหลอก 35 รายการ</td></tr><tr><td>5. เชื่อมหลักฐาน</td><td>key สามส่วน ส่วนละ 32 bytes</td><td>วัตถุดิบของ AES key</td></tr><tr><td>6. XOR</td><td>AES-256 key</td><td>ใช้ถอดรหัส</td></tr><tr><td>7. ถอด AES-GCM</td><td>flag ที่ผ่านการตรวจ tag</td><td>คำตอบ</td></tr></tbody></table>

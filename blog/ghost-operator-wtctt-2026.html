@@ -502,7 +502,7 @@ print(flag.decode())</code></pre>
 <ol><li>nonce ถูกต้องไหม (<code>NONCE_OLD</code> trap)?</li><li>K1 ยาว 32 ไหม? (ถ้าลัดเอาจาก decoy อาจพลาด)</li><li>K2 ยาว 32 ไหม? (<code>b.sakda</code> ไม่ใช่ <code>svc.deploy</code>)</li><li>K3 ปอกจาก blob ด้วย K2 ไหม? (ถ้าใช้ K1 ก็พลาด)</li><li>ลำดับ concat: <code>K1 ‖ K2 ‖ K3</code> ไม่ใช่ <code>K3 ‖ K2 ‖ K1</code></li></ol>
 <hr/>
 <h2>9. One-shot solver</h2>
-<p>Repo มี <a href="./solve.py"><code>solve.py</code></a> รัน end-to-end:</p>
+<p>Repo มี <code>solve.py</code> รัน end-to-end:</p>
 <pre><code>python3 solve.py dist</code></pre>
 <p>Output:</p>
 <pre><code>[*] S1 injected process: pid=4812, ppid=2144

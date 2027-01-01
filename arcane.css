@@ -1298,3 +1298,6 @@ body[class^="pg-"] .content { max-width: none !important; width: 100% !important
     linear-gradient(180deg, transparent 80%, var(--bg)); }
 @media (max-width: 900px) { .pg-trials .page-hero::before { left: 0; opacity: .35; } .pg-trials .page-hero::after { background: linear-gradient(180deg, rgba(11,10,15,.4), var(--bg)); } }
 @media (max-width: 900px) { .pg-trials .page-hero::before { display: none; } }
+
+/* About: drop the decorative ring in the Dark Arts cards */
+.pg-about .ab-bento .da-card::after { display: none !important; }

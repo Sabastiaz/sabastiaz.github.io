@@ -1286,6 +1286,9 @@ body[class^="pg-"] .content { max-width: none !important; width: 100% !important
 .pg-trials .trial-featured { display: flex !important; flex-direction: column; }
 .pg-trials .trial-featured > .trial-thumb { grid-row: auto; min-height: 0 !important; }
 .pg-trials .trial-featured > :not(.trial-thumb) { margin-left: 0; margin-right: 0; }
+/* WTCTT covers are 16:9: show them whole instead of a 3:1 strip (titles were cut off) */
+.pg-trials .trial-thumb:has(img[src*="/wtctt-"]) { aspect-ratio: 16 / 9; }
+.pg-trials .trial-featured > .trial-thumb:has(img[src*="/wtctt-"]) { aspect-ratio: 2 / 1; }
 
 /* Trials hero: show the Hogweird banner art clearly on the right */
 .pg-trials .page-hero::before { left: 34%; background-position: center center; background-size: cover; opacity: 1;
